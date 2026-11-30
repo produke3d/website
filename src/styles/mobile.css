@@ -1,26 +1,5 @@
 @media (pointer: coarse) and (hover: none) {
 
-    body {
-        margin-bottom: 0px !important;
-    }
-
-    /* menu */
-    div#container > div {
-        flex-direction: column !important;
-        flex-grow: 1;
-    }
-
-    /* menu  */
-    div#container > div > div:has(div.menu) {
-        flex-grow: 1;
-    }
-
-    /* content */
-    div.box {
-        width: inherit !important;
-        border-radius: 0px !important;        
-    }    
-
     /* try to make it not need the responsive class */
     img.screenshot, img.responsive {
         width: 100% !important;

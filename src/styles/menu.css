@@ -1,39 +1,5 @@
-div.menu {
-    
-    height: min-content;
+div#menu {
 
-    & ul {
-        margin: 0px;
-        padding: 0px;
-        margin-top: 16px;
-    }
-
-    & li {
-        list-style-type: none;
-        /* padding: 8px !important; */
-        /* padding-left: 16px !important; */
-        & > a {
-            display: block;
-            height: 32px;
-            width: calc(100% - 16px);
-            line-height: 32px;
-            padding-left: 16px;
-            border-radius: 5px;
-        }
-    }
-    
-    & li.active {        
-        font-weight: bold;
-        border-radius: 5px;
-        & > a {
-            background-color: var(--progold);   
-            color: black;
-        }
-    }
-
-}
-
-div.menu-box {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -42,13 +8,46 @@ div.menu-box {
     width: 256px;
     padding: 32px;
     height: min-content;
-}
 
-@media (pointer: coarse) and (hover: none) {
+    div {
+    
+        height: min-content;
 
-    div.menu-box {
+        & ul {
+            margin: 0px;
+            padding: 0px;
+            margin-top: 16px;
+        }
+
+        & li {
+            list-style-type: none;
+            /* padding: 8px !important; */
+            /* padding-left: 16px !important; */
+            & > a {
+                display: block;
+                height: 32px;
+                width: calc(100% - 16px);
+                line-height: 32px;
+                padding-left: 16px;
+                border-radius: 5px;
+            }
+        }
+        
+        & li.active {        
+            font-weight: bold;
+            border-radius: 5px;
+            & > a {
+                background-color: var(--progold);   
+                color: black;
+            }
+        }
+
+    }
+
+    @media (pointer: coarse) and (hover: none) {
         width: inherit;
         border-radius: 0px !important;
+        flex-grow: 1;
     }
 
 }

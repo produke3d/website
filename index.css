@@ -16,7 +16,40 @@ body {
 
     display: flex;
     flex-direction: column;
+
+    @media (pointer: coarse) and (hover: none) {
+        margin-bottom: 0px !important;
+    }
     
+}
+
+div#container {
+
+    display: flex;
+    justify-content: center;
+    flex-direction: row;    
+    gap: 32px;
+
+    div#content {
+        background-color: #0E0E0E;
+        border-radius: 10px;
+        padding: 32px;
+        width: 800px;
+        height: min-content;
+        gap: 32px;
+        display: flex;
+        flex-direction: column;
+        @media (pointer: coarse) and (hover: none) {
+            width: inherit !important;
+            border-radius: 0px !important;
+        }
+    }
+
+    @media (pointer: coarse) and (hover: none) {
+        flex-direction: column !important;
+        flex-grow: 1;
+    }            
+
 }
 
 button#back-to-top {    

@@ -1,6 +1,13 @@
 <title lang="en">Demos</title>
 <title lang="pt">Demos</title>
 
+<label class="el-switch">
+    <input type="checkbox" id="filter-only-finished" checked="checked" />
+    <span class="el-switch-style"></span>
+    <label lang="en" for="filter-only-finished">ONLY FINISHED</label>
+    <label lang="pt" for="filter-only-finished">APENAS FINALIZADAS</label>
+</label>
+
 <div id="demos"></div>
 
 <style>
@@ -9,8 +16,9 @@
         flex-direction: column;
         gap: 16px;
         div.demo {
-            display: flex;
-            flex-direction: row;
+            font-size: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             background-color: #1E1E1E;
             border-radius: 10px;
@@ -21,13 +29,16 @@
                 display: flex;
                 flex-direction: row;
                 gap: 8px;
-                span:first-of-type {
-                    font-weight: bold;
-                    text-align: right;
+                span {
+                    white-space: nowrap;
+                    &:first-of-type {
+                        font-weight: bold;
+                        text-align: right;
+                    }
                 }
             }
             @media (pointer: coarse) and (hover: none) {
-                flex-direction: column;
+                grid-template-columns: 1fr;
             }
         }
     }
@@ -43,137 +54,155 @@
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const demoDatabase = JSON.parse(await new Response(stream).text());
 
-        const demoHtmls = [];
-        
-        const isTeamMode = mode => [2,3,4,5,8].includes(mode);
+        const filterOnlyFinished = document.getElementById("filter-only-finished");
 
-        const GameMode = {
-            DM: 0,
-            COOP: 1,
-            TDM: 2,
-            CTF: 3,
-            ONEFCTF: 4,
-            ADCTF: 5,
-            SURV: 6,
-            LMS: 7,
-            TLMS: 8,
-            TERM: 9
-        };
+        const filter = () => {
 
-        const gameModeDictionary = Object.keys(GameMode).reduce((dic, key) => {
-            dic[GameMode[key]] = key;
-            if (key === "ONEFCTF") dic[GameMode[key]] = "1FCTF";
-            return dic;
-        }, []);
+            const demos = demoDatabase
+                .filter(d => filterOnlyFinished.checked ? d.Players.filter(p => p.Winner).length > 0 : d)
+                .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
+            ;
 
-        const getMap = demo => {
-            if (demo.Volume === 0 && demo.Level === 7) {
-                return demo.Map.toUpperCase().replace(".MAP", "");
-            } else {
-                return `E${demo.Volume+1}L${demo.Level+1}`;
-            }
-        };
+            const demoHtmls = [];
+            
+            const isTeamMode = mode => [2,3,4,5,8].includes(mode);
 
-        const getPlayers = demo => {
-
-            const getPlayer = p => {
-                let attr = "";
-                if (isTeamMode(demo.Mode)) {
-                    attr = `data-team="${p.Team}"`;
-                } else {
-                    attr = `data-color="${p.Id}"`;
+            const getGameMode = demo => {
+                switch (demo.Mode) {
+                    case 0: return "Dukematch";
+                    case 1: return "Cooperative";
+                    case 2: return "Team Dukematch";
+                    case 3: return "Catch The Flag";
+                    case 4: return "One Flag CTF";
+                    case 5: return "Atk/Def CTF";
+                    case 6: return "Survival";
+                    case 7: return "Last Man Standing";
+                    case 8: return "Team LMS";
+                    case 9: return "Terminator";
                 }
-                return `
-                    <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
-                        <span>${p.Name}</span>
-                        <span>[${p.Score}]</span>
-                    </div>
-                `;    
-                // return `
-                //     <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
-                //         <span>WWWWWWWWWWWW</span>
-                //         <span>[999]</span>
-                //     </div>
-                // `;            
+            }
+
+            const getMap = demo => {
+                if (demo.Volume === 0 && demo.Level === 7) {
+                    return demo.Map.toUpperCase().replace(".MAP", "");
+                } else {
+                    return `E${demo.Volume+1}L${demo.Level+1}`;
+                }
             };
 
-            let players = [];
+            const getPlayers = demo => {
 
-            if (isTeamMode(demo.Mode)) {
-                players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
-            } else {
-                players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
-            }
+                const getPlayer = p => {
+                    let attr = "";
+                    if (isTeamMode(demo.Mode)) {
+                        attr = `data-team="${p.Team}"`;
+                    } else {
+                        attr = `data-color="${p.Id}"`;
+                    }
+                    // return `
+                    //     <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
+                    //         <span>${p.Name}</span>
+                    //         <span>[${p.Score}]</span>
+                    //     </div>
+                    // `;    
+                    return `
+                        <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
+                            <span>WWWWWWWWWWW</span>
+                            <span>[999]</span>
+                        </div>
+                    `;            
+                };
 
-            return `
-                <div class="grid grid-4-columns">${players.join("")}</div>
-            `;
+                let players = [];
 
-        };
-
-        const getWinner = demo => {
-
-            const winners = demo.Players.filter(p => p.Winner);
-
-            if (winners.length === 0) return "---";
-
-            if (isTeamMode(demo.Mode)) {
-
-                const winnerTeams = new Set(winners.map(p => p.Team));
-                if (winnerTeams.size > 1) {
-                    return "DRAW";
+                if (isTeamMode(demo.Mode)) {
+                    players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
                 } else {
-                    const score = winners.reduce((total, winner) => total += winner.Score, 0);
-                    switch (winnerTeams.values().next().value) {
-                        case 1: return `<span data-team="1">BLUE [${score}]</span>`;
-                        case 2: return `<span data-team="2">RED [${score}]</span>`;
-                        case 3: return `<span data-team="3">GREEN [${score}]</span>`;
-                        case 4: return `<span data-team="4">BROWN [${score}]</span>`;
+                    players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
+                }
+
+                return `
+                    <div class="grid grid-4-columns">${players.join("")}</div>
+                `;
+
+            };
+
+            const getWinner = demo => {
+
+                //return `<span data-color="2">WWWWWWWWWWW [999]</span>`;
+
+                const winners = demo.Players.filter(p => p.Winner);
+
+                if (winners.length === 0) return "---";
+
+                if (isTeamMode(demo.Mode)) {
+
+                    const winnerTeams = new Set(winners.map(p => p.Team));
+                    if (winnerTeams.size > 1) {
+                        return "DRAW";
+                    } else {
+                        const score = winners.reduce((total, winner) => total += winner.Score, 0);
+                        switch (winnerTeams.values().next().value) {
+                            case 1: return `<span data-team="1">BLUE [${score}]</span>`;
+                            case 2: return `<span data-team="2">RED [${score}]</span>`;
+                            case 3: return `<span data-team="3">GREEN [${score}]</span>`;
+                            case 4: return `<span data-team="4">BROWN [${score}]</span>`;
+                        }
+                    }
+
+                } else {
+                    if (winners.length > 1) {
+                        return "DRAW";
+                    } else if (winners.length === 1) {
+                        return `<span data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
+                    } else {
+                        return "";
                     }
                 }
 
-            } else {
-                if (winners.length > 1) {
-                    return "DRAW";
-                } else if (winners.length === 1) {
-                    return `<span data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
-                } else {
-                    return "";
-                }
+            };
+
+            for (const demo of demos) {
+                demoHtmls.push(`
+                    <div class="demo">
+                        <div class="field">                            
+                            <span lang="en">DATE</span>
+                            <span lang="pt">DATA</span>
+                            <span>${demo.StartDateTime}</span>    
+                        </div>
+                        <div class="field">                            
+                            <span lang="en">MODE</span>
+                            <span lang="pt">MODO</span>
+                            <span>${getGameMode(demo)}</span>
+                        </div>
+                        <div class="field">                            
+                            <span lang="en">DURATION</span>
+                            <span lang="pt">DURAÇÃO</span>
+                            <span>${demo.Duration}</span>
+                        </div>
+                        <div class="field">                            
+                            <span lang="en">MAP</span>
+                            <span lang="pt">MAPA</span>
+                            <span>${getMap(demo)}</span>
+                        </div>
+                        <div class="field">                            
+                            <span lang="en">WINNER</span>
+                            <span lang="pt">VENCEDOR</span>
+                            ${getWinner(demo)}
+                        </div>
+                    </div>
+                `);
             }
 
-        };
+            /*<td style="white-space: nowrap;">${getPlayers(demo)}</td>*/
 
-        for (const demo of demoDatabase.sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))) {
-            demoHtmls.push(`
-                <div class="demo">
-                    <div class="field">                            
-                        <span lang="en">DATE</span>
-                        <span lang="pt">DATA</span>
-                        <span>${demo.StartDateTime}</span>    
-                    </div>
-                    <div class="field">                            
-                        <span lang="en">MODE</span>
-                        <span lang="pt">MODO</span>
-                        <span>${gameModeDictionary[demo.Mode]}</span>
-                    </div>
-                    <div class="field">                            
-                        <span lang="en">DURATION</span>
-                        <span lang="pt">DURAÇÃO</span>
-                        <span>${demo.Duration}</span>
-                    </div>
-                    <div class="field">                            
-                        <span lang="en">WINNER</span>
-                        <span lang="pt">VENCEDOR</span>
-                        ${getWinner(demo)}
-                    </div>
-                </div>
-            `);
+            document.getElementById("demos").insertAdjacentHTML("afterbegin", demoHtmls.join(""));
+
         }
 
-        /*<td style="white-space: nowrap;">${getPlayers(demo)}</td>*/
+        filterOnlyFinished.onchange = () => filter();
 
-        document.getElementById("demos").insertAdjacentHTML("afterbegin", demoHtmls.join(""));
+        filter();
 
     });
 

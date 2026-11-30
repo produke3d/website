@@ -104,7 +104,7 @@ function BuildMenuDictionary() {
         }
 
         return `
-            <div class="menu">
+            <div>
                 <strong>${title.toUpperCase()}</strong>
                 <ul>${lis.join("\n")}</ul>
             </div>
@@ -392,7 +392,7 @@ function AddCommonHtmlToPages() {
                 const firstLevelPageName = srcFile.split("/")[2].split("#")[1];
 
                 menuHtml = `
-                    <div class="menu-box">
+                    <div id="menu">
                         ${menuDictionary[firstLevelPageName][lang]}
                     </div>
                 `;
@@ -402,7 +402,7 @@ function AddCommonHtmlToPages() {
             // replace placeholder on common html
             const replacedHtml = commonIndexHtml
                 .replace("{menu}", menuHtml)
-                .replace("{content}", `<div id="${pageId === lang ? "home" : pageId}" class="box flex-rows flex-gap-32">${currentHtml}</div>`)
+                .replace("{content}", `<div id="content">${currentHtml}</div>`)
                 .replace("{alternates}", alternatesHtml.join("\n"))
             ;
 
