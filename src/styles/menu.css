@@ -21,8 +21,6 @@ div#menu {
 
         & li {
             list-style-type: none;
-            /* padding: 8px !important; */
-            /* padding-left: 16px !important; */
             & > a {
                 display: block;
                 height: 32px;
@@ -45,9 +43,7 @@ div#menu {
     }
 
     @media (pointer: coarse) and (hover: none) {
-        width: inherit;
         border-radius: 0px !important;
-        flex-grow: 1;
     }
 
 }

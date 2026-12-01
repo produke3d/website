@@ -67,6 +67,12 @@
             
             const isTeamMode = mode => [2,3,4,5,8].includes(mode);
 
+            const getDate = demo => {
+
+                return new Date(demo.StartDateTime).toLocaleString(navigator.language);
+
+            };
+
             const getGameMode = demo => {
                 switch (demo.Mode) {
                     case 0: return "Dukematch";
@@ -168,7 +174,7 @@
                         <div class="field">                            
                             <span lang="en">DATE</span>
                             <span lang="pt">DATA</span>
-                            <span>${demo.StartDateTime}</span>    
+                            <span>${getDate(demo)}</span>    
                         </div>
                         <div class="field">                            
                             <span lang="en">MODE</span>

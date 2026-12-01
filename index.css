@@ -46,8 +46,30 @@ div#container {
     }
 
     @media (pointer: coarse) and (hover: none) {
-        flex-direction: column !important;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        flex-direction: row !important;
+        justify-content: flex-start;
+        gap: 0;
         flex-grow: 1;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        & > div#menu, & > div#content {
+            flex: 0 0 100%;
+            width: 100% !important;
+            min-width: 100%;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
     }            
 
 }
