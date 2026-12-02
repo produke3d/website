@@ -37,10 +37,10 @@ div.flex-grow {
     flex-basis: 0;
 } */
 
-div.flex-wrap {
+/* div.flex-wrap {
     display: flex;
     flex-wrap: wrap;
-}
+} */
 
 div.flex-no-wrap {
     display: flex;

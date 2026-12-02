@@ -134,6 +134,6 @@ h1, h2, h3, h4, h5 {
 }
 
 /* small hack to fix <pre> overlaping */
-:not(a):not(label):not(h1):not(h2):not(h3):not(h4):not(div.arg):not(div.arg > span):not(div#navbar) > span {
+:not(a):not(label):not(h1):not(h2):not(h3):not(h4):not(div#navbar) > span {
     line-height: 22px;
 }

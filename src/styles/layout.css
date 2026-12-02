@@ -12,52 +12,6 @@ img.screenshot {
     border-radius: 5px;
 }
 
-label.badge {
-    background-color: #3E3E3E;
-    border-radius: 5px;
-    padding: 4px 8px;
-    display: block;
-    text-align: center;
-    width: 160px;
-}
-
-div.arg {
-
-    border-radius: 5px;
-    line-height: 32px;
-    min-height: 32px;
-    display: flex;
-    background-color: #1E1E1E;
-    font-family: monospace;
-
-    &::before {
-        display: flex;
-        content: attr(data-arg);
-        width: 192px;
-        min-width: 192px;
-        max-width: 192px;
-        background-color: #3E3E3E;
-        font-family: monospace;
-        font-size: 14px;
-        font-weight: bold;
-        border-top-left-radius: 3px;
-        border-bottom-left-radius: 3px;
-        line-height: 32px;
-        min-height: 32px;
-        box-sizing: border-box;
-        padding-right: 16px;
-        margin-right: 16px;
-        justify-content: end;       
-        @media (pointer: coarse) and (hover: none) {
-            width: initial;
-            min-width: initial;
-            max-width: initial;
-            padding-left: 16px;
-        } 
-    }
-
-}
-
 span[data-arg] {
     color: var(--progold);
 }
