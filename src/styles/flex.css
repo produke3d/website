@@ -1,6 +1,6 @@
-div.flex {
+/* div.flex {
     display: flex;
-}
+} */
 
 div.flex-columns {
     display: flex;
@@ -17,25 +17,25 @@ div.flex-grow {
     flex-grow: 1;
 }
 
-div.flex-shrink {
+/* div.flex-shrink {
     display: flex;
     flex-shrink: 1;
-}
+} */
 
-div.flex-no-grow {
+/* div.flex-no-grow {
     display: flex;
     flex-shrink: 0;
-}
+} */
 
-div.flex-no-shrink {
+/* div.flex-no-shrink {
     display: flex;
     flex-shrink: 0;
-}
+} */
 
-div.flex-basis-zero {
+/* div.flex-basis-zero {
     display: flex;
     flex-basis: 0;
-}
+} */
 
 div.flex-wrap {
     display: flex;
@@ -52,30 +52,30 @@ div.flex-justify-content-center {
     justify-content: center;
 }
 
-div.flex-justify-content-space-between {
+/* div.flex-justify-content-space-between {
     display: flex;
     justify-content: space-between;
-}
+} */
 
-div.flex-justify-content-start {
+/* div.flex-justify-content-start {
     display: flex;
     justify-content: flex-start;
-}
+} */
 
-div.flex-justify-content-end {
+/* div.flex-justify-content-end {
     display: flex;
     justify-content: flex-end;
-}
+} */
 
 div.flex-align-items-center {
     display: flex;
     align-items: center;
 }
 
-div.flex-align-self-center {
+/* div.flex-align-self-center {
     display: flex;
     align-self: center;
-}
+} */
 
 div.flex-auto > * {
     /* 

@@ -1,6 +1,9 @@
 img.sprite {
     image-rendering: pixelated;
     filter: drop-shadow(5px 5px 5px black);
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
 }
 
 img.screenshot {
@@ -15,27 +18,6 @@ label.badge {
     display: block;
     text-align: center;
     width: 160px;
-}
-
-label.divider {
-    text-align: center !important;
-    color: var(--progold);
-    text-shadow: none;
-    display: flex !important;
-    align-items: center;
-    line-height: 20px;
-    font-weight: bold;
-    width: 100%;
-    /* font-size: 14px; */
-    &::before, &::after {
-        border-top: 1px solid var(--progold);
-        content: "";
-        flex-grow: 1;
-        font-size: 0px;
-        line-height: 0px;
-    }
-    &::before { margin-right: 8px; }
-    &::after { margin-left: 8px; }
 }
 
 div.arg {

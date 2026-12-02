@@ -7,36 +7,66 @@
 <span lang="en">There are 4 teams you can choose:</span>
 <span lang="pt">Você pode escolher entre 4 times:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/player-team-1.png" alt="blue team - num 1 - pal 9" title="blue team - num 1 - pal 9">
-        <label class="badge">
-            <span lang="en">BLUE TEAM</span>
-            <span lang="pt">TIME AZUL</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/player-team-2.png" alt="red team - num 2 - pal 10" title="red team - num 2 - pal 10">
-        <label class="badge">
-            <span lang="en">RED TEAM</span>
-            <span lang="pt">TIME VERMELHO</span>
-        </label>                                
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/player-team-3.png" alt="green team - num 3 - pal 11" title="green team - num 3 - pal 11">
-        <label class="badge">
-            <span lang="en">GREEN TEAM</span>
-            <span lang="pt">TIME VERDE</span>
-        </label>     
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/player-team-4.png" alt="brown team - num 4 - pal 15" title="brown team - num 4 - pal 15">
-        <label class="badge">
-            <span lang="en">BROWN TEAM</span>
-            <span lang="pt">TIME MARROM</span>
-        </label>                                
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">SPRITE</span>
+                <span lang="pt">SPRITE</span>
+            </th>
+            <th>
+                <span lang="en">TEAM</span>
+                <span lang="pt">TIME</span>
+            </th>
+            <th>
+                <span lang="en">PALETTE</span>
+                <span lang="pt">PALETA</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/player-team-1.png">
+            </td>
+            <td>
+                <span lang="en">BLUE</span>
+                <span lang="pt">AZUL</span>
+            </td>
+            <td>9</td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/player-team-2.png">
+            </td>
+            <td>
+                <span lang="en">RED</span>
+                <span lang="pt">VERMELHO</span>
+            </td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/player-team-3.png">
+            </td>
+            <td>
+                <span lang="en">GREEN</span>
+                <span lang="pt">VERDE</span>
+            </td>
+            <td>11</td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/player-team-4.png">
+            </td>
+            <td>
+                <span lang="en">BROWN</span>
+                <span lang="pt">MARROM</span>
+            </td>
+            <td>15</td>
+        </tr>
+    </tbody>
+</table>
 
 <span lang="en">You can select your team in the menu <pre>Options > Player Setup > Team</pre>. You can also set your team using the <pre>TEAM</pre> console command (e.g. typing <pre>TEAM 1</pre> or <pre>TEAM BLUE</pre> will set your team to BLUE). Note that you CANNOT change your team for the current match, a match restart is needed for it to take effect, and that is only if the session is not using <a href="#lock-players">Lock Players</a> option.</span>
 <span lang="pt">Você pode selecionar o seu time no menu <pre>Options > Player Setup > Team</pre>. Você também pode setar seu time pelo commando de console <pre>TEAM</pre> (e.g. digitar <pre>TEAM 1</pre> ou <pre>TEAM BLUE</pre> setará seu time para AZUL). Note que NÃO é possível trocar o time para a partida atual, a mudança de time só ocorrerá ao iniciar uma nova partida, e isso só terá efeitos caso a sessão não esteja usando a opção <a href="#lock-players">Travar Jogadores</a>.</span>

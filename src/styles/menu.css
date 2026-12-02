@@ -42,8 +42,4 @@ div#menu {
 
     }
 
-    @media (pointer: coarse) and (hover: none) {
-        border-radius: 0px !important;
-    }
-
 }

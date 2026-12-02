@@ -263,7 +263,7 @@ function RenameHtmlFilesToIndex() {
                         const translatedTitle = fs.readFileSync(path, "utf-8").match(new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i'))[1];
 
                         contents.push(`
-                            <section id="${translatedPageId}" style="padding-top: 32px;">
+                            <section id="${translatedPageId}">
                                 <div class="flex-rows flex-gap-32">
                                     <h2>${translatedTitle} <a href="#${translatedPageId}">#</a></h2>
                                     <hr style="margin: 0px;">

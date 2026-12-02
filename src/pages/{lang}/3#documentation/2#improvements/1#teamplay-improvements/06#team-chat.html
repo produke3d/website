@@ -3,38 +3,61 @@
 
 <span lang="en">You can send a message to only your team or to a specific player.</span>
 <span lang="pt">Você pode mandar uma mensagem para apenas o seu time ou para um jogador especifico.</span>
+
 <img class="screenshot" src="{$common}/res/screenshots/team-chat.png" alt="team chat">
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/team-message.png" alt="team-message" title="team-message">
-        <label class="badge">
-            <span lang="en">A # next to the name means it's a team message.</span>
-            <span lang="pt">Um # ao lado do nome indica que é uma mensagem de time.</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/private-message.png" alt="private-message" title="private-message">
-        <label class="badge">
-            <span lang="en">A @ next to the name means it's a private message.</span>
-            <span lang="pt">Um @ ao lado do nome indica que é uma mensagem privada.</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/spec-message.png" alt="spec-message" title="spec-message">
-        <label class="badge">
-            <span lang="en">A $ next to the name means it's a spectator only message.</span>
-            <span lang="pt">Um $ ao lado do nome indica que é uma mensagem apenas para espectadores.</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/activeplayer-message.png" alt="activeplayer-message" title="activeplayer-message">
-        <label class="badge">
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">SPRITE</span>
+                <span lang="pt">SPRITE</span>
+            </th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/team-message.png">
+            </td>
+            <td>
+                <span lang="en">A # next to the name means it's a team message.</span>
+                <span lang="pt">Um # ao lado do nome indica que é uma mensagem de time.</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/private-message.png">
+            </td>
+            <td>
+                <span lang="en">A @ next to the name means it's a private message.</span>
+                <span lang="pt">Um @ ao lado do nome indica que é uma mensagem privada.</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/spec-message.png">
+            </td>
+            <td>
+                <span lang="en">A $ next to the name means it's a spectator only message.</span>
+                <span lang="pt">Um $ ao lado do nome indica que é uma mensagem apenas para espectadores.</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/activeplayer-message.png">
+            </td>
+            <td>
             <span lang="en">A ! next to the name means it's a active player only message.</span>
             <span lang="pt">Um ! ao lado do nome indica que é uma mensagem apenas para não-espectadores.</span>
-        </label>
-    </div>
-</div>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 <span lang="en">In proDuke you can now specify the recipients using shortcuts:</span>
 <span lang="pt">No proDuke você pode especificar o destinatário por meio de atalhos:</span>
@@ -73,6 +96,15 @@
             </td>
         </tr>
         <tr>
+            <td>@</td>
+            <td>
+                <span lang="en">Send the message only to player P, where P is the player number. Example:<br/>
+                    Typing <pre>@3You suck!</pre> will send the message <strong style="color: var(--progold);">You suck!</strong> to the player 3 (the player order is the same on the score bars, counting from 1 onwards).</span>
+                <span lang="pt">Envia a mensagem apenas para o jogar P, onde P é o número do jogador. Exemplo:<br/>
+                    Digitar <pre>@3Tu eh ruim!</pre> enviará a mensagem <strong style="color: var(--progold);">Tu eh ruim!</strong> para o player 3 (a ordem dos players é a mesma da barra de pontuação, com a contagem começando em 1).</span>
+            </td>
+        </tr>
+        <tr>
             <td>$</td>
             <td>
                 <span lang="en">Sends the message only to spectators. Example:<br/>
@@ -90,15 +122,6 @@
                 <span lang="pt">Envia a mensagem apenas para quem estiver em jogo (não-espectadores). Exemplo:<br/>
                     Digitar <pre>!Modo espectador ta foda!</pre> enviará a mensagem <strong style="color: var(--progold);">Modo espectador ta foda!</strong> para todos não-espectadores.</span>
                     </span>
-            </td>
-        </tr>
-        <tr>
-            <td>@P</td>
-            <td>
-                <span lang="en">Send the message only to player P, where P is the player number. Example:<br/>
-                    Typing <pre>@3You suck!</pre> will send the message <strong style="color: var(--progold);">You suck!</strong> to the player 3 (the player order is the same on the score bars, counting from 1 onwards).</span>
-                <span lang="pt">Envia a mensagem apenas para o jogar P, onde P é o número do jogador. Exemplo:<br/>
-                    Digitar <pre>@3Tu eh ruim!</pre> enviará a mensagem <strong style="color: var(--progold);">Tu eh ruim!</strong> para o player 3 (a ordem dos players é a mesma da barra de pontuação, com a contagem começando em 1).</span>
             </td>
         </tr>
     </tbody>

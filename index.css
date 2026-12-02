@@ -39,9 +39,9 @@ div#container {
         gap: 32px;
         display: flex;
         flex-direction: column;
-        @media (pointer: coarse) and (hover: none) {
-            width: inherit !important;
-            border-radius: 0px !important;
+        section {
+            /* navbar height + flex gap */
+            scroll-margin-top: calc(45px + 32px);
         }
     }
 
@@ -63,13 +63,23 @@ div#container {
             display: none;
         }
 
-        & > div#menu, & > div#content {
+        div#menu, div#content {
+            border-radius: 0px !important;
             flex: 0 0 100%;
             width: 100% !important;
             min-width: 100%;
             box-sizing: border-box;
             scroll-snap-align: start;
         }
+
+        div#content {
+            border-left: 5px solid #BBA247;
+        }
+
+        div#menu {
+            border-right: 5px solid #BBA247;
+        }
+
     }            
 
 }
@@ -86,13 +96,12 @@ button#back-to-top {
     background-position: 50%;
     width: 64px;
     height: 64px;
+    border: 1px solid #3E3E3E;
+    filter: drop-shadow(5px 5px 5px black);
     &:hover {
         background-color: lightgray;
     }
-}
-
-@media (pointer: coarse) and (hover: none) {
-    button#back-to-top {
+    @media (pointer: coarse) and (hover: none) {
         display: none;
     }
 }
