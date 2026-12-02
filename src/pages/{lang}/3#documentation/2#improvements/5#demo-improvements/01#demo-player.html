@@ -34,96 +34,124 @@
 <span lang="en">Here is what each icon means and their default key:</span>
 <span lang="pt">Aqui está o que cada ícone significa e a tecla padrão de cada função:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/demo-player-play.png" alt="demo player play" title="demo player play">        
-        <label class="badge">
-            <span lang="en">PLAYING</span>
-            <span lang="pt">RODANDO</span>
-        </label>
-        <label class="badge">
-            <span lang="en">SPACE</span>
-            <span lang="pt">ESPAÇO</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/demo-player-pause.png" alt="demo player paused" title="demo player paused">
-        <label class="badge">
-            <span lang="en">PAUSED</span>
-            <span lang="pt">PAUSADO</span>
-        </label>
-        <label class="badge">
-            <span lang="en">SPACE</span>
-            <span lang="pt">ESPAÇO</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/demo-player-stop.png" alt="demo player stopped" title="demo player stopped">
-        <label class="badge">
-            <span lang="en">STOPPED (START/END)</span>
-            <span lang="pt">PARADO (INÍCIO/FIM)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">HOME / END</span>
-            <span lang="pt">HOME / END</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px; margin-top: 15px;" class="sprite" src="{$common}/res/sprites/demo-player-fast-forward.png" alt="demo player fast forward" title="demo player fast forward">
-        <label class="badge">
-            <span lang="en">FAST FORWARD</span>
-            <span lang="pt">AVANÇO RÁPIDO</span>
-        </label>
-        <label class="badge">
-            <span lang="en">PAGE UP / PAGE DOWN</span>
-            <span lang="pt">PAGE UP / PAGE DOWN</span>
-        </label>
-    </div>
-</div>
-
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/demo-player-step-forward.png" alt="demo step foward" title="demo step foward">        
-        <label class="badge">
-            <span lang="en">ADVANCE ONE TIC <br>(PAUSED)</span>
-            <span lang="pt">AVANÇAR UM TIC <br>(PAUSADO)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">RIGHT ARROW KEY</span>
-            <span lang="pt">SETA PARA DIREITA</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/demo-player-step-back.png" alt="demo step back" title="demo step back">        
-        <label class="badge">
-            <span lang="en">RETURN ONE TIC <br>(PAUSED)</span>
-            <span lang="pt">VOLTAR UM TIC <br>(PAUSADO)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">LEFT ARROW KEY</span>
-            <span lang="pt">SETA PARA ESQUERDA</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px; margin-top: 15px;" class="sprite" src="{$common}/res/sprites/demo-player-step-forward-playing.png" alt="demo step foward" title="demo step foward">        
-        <label class="badge">
-            <span lang="en">ADVANCE TICS <br>(PLAYING)</span>
-            <span lang="pt">AVANÇAR TICS <br>(RODANDO)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">RIGHT ARROW KEY</span>
-            <span lang="pt">SETA PARA DIREITA</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px; margin-top: 15px;" class="sprite" src="{$common}/res/sprites/demo-player-step-back-playing.png" alt="demo step back" title="demo step back">        
-        <label class="badge">
-            <span lang="en">RETURN TICS <br>(PLAYING)</span>
-            <span lang="pt">VOLTAR TICS <br>(RODANDO)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">LEFT ARROW KEY</span>
-            <span lang="pt">SETA PARA ESQUERDA</span>
-        </label>
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>SPRITE</th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+            <th>
+                <span lang="en">DEFAULT KEY</span>
+                <span lang="pt">TECLA PADRÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-play.png">        
+            </td>
+            <td>
+                <span lang="en">PLAYING</span>
+                <span lang="pt">RODANDO</span>
+            </td>
+            <td>
+                <span lang="en">SPACE</span>
+                <span lang="pt">ESPAÇO</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-pause.png">
+            </td>
+            <td>
+                <span lang="en">PAUSED</span>
+                <span lang="pt">PAUSADO</span>
+            </td>
+            <td>
+                <span lang="en">SPACE</span>
+                <span lang="pt">ESPAÇO</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-stop.png">
+            </td>
+            <td>
+                <span lang="en">STOPPED (START/END)</span>
+                <span lang="pt">PARADO (INÍCIO/FIM)</span>
+            </td>
+            <td>
+                <span lang="en">HOME / END</span>
+                <span lang="pt">HOME / END</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-fast-forward.png">
+            </td>
+            <td>
+                <span lang="en">FAST FORWARD</span>
+                <span lang="pt">AVANÇO RÁPIDO</span>
+            </td>
+            <td>
+                <span lang="en">PAGE UP / PAGE DOWN</span>
+                <span lang="pt">PAGE UP / PAGE DOWN</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-step-forward.png">        
+            </td>
+            <td>
+                <span lang="en">ADVANCE ONE TIC (PAUSED)</span>
+                <span lang="pt">AVANÇAR UM TIC (PAUSADO)</span>
+            </td>
+            <td>
+                <span lang="en">RIGHT ARROW KEY</span>
+                <span lang="pt">SETA PARA DIREITA</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-step-back.png">        
+            </td>
+            <td>
+                <span lang="en">RETURN ONE TIC (PAUSED)</span>
+                <span lang="pt">VOLTAR UM TIC (PAUSADO)</span>
+            </td>
+            <td>
+                <span lang="en">LEFT ARROW KEY</span>
+                <span lang="pt">SETA PARA ESQUERDA</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-step-forward-playing.png">        
+            </td>
+            <td>
+                <span lang="en">ADVANCE TICS (PLAYING)</span>
+                <span lang="pt">AVANÇAR TICS (RODANDO)</span>
+            </td>
+            <td>
+                <span lang="en">RIGHT ARROW KEY</span>
+                <span lang="pt">SETA PARA DIREITA</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/demo-player-step-back-playing.png">        
+            </td>
+            <td>
+                <span lang="en">RETURN TICS (PLAYING)</span>
+                <span lang="pt">VOLTAR TICS (RODANDO)</span>
+            </td>
+            <td>
+                <span lang="en">LEFT ARROW KEY</span>
+                <span lang="pt">SETA PARA ESQUERDA</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

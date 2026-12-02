@@ -10,53 +10,81 @@
 <span lang="en">The colored dots indicates how many <pre>tics</pre> that player is behind:</span>
 <span lang="pt">Os pontos coloridos indicam quantos <pre>tics</pre> aquele jogador está para trás:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/lag-green.png" alt="green">
-        <label class="badge">
-            <span lang="en">GREEN</span>
-            <span lang="pt">VERDE</span>
-        </label>
-        <label class="badge">
-            <span lang="en">LESS THAN 3 TICS</span>
-            <span lang="pt">MENOS DE 3 TICS</span>
-        </label>
-        <label class="badge">
-            <span lang="en">LESS THAN ~100ms</span>
-            <span lang="pt">MENOS DE ~100ms</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/lag-yellow.png" alt="yellow">
-        <label class="badge">
-            <span lang="en">YELLOW</span>
-            <span lang="pt">AMARELO</span>
-        </label>      
-        <label class="badge">
-            <span lang="en">LESS THAN 10 TICS</span>
-            <span lang="pt">MENOS DE 10 TICS</span>
-        </label>
-        <label class="badge">
-            <span lang="en">LESS THAN ~333ms</span>
-            <span lang="pt">MENOS DE ~333ms</span>
-        </label>                         
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/lag-red.png" alt="red">
-        <label class="badge">
-            <span lang="en">RED</span>
-            <span lang="pt">VERMELHO</span>
-        </label>     
-        <label class="badge">
-            <span lang="en">MORE THAN 10 TICS</span>
-            <span lang="pt">MAIS DE 10 TICS</span>
-        </label>
-        <label class="badge">
-            <span lang="en">MORE THAN ~333ms</span>
-            <span lang="pt">MAIS DE ~333ms</span>
-        </label>  
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">SPRITE</span>
+                <span lang="pt">SPRITE</span>
+            </th>
+            <th>
+                <span lang="en">COLOR</span>
+                <span lang="pt">COR</span>
+            </th>
+            <th>
+                <span lang="en">TICS</span>
+                <span lang="pt">TICS</span>
+            </th>
+            <th>
+                <span lang="en">MILLISECONDS</span>
+                <span lang="pt">MILISEGUNDOS</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/lag-green.png">
+            </td>
+            <td>
+                <span lang="en">GREEN</span>
+                <span lang="pt">VERDE</span>
+            </td>
+            <td>
+                <span lang="en">LESS THAN 3 TICS</span>
+                <span lang="pt">MENOS DE 3 TICS</span>
+            </td>
+            <td>
+                <span lang="en">LESS THAN ~100ms</span>
+                <span lang="pt">MENOS DE ~100ms</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/lag-yellow.png">
+            </td>
+            <td>
+                <span lang="en">YELLOW</span>
+                <span lang="pt">AMARELO</span>
+            </td>
+            <td>
+                <span lang="en">LESS THAN 10 TICS</span>
+                <span lang="pt">MENOS DE 10 TICS</span>
+            </td>
+            <td>
+                <span lang="en">LESS THAN ~333ms</span>
+                <span lang="pt">MENOS DE ~333ms</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/lag-red.png">
+            </td>
+            <td>
+                <span lang="en">RED</span>
+                <span lang="pt">VERMELHO</span>
+            </td>
+            <td>
+                <span lang="en">MORE THAN 10 TICS</span>
+                <span lang="pt">MAIS DE 10 TICS</span>
+            </td>
+            <td>
+                <span lang="en">MORE THAN ~333ms</span>
+                <span lang="pt">MAIS DE ~333ms</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 <span lang="en">The game counts <pre>30 tics</pre> per second. So a <pre>tic</pre> would translate to about 0.0333 seconds (33.3 miliseconds).</span>
 <span lang="pt">O jogo conta <pre>30 tics</pre> por segundo. Então um <pre>tic</pre> equivale a mais ou menos 0.0333 segundos (33.3 milisegundos).</span>

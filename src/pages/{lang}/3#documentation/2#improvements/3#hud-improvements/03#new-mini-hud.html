@@ -4,38 +4,80 @@
 <span lang="en">New mini HUD that shows all inventory, all weapons, keycards and your current color.</span>
 <span lang="pt">Nova mini HUD que exibe todo o inventário, todas as armas, keycards e sua cor atual.</span>
 
-<img src="{$common}/res/screenshots/mini-hud.png" alt="new mini hud" class="screenshot">
+<img src="{$common}/res/screenshots/mini-hud.png" alt="mini hud" class="screenshot">
 
 <span lang="en">The weapon colors means:</span>
 <span lang="pt">A cor nas armas significa:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-0.png" alt="has weapon">
-        <label class="badge">
-            <span lang="en">EQUIPED WEAPON</span>
-            <span lang="pt">ARMA EQUIPADA</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-1.png" alt="has weapon and ammo">
-        <label class="badge">
-            <span lang="en">HAS WEAPON AND AMMO</span>
-            <span lang="pt">TEM ARMA E MUNIÇÃO</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-2.png" alt="has weapon no ammo">
-        <label class="badge">
-            <span lang="en">HAS WEAPON NO AMMO</span>
-            <span lang="pt">TEM ARMA SEM MUNIÇÃO</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-4.png" alt="no weapon">
-        <label class="badge">
-            <span lang="en">DOESN'T HAVE WEAPON</span>
-            <span lang="pt">NÃO TEM A ARMA</span>
-        </label>
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">SPRITE</span>
+                <span lang="pt">SPRITE</span>
+            </th>
+            <th>
+                <span lang="en">COLOR</span>
+                <span lang="pt">COR</span>
+            </th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-0.png">
+            </td>
+            <td>
+                <span lang="en">Normal</span>
+                <span lang="pt">Normal</span>
+            </td>
+            <td>
+                <span lang="en">Equiped weapon</span>
+                <span lang="pt">Arma equipada</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-1.png">
+            </td>
+            <td>
+                <span lang="en">Blue</span>
+                <span lang="pt">Azul</span>
+            </td>
+            <td>
+                <span lang="en">Has weapon and ammo</span>
+                <span lang="pt">Tem arma e munição</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-2.png">
+            </td>
+            <td>
+                <span lang="en">Red</span>
+                <span lang="pt">Vermelho</span>
+            </td>
+            <td>
+                <span lang="en">Has weapon no ammo</span>
+                <span lang="pt">Tem arma sem munição</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-4.png">
+            </td>
+            <td>
+                <span lang="en">Black</span>
+                <span lang="pt">Preto</span>
+            </td>
+            <td>
+                <span lang="en">Doesn't have weapon</span>
+                <span lang="pt">Não tem a arma</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

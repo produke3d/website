@@ -9,27 +9,46 @@
 <span lang="en">The spinning speed indicates whether the player is typing or in the menu:</span>
 <span lang="pt">A velocidade da animação indica se o jogador está digitando ou no menu:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/typing.gif" alt="typing">
-        <label class="badge">
-            <span lang="en">FAST</span>
-            <span lang="pt">RÁPIDO</span>
-        </label>
-        <label class="badge">
-            <span lang="en">TYPING</span>
-            <span lang="pt">DIGITANDO</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/menu.gif" alt="MENU">
-        <label class="badge">
-            <span lang="en">SLOW</span>
-            <span lang="pt">LENTO</span>
-        </label>
-        <label class="badge">
-            <span lang="en">AT THE MENU</span>
-            <span lang="pt">NO MENU</span>
-        </label>
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>SPRITE</th>
+            <th>
+                <span lang="en">SPEED</span>
+                <span lang="pt">VELOCIDADE</span>
+            </th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/typing.gif" alt="typing">
+            </td>
+            <td>
+                <span lang="en">Fast</span>
+                <span lang="pt">Rápido</span>
+            </td>
+            <td>
+                <span lang="en">Player is typing</span>
+                <span lang="pt">Jogador está digitando</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/menu.gif" alt="MENU">
+            </td>
+            <td>
+                <span lang="en">Slow</span>
+                <span lang="pt">Lento</span>
+            </td>
+            <td>
+                <span lang="en">Player is in the menu</span>
+                <span lang="pt">Jogador está no menu</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -7,96 +7,136 @@
 <span lang="en">That idea was extended further on proDuke, so the mapper can set actual filters so certain sprites can only appear on some game modes. This improves the potential for map balance, so it's not needed to make different versions of the same map for different game modes.</span>
 <span lang="pt">Essa ideia foi extendida no proDuke, para que o criador de mapas possa setar filtros para que as sprites apareçam somente em certos modos de jogo. Isso aumenta o potencial de balanceamento do mapa, de forma que não se faz necessário criar diferentes versões de um mapa para modos de jogo diferentes.</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-0.png" alt="normal">
-        <label class="badge">
-            <span lang="en">NORMAL (PAL = 0)</span>
-            <span lang="pt">NORMAL (PAL = 0)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">Always appears</span>
-            <span lang="pt">Sempre aparece</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-1.png" alt="mp only">
-        <label class="badge">
-            <span lang="en">BLUE (PAL = 1)</span>
-            <span lang="pt">AZUL (PAL = 1)</span>
-        </label>      
-        <label class="badge">
-            <span lang="en">Only in MP<br/>(any game mode)</span>
-            <span lang="pt">Somente em MP<br/>(qualquer modo de jogo)</span>
-        </label>                       
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-2.png" alt="team only">
-        <label class="badge">
-            <span lang="en">RED (PAL = 2)</span>
-            <span lang="pt">VERMELHO (PAL = 2)</span>
-        </label>     
-        <label class="badge">
-            <span lang="en">Only in Team modes<br/>(TDM / TLMS / [1F/AD]CTF)</span>
-            <span lang="pt">Apenas em modos de time<br/>(TDM / TLMS / [1F/AD]CTF)</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-7.png" alt="frag only">
-        <label class="badge">
-            <span lang="en">YELLOW (PAL = 7)</span>
-            <span lang="pt">AMARELO (PAL = 7)</span>
-        </label>     
-        <label class="badge">
-            <span lang="en">Only in Frag modes<br/>([T]DM / [T]LMS / TERM)</span>
-            <span lang="pt">Apenas em modos de frag<br/>([T]DM / [T]LMS / TERM)</span>
-        </label>
-    </div>
-</div>
-
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-8.png" alt="ctf only">
-        <label class="badge">
-            <span lang="en">GREEN (PAL = 8)</span>
-            <span lang="pt">VERDE (PAL = 8)</span>
-        </label>
-        <label class="badge">
-            <span lang="en">Only in CTF modes<br/>([1F/AD]CTF)</span>
-            <span lang="pt">Apenas em modos CTF<br/>([1F/AD]CTF)</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-28.png" alt="vs monsters only">
-        <label class="badge">
-            <span lang="en">BROWN (PAL = 28)</span>
-            <span lang="pt">MARROM (PAL = 28)</span>
-        </label>      
-        <label class="badge">
-            <span lang="en">Only in modes vs Monsters<br/>(COOP / SURV)</span>
-            <span lang="pt">Apenas em modos contra Monstros<br/>(COOP / SURV)</span>
-        </label>                       
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-29.png" alt="gameover only">
-        <label class="badge">
-            <span lang="en">ORANGE (PAL = 29)</span>
-            <span lang="pt">LARANJA (PAL = 29)</span>
-        </label>     
-        <label class="badge">
-            <span lang="en">Only in Gameover modes<br/>([T]LMS / SURV)</span>
-            <span lang="pt">Apenas em modos de Gameover<br/>([T]LMS / SURV)</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="width: 40px;" class="sprite" src="{$common}/res/sprites/pistol-30.png" alt="terminator only">
-        <label class="badge">
-            <span lang="en">PURPLE (PAL = 30)</span>
-            <span lang="pt">ROXO (PAL = 30)</span>
-        </label>     
-        <label class="badge">
-            <span lang="en">Only in Terminator mode</span>
-            <span lang="pt">Apenas no modo Terminator</span>
-        </label>
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>SPRITE</th>
+            <th>
+                <span lang="en">COLOR</span>
+                <span lang="pt">COR</span>
+            </th>
+            <th>
+                <span lang="en">PALETTE</span>
+                <span lang="pt">PALETA</span>
+            </th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-0.png">
+            </td>
+            <td>
+                <span lang="en">NORMAL</span>
+                <span lang="pt">NORMAL</span>
+            </td>
+            <td>0</td>
+            <td>
+                <span lang="en">Always appears</span>
+                <span lang="pt">Sempre aparece</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-1.png">
+            </td>
+            <td>
+                <span lang="en">BLUE</span>
+                <span lang="pt">AZUL</span>
+            </td>
+            <td>1</td>
+            <td>
+                <span lang="en">Only in MP (any game mode)</span>
+                <span lang="pt">Somente em MP (qualquer modo de jogo)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-2.png">
+            </td>
+            <td>
+                <span lang="en">RED</span>
+                <span lang="pt">VERMELHO</span>
+            </td>
+            <td>2</td>
+            <td>
+                <span lang="en">Only in Team modes (TDM / TLMS / [1F/AD]CTF)</span>
+                <span lang="pt">Apenas em modos de time (TDM / TLMS / [1F/AD]CTF)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-7.png">
+            </td>
+            <td>
+                <span lang="en">YELLOW</span>
+                <span lang="pt">AMARELO</span>
+            </td>
+            <td>7</td>
+            <td>
+                <span lang="en">Only in Frag modes ([T]DM / [T]LMS / TERM)</span>
+                <span lang="pt">Apenas em modos de frag ([T]DM / [T]LMS / TERM)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-8.png">
+            </td>
+            <td>
+                <span lang="en">GREEN</span>
+                <span lang="pt">VERDE</span>
+            </td>
+            <td>8</td>
+            <td>
+                <span lang="en">Only in CTF modes ([1F/AD]CTF)</span>
+                <span lang="pt">Apenas em modos CTF ([1F/AD]CTF)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-28.png">
+            </td>
+            <td>
+                <span lang="en">BROWN</span>
+                <span lang="pt">MARROM</span>
+            </td>
+            <td>28</td>
+            <td>
+                <span lang="en">Only in modes vs Monsters (COOP / SURV)</span>
+                <span lang="pt">Apenas em modos contra Monstros (COOP / SURV)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-29.png">
+            </td>
+            <td>
+                <span lang="en">ORANGE</span>
+                <span lang="pt">LARANJA</span>
+            </td>
+            <td>29</td>
+            <td>
+                <span lang="en">Only in Gameover modes ([T]LMS / SURV)</span>
+                <span lang="pt">Apenas em modos de Gameover ([T]LMS / SURV)</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/pistol-30.png">
+            </td>
+            <td>
+                <span lang="en">PURPLE</span>
+                <span lang="pt">ROXO</span>
+            </td>
+            <td>30</td>
+            <td>
+                <span lang="en">Only in Terminator mode</span>
+                <span lang="pt">Apenas no modo Terminator</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

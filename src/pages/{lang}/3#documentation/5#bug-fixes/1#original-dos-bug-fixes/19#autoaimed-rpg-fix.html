@@ -18,19 +18,34 @@
 <span lang="en">If the fix is disabled and a bugged kill happens, a new obituary icon will be displayed:</span>
 <span lang="pt">Se essa correção estiver desabilitada e uma morte bugada ocorrer, um novo ícone de obituário será exibido:</span>
 
-<div class="flex-columns flex-gap-32 flex-justify-content-center flex-wrap">
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="height: 80px;" class="sprite" src="{$common}/res/sprites/bugged-rpg-kill.png" alt="bugged rpg obituary" title="bugged rpg obituary">
-        <label class="badge">
-            <span lang="en">BUGGED RPG KILL</span>
-            <span lang="pt">MORTE POR RPG BUGADA</span>
-        </label>
-    </div>
-    <div class="flex-rows flex-gap-16 flex-align-items-center">
-        <img style="height: 80px;" class="sprite" src="{$common}/res/sprites/bugged-dev-kill.png" alt="bugged dev obituary" title="bugged dev obituary">
-        <label class="badge">
-            <span lang="en">BUGGED DEV KILL</span>
-            <span lang="pt">MORTE POR DEV BUGADA</span>
-        </label>
-    </div>
-</div>
+<table>
+    <thead>
+        <tr>
+            <th>SPRITE</th>
+            <th>
+                <span lang="en">DESCRIPTION</span>
+                <span lang="pt">DESCRIÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/bugged-rpg-kill.png">
+            </td>
+            <td>
+                <span lang="en">Bugged RPG Kill</span>
+                <span lang="pt">Morte por RPG Bugada</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img class="sprite" src="{$common}/res/sprites/bugged-dev-kill.png">
+            </td>
+            <td>
+                <span lang="en">Bugged DEV Kill</span>
+                <span lang="pt">Morte por DEV Bugada</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
