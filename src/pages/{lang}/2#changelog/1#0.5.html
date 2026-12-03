@@ -13,10 +13,8 @@
     </div>
 </a>
 
-<p>
-    <span lang="en">Greetings dukers, v0.5 is now released! This version has 2 main features: <strong>Spectator mode</Strong> and the <strong>Freecam mode</strong> (to be used with Spectator or with the Demo Viewer). There's finally a fix for players using duplicated duke colors now. There are other improvements and bug fixes too.</span>
-    <span lang="pt">Saudações dukais a todos, a v0.5 está lançada! Essa versão possui 2 novas funcionalidades principais: <strong>modo espectador</strong> e o <strong>modo de câmera livre</strong> (para ser usado com o modo espectador ou com o visualizador de demos). Finalmente agora há uma solução para evitar o uso de cores do duke duplicadas. Há também outras melhorias como também correções de bugs.</span>
-</p>
+<span lang="en">Greetings dukers, v0.5 is now released! This version has 2 main features: <strong>Spectator mode</Strong> and the <strong>Freecam mode</strong> (to be used with Spectator or with the Demo Viewer). There's finally a fix for players using duplicated duke colors now. There are other improvements and bug fixes too.</span>
+<span lang="pt">Saudações dukais a todos, a v0.5 está lançada! Essa versão possui 2 novas funcionalidades principais: <strong>modo espectador</strong> e o <strong>modo de câmera livre</strong> (para ser usado com o modo espectador ou com o visualizador de demos). Finalmente agora há uma solução para evitar o uso de cores do duke duplicadas. Há também outras melhorias como também correções de bugs.</span>
 
 <img src="{$common}/res/updates/produke-0.5.png" alt="produke-0.5">
 
@@ -25,89 +23,18 @@
     <span lang="pt">Novas Funcionalidades</span>
 </h2>
 
-<ul>
+<ul>        
     <li>
-        <span lang="en"><strong>Now there's a spectator mode in proDuke</strong>. It can be acessed on the MAIN MENU:</span>
-        <span lang="pt"><strong>O proDuke agora possui o modo espectador</strong>. Ele pode ser acessado pelo menu principal:</span>
-        <span lang="en">
-            <ul>
-                <li>If you're currently an active player, the option will be named SPECTATE GAME, and entering it will give you the option to: (Y/ENTER) enter the spectator mode immediatelly (which will kill you and result in a -1, in case you're alive); (D) postpone it until your next DEATH, or (M) postpone it until the next MATCH.</li>
-                <li>If you're currently already spectating, the option will be named JOIN GAME, and entering it will give you the option to: (Y/ENTER) join the match immediatelly; or (M) postpone it until the next match.</li>
-                <li>If you have a postponed transition queued, the option will be named ABORT SPEC SWITCH, which will allow you to undo the postponing. Also, a icon will be displayed on your HUD, on the lower left side of the screen, to better signal the scheduled switch.</li>
-                <li>There are options to disable the freely going and leaving to spectator. More on that later.</li>
-            </ul>
-        </span>
-        <span lang="pt">
-            <ul>
-                <li>Se você atualmente está em jogo, a opção terá nome de SPECTATE GAME, e ao entrar nela será apresentada as opções: (Y/ENTER) entrar no modo espectador imediatamente (o que irá lhe matar e resultar em -1, caso você esteja vivo); (D) postergar para sua próxima morte; ou (M) postergar para a próxima partida.</li>
-                <li>Se você atualmente já é espectador, a opção terá nome de JOIN GAME, e ao entrar nela será apresentada as opções: (Y/ENTER) entrar na partida imediatamente; ou (M) postergar para a próxima partida.</li>
-                <li>Se você já possui uma transição postergada, a opção terá nome de ABORT SPEC SWITCH, que permitirá você desfazer o postergamento. Além disso, um ícone será exibido no HUD, no lado inferior esquerdo da tela, para deixar claro que há uma transição agendada.</li>
-                <li>Existem opções para limitar essas idas e vindas ao modo espectador. Veremos mais sobre isso posteriomente.</li>
-            </ul>
-        </span>
-        <span lang="en">It's also possible to change your spectator status with the <pre>SPEC</pre> console command.</span>
-        <span lang="pt">Também é possível trocar seu status de espectador com o comando de console <pre>SPEC</pre>.</span>
-
-        <span lang="en">While spectating you're free to see the other players screens with the <pre>View Next Player</pre> function (the old coop view/K option). <strong>Make sure to configure a key for it again</strong>, since we had to change the key definition in proDuke.</span>
-        <span lang="pt">Enquanto estiver no modo espectador, você poderá livremente ver as telas dos demais jogadores com a função <pre>View Next Player</pre> (o antigo K/coopview). <strong>Certifique-se de configurar uma tecla para essa função novamente</strong>, pois nós tivemos que alterar essa definição de tecla no proDuke.</span>
-
-        <span lang="en">When going to spectator mode, the current view will be set to Freecam Mode, but you can change it to point to a player (if available) by changing the option on <pre>OPTIONS > DEMO/SPEC SETUP > DEFAULT SPECTATOR VIEW</pre>.</span>
-        <span lang="pt">Ao entrar no modo espectador, a visão inicial será setada para o modo Câmera Livre, porém você pode configurar para que aponte para um jogador (se disponível) ao trocar a opção em <pre>OPTIONS > DEMO/SPEC SETUP > DEFAULT SPECTATOR VIEW</pre>.</span>
-
-        <span lang="en">If you want to start the first match already as a spectator, you can use the <pre>-spec</pre> command line. NukemNet will also have an option on its interface for this.</span>
-        <span lang="pt">Se você quiser iniciar a primeira partida já estando no modo espectador, você pode usar a linha de comando <pre>-spec</pre>. O NukemNet também terá uma opção em sua interface para isso.</span>
-
-        <span lang="en">Chat messages sent by spectators as well as their names on the scorebar will be transparent to better reflect their spectator condition. On the scorebar a small camera icon will be displayed at the left of their names as well.</span>
-        <span lang="pt">Mensagens de chat enviadas por espectadores e seus nomes na barra de pontuação serão transparentes para melhor sinalizar sua condição de espectador. Na barra de pontuação um pequeno ícone de câmera será exibido à esquerda de seus nomes também.</span>
-
-        <span lang="en">The options <pre>FORCE DAMAGE NUMBERS</pre>, <pre>FORCE OUTLINES</pre> and <pre>FORCE OVERHEAD INFO</pre> were expanded to spectator mode as well (they're now both for Spectator and Demo Player).</span>
-        <span lang="pt">As opções de <pre>FORCE DAMAGE NUMBERS</pre>, <pre>FORCE OUTLINES</pre> e <pre>FORCE OVERHEAD INFO</pre> foram expandidas para o modo espectador também (agora valem tanto para o modo espectador quanto para o Player de Demos).</span>
-
-        <span lang="en">New command line <pre>/lockspecs</pre> to lock spectator transitions during a match. When that is enabled, it will only be possible to switch from/to spectator by postponing it to the next match.</span>
-        <span lang="pt">Nova linha de comando <pre>/lockspecs</pre> para impedir transições de/para espectador durante uma partida. Quando ativada, somente será possível sair/entar no modo espectador de forma postergada para a partida seguinte.</span>
-
-        <span lang="en">The old <pre>[T/LMS] Limited Gameover Spycam</pre> netflag was reworked into the <pre>Force Gameover on Spectator</pre>. When enabled, spectators will not be able to join an ongoing match. To be able to join, the players will have to postpone a spec switch to the next map.</span>
-        <span lang="pt">A antiga netflag <pre>[T/LMS] Spycam limitada em gameover</pre> foi retrabalhada, passando a ter novos efeitos e a se chamar<pre>Forçar Gameover ao Virar Espectador</pre>. Quando ativada, espectadores não poderão entrar numa partida em andamento. Para poder entrar de volta na partida, será necessário postergar essa mudança para a próxima patida.</span>
-
-        <span lang="en">The old <pre>[T/LMS] Limited Gameover Chat</pre> netflag was reworked into the <pre>Restricted Spectator Chat</pre>. When enabled, spectators and players will only be able to cheat with each other (i.e. a player can't send a message to a spectator and vice-versa).</span>
-        <span lang="pt">A antiga netflag <pre>[T/LMS] Chat limitado em gameover</pre> foi retrabalhada, passando a ter novos efeitos e a se chamar <pre>Chat de espectadores restrito</pre>. Quando ativada, espectadores e jogadores não poderão conversar entre si.</span>
+        <span lang="en">Spectator mode implemented! Now you can watch matches without participating. You can even join mid-game or go back to spectator without needing to restart the game.</span>
+        <span lang="pt">Modo espectador implementado! Agora você pode assistir a partidas sem participar. Você pode até mesmo juntar-se ao meio de uma partida ou voltar ao modo espectador sem precisar reiniciar o jogo.</span>
     </li>
-
     <li>
-        <span lang="en">As a compliment to the spectator mode, theres now a <strong>Freecam mode</strong>. The freecam cam be used while spectating or while watching a demo through the Demo Player.</span>
-        <span lang="pt">Como complemento ao modo espectador, há agora o modo de <strong>Câmera Livre</strong>. Esse modo poderá ser utilizado enquanto assistindo uma partida como espectador ou também ao utilizar o Player de Demos.</span>
-
-        <span lang="en">To activate this mode while spectating a match (or while watching a demo via the Demo Player), you have to press the <pre>Toggle Freecam</pre> key, which is set as default to <pre>Backspace</pre>. You can change your freecam binds on <pre>OPTIONS > DEMO/SPEC SETUP > FREECAM OPTIONS > FREECAN HOTKEYS...</pre> if you wish.</span>
-        <span lang="pt">Para ativar esse modo enquanto estiver de espectador (ou enquanto estiver vendo uma demo pelo Player de Demos), você deverá acionar a tecla <pre>Toggle Freecam</pre>, que vem setada por padrão na tecla <pre>Backspace</pre>. Você pode mudar as binds da Câmera Livre em <pre>OPTIONS > DEMO/SPEC SETUP > FREECAM OPTIONS > FREECAN HOTKEYS...</pre>, caso desejar.</span>
-
-        <span lang="en">There's also the <pre>Freecam Speed</pre> hotkey. You can double the Freecam movement speed with it. The default key for it is set to <pre>R</pre> (also the default key for Steroids).</span>
-        <span lang="pt">Também há a tecla de <pre>Freecam Speed</pre>. Você pode dobrar a velocidade de movimentação da Câmera Livre com ela. A tecla padrão vem setada no <pre>R</pre> (mesma tecla padrão do Steroids).</span>
-
-        <span lang="en">Finally, there's also the <pre>Freecam Mode</pre> hotkey. That lets you switch the movement mode. The default key for it is set to <pre>J</pre> (also the default key for JetPack). The options are:</span>
-        <span lang="en">
-            <ul>
-                <li><strong>Normal:</strong> respects the normal colision from the maps geometry;</li>
-                <li><strong>Smart (default):</strong> map editor style of movement;</li>
-                <li><strong>No-Clip:</strong> totally free from the bounds of the map's geometry.</li>
-            </ul>
-        </span>
-        <span lang="pt">Finalmente, há também a tecla de <pre>Freecam Mode</pre>. Ela permite você trocar o modo de movimentação. A tecla padrão vem setada no <pre>J</pre> (mesma tecla padrão do JetPack). As opções são:</span>
-        <span lang="en">
-            <ul>
-                <ul>
-                <li><strong>Normal:</strong> respeita a colisão normal da geometrica do mapa;</li>
-                <li><strong>Smart (padrão):</strong> estilo de movimentação análogo aoeditor de mapas;</li>
-                <li><strong>No-Clip:</strong> totalmente livre das limitações impostas pela geometria do mapa.</li>
-            </ul>
-        </span>
-
-        <span lang="en">By default, the teleport transitions (e.g. normal teleports, water sectors, "man hole" teleports) will be automatic, but you can switch the option on <pre>OPTIONS > DEMO/SPEC SETUP > FREECAM OPTIONS > TELEPORT TRANSITIONS</pre> to make it require a [OPEN] input.</span>
-        <span lang="pt">Por padrão, as transições de teleportes (e.g. teletransportes normais, setores de água, teleportes estilo bueiro) serão automaticas, mas você pode mudar a opção em <pre>OPTIONS > DEMO/SPEC SETUP > FREECAM OPTIONS > TELEPORT TRANSITIONS</pre> para que seja necessário apertar a tecla [OPEN].</span>
+        <span lang="en">Freecam mode implemented! Now you can move around the game map freely while in spectator mode and also during demo playback.</span>
+        <span lang="pt">Modo de câmera livre implementado! Agora você pode se mover livremente pelo mapa do jogo enquanto estiver no modo espectador e também durante a reprodução de demos.</span>
     </li>
-
     <li>
-        <span lang="en">The in game chat now has options to send messages only to Active Players or Spectators. Their chart shortcut prefixes are <pre>!</pre> and <pre>$</pre>, respectively.</span>
-        <span lang="pt">O chat do jogo agora possui opções de remetente para jogadores ativos ou jogadores espectadores. Os prefixos de atalho são <pre>!</pre> e <pre>$</pre>, respectivamente.</span>
+        <span lang="en">The in game chat now has options to send messages only to Active Players or Spectators.</span>
+        <span lang="pt">O chat do jogo agora possui opções de remetente para jogadores ativos ou jogadores espectadores.</span>
     </li>
     <li>
         <span lang="en">The F7 mode (the 3rd person "view mode") is now called CHASECAM, and, during Demo Playback or while spectating a match, it will be a local toggle that enables it to every player instead of being per-player. When enabled, it will also be possible to zoom in/out with the mouse wheel as well as to orbit around the player with the mouse movement.</span>
@@ -133,8 +60,8 @@
         <span lang="pt">Nova opção em VIDEO SETUP para setar o FOV.</span>
     </li>
     <li>
-        <span lang="en">New Netflag named <pre>[COOP] Episode Continuity</pre>, specially designed for COOP and SUrvival game modes. When enabled, the game time, the player scores (ators killed + damage inflicted), and the extra lives(in case of SURVIVAL) will NOT reset when passing to the next map of a episode. The time limit will be for the whole episode as well, instead of being for each map.</span>
-        <span lang="pt">Nova netflag chamada de <pre>[COOP] Continuidade de Episodio</pre>, especialmente feita para os modos de jogo COOP e Survival. Quando ativada, o tempo do jogo, a pontuação dos jogadores (monstros mortos + dano inflingido) e as vidas extras dos jogadores (no caso do SURVIVAL) NÃO serão resetadas ao passar de um mapa para outro. O limite de tempo também será para o episodio como um todo, ao invés deser por mapa.</span>
+        <span lang="en">New Netflag named Episode Continuity, specially designed for COOP and Survival game modes. When enabled, the game time, the player scores (ators killed + damage inflicted), and the extra lives(in case of SURVIVAL) will NOT reset when passing to the next map of a episode. The time limit will be for the whole episode as well, instead of being for each map.</span>
+        <span lang="pt">Nova netflag chamada de Continuidade de Episodio, especialmente feita para os modos de jogo COOP e Survival. Quando ativada, o tempo do jogo, a pontuação dos jogadores (monstros mortos + dano inflingido) e as vidas extras dos jogadores (no caso do SURVIVAL) NÃO serão resetadas ao passar de um mapa para outro. O limite de tempo também será para o episodio como um todo, ao invés deser por mapa.</span>
     </li>
 </ul>
 
@@ -157,20 +84,20 @@
         <span lang="pt">A barra de pontuação moderna agora mostra as contagens de KILLS e de SECRETS, se nos modos COOP ou Sobrevivência.</span>
     </li>
     <li>
-        <span lang="en">The Modern Scorebar now shows a <pre>></pre> at the left of the name of the players in which will be "filtered" with the current recipient shortcut being used (e.g. <pre>*</pre>, <pre>$</pre>). Also, it will show the player ID at the left of the player names when the user wants to send a private message with the <pre>@</pre> prefix.</span>
-        <span lang="pt">A barra de pontuação moderna agora mostrará <pre>></pre> à esquerda do nome dos jogadores que estejam sendo "filtrados" pelo atalho de remetente em uso (e.g. <pre>*</pre>, <pre>$</pre>). Além disso, também será mostrado o ID do jogador à esquerda do seu nome quando o usuário pretender mandar uma mensagem privada com o uso do prefixo <pre>@</pre>.</span>
+        <span lang="en">The Modern Scorebar now shows a indicator at the left of the name of the players in which will be "filtered" with the current chat shortcut being used. Also, it will show the player ID at the left of the player names when the user wants to send a private message.</span>
+        <span lang="pt">A barra de pontuação moderna agora mostrará um indicador à esquerda do nome dos jogadores que estejam sendo "filtrados" pelo atalho de chat em uso. Além disso, também será mostrado o ID do jogador à esquerda do seu nome quando o usuário pretender mandar uma mensagem privada.</span>
     </li>
     <li>
-        <span lang="en">On the ADCTF game mode, the defense team score is now shown as <pre>---</pre> instead of <pre>0</pre>.</span>
-        <span lang="pt">No modo de jogo ADCTF, a pontuação do time de defesa agora será exibida como <pre>---</pre> ao invés de <pre>0</pre>.</span>
+        <span lang="en">On the ADCTF game mode, the defense team score is now shown as --- instead of 0.</span>
+        <span lang="pt">No modo de jogo ADCTF, a pontuação do time de defesa agora será exibida como --- ao invés de 0.</span>
     </li>
     <li>
         <span lang="en">Quote system improved. Now there are global quotes (e.g. "Brightness Level: Six") and local quotes (e.g. "Used Steroids"). Global messages take precedence over local ones, and only the former be displayed while on Freecam Mode. Also, the classic Frag Messages now are properly separated per player.</span>
         <span lang="pt">Sistema das mensagems de quotes foi melhorado. Agora existem as quotes globais (e.g. "Brightness Level: Six") e as quotes locais (e.g. "Used Steroids"). As globais tem precedência sobre as locais, e apenas as globais serão exibidas durante o modo Câmera livre. Além disso, as mensagens clássicas de frag agora estão devidamente separadas por player.</span>
     </li>
     <li>
-        <span lang="en">When adding a new BOT on the <pre>NETPLAY OPTIONS > BOTS...</pre> menu, the next entry will attempt to reuse the same values from the previous entry added/edited.</span>
-        <span lang="pt">Ao adicionar um novo BOT pelo menu <pre>NETPLAY OPTIONS > BOTS...</pre>, a próxima entrada tentará manter os mesmos valores confirmados na entrada adicionada/modificada anteriormente.</span>
+        <span lang="en">When adding a new BOT on the menu, the next entry will attempt to reuse the same values from the previous entry added/edited.</span>
+        <span lang="pt">Ao adicionar um novo BOT pelo menu, a próxima entrada tentará manter os mesmos valores confirmados na entrada adicionada/modificada anteriormente.</span>
     </li>
     <li>
         <span lang="en">The RECORDING SETUP menu was renamed to DEMO/SPEC SETUP, since it now has options related not only to Demos, but also to the Spectator. Various itens inside it were also reordered.</span>
@@ -185,26 +112,12 @@
         <span lang="pt">A ordem das funções de teclas dentro do menu KEYBOARD SETUP foram reordenadas para fazerem mais sentido.</span>
     </li>
     <li>
-        <span lang="en">The <pre>OPTIONS > GAME OPTIONS > CHAT MODE [CLASSIC/BROADCAST/TO TEAM]</pre> had the <pre>TO TEAM</pre> item removed, as it was useless. Also, it was renamed to <pre>SIMPLIFIED CHAT [OFF/ON]</pre>.</span>
-        <span lang="pt">A opção <pre>OPTIONS > GAME OPTIONS > CHAT MODE [CLASSIC/BROADCAST/TO TEAM]</pre> teve seu item <pre>TO TEAM</pre> removida, pois era inútil. Além disso, a opção foi renomeada para <pre>SIMPLIFIED CHAT [OFF/ON]</pre>.</span>
+        <span lang="en">Chat mode TO TEAM was removed, as it was useless. Also, it was renamed to SIMPLIFIED CHAT [OFF/ON].</span>
+        <span lang="pt">A opção TO TEAM foi removida do chat mode, pois era inútil. Além disso, a opção foi renomeada para SIMPLIFIED CHAT [OFF/ON].</span>
     </li>
     <li>
-        <span lang="en">The <pre>OPTIONS > GAME OPTIONS > DISABLE PLAYER COLORS [ON/OFF]</pre> option was redesigned into <pre>PLAYER COLORS [CLASSIC/FORCE UNIQUE/UNRESTRICTED]</pre>. Remember that this is still a local setting, so player colors may b different for different users. The options now behave as follows:</span>        
-        <span lang="en">
-            <ul>
-                <li><strong>CLASSIC:</strong> forces the default sequential colors on the players. This is the option for players that dislike the new colors.</li>
-                <li><strong>FORCE UNIQUE:</strong> players with custom colors have priority on the color slots. In case of a duplication, the player with the smaller ID have preference. The rest of the players (the ones who did not picked a color + the ones with a duplicated color but with higher player ID) will get the remaining colors, in sequential order.</li>
-                <li><strong>UNRESTRICTED:</strong> like the above, but it allows duplicated colors. Players with color set to AUTO will still receive unused colors.</li>
-            </ul>
-        </span>
-        <span lang="pt">A opção <pre>OPTIONS > GAME OPTIONS > DISABLE PLAYER COLORS [ON/OFF]</pre> foi retrabalhada para <pre>PLAYER COLORS [CLASSIC/FORCE UNIQUE/UNRESTRICTED]</pre>. Lembre-se de que essa é uma opção local, então as cores dos jogadores podem ser exibidas de forma diferente para diferentes usuários. As opções agora como são a seguir:</span>
-        <span lang="pt">
-            <ul>                
-                <li><strong>CLASSIC:</strong> força as cores padrões sequencias nos jogadores. Esta é a opção para os jogadores que não gostam de cores customizadas.</li>
-                <li><strong>FORCE UNIQUE:</strong> jogadores que optaram por utilizar cores customizadas terão prioridade nos slots de cores. Em caso de duplicação, o jogador com o menor ID terá preferência. O resto dos jogadores (quem não escolher uma cor + quem escolheu duplicata e possui ID maior) receberá as cores restantes, em ordem sequencial.</li>
-                <li><strong>UNRESTRICTED:</strong> como a anterior, mas cores duplicadas são permitidas. Jogadores que deixarem sua cor setada como AUTO ainda receberão cores não utilizadas.</li>
-            </ul>
-        </span>
+        <span lang="en">The DISABLE PLAYER COLORS [ON/OFF] option was redesigned into <pre>PLAYER COLORS [CLASSIC/FORCE UNIQUE/UNRESTRICTED]</pre>. Remember that this is still a local setting, so player colors may b different for different users. </span>
+        <span lang="pt">A opção DISABLE PLAYER COLORS [ON/OFF] foi transformada para PLAYER COLORS [CLASSIC/FORCE UNIQUE/UNRESTRICTED]. Lembre-se de que essa é uma opção local, então as cores dos jogadores podem ser exibidas de forma diferente para diferentes usuários.</span>
     </li>
 </ul>
 
@@ -227,35 +140,22 @@
         <span lang="pt">Ao iniciar um novo jogo em multiplayer sem parametros de mapa (e.g. quando o jogo começa com o menu aberto e com o fundo alienígena verde), o jogo não irá mais acusar falsamente um Out Of Sync.</span>
     </li>
     <li>
-        <span lang="en">Command line <pre>-color</pre> now works correctly with colors 13, 14, 15 and 16.</span>
-        <span lang="en">Linha de comando <pre>-color</pre> agora funciona corretamente com as cores 13, 14, 15 e 16.</span>
+        <span lang="en">Command line -color now works correctly with colors 13, 14, 15 and 16.</span>
+        <span lang="pt">Linha de comando -color agora funciona corretamente com as cores 13, 14, 15 e 16.</span>
     </li>
     <li>
         <span lang="en">No more false positives on the obituaries list for AutoAimed RPGs with bad hit detection.</span>
-        <span lang="en">Não haverá mais falso positivos para RPGs "auto-aimadas" com bug na detecção de hit na lista de obituários.</span>
+        <span lang="pt">Não haverá mais falso positivos para RPGs "auto-aimadas" com bug na detecção de hit na lista de obituários.</span>
     </li>
     <li>
         <span lang="en">The player informations (e.g. color, team, name) will be properly synced for everyone during in map transitions that result from a normal map advance (e.g. hitting a nukebutton).</span>
-        <span lang="en">As informações dos jogadores (ex: cor, time, nome) será corretamente sincornizado para todos no momento da transição de mapa que ocorra por avanó normal de mapa (ex: aperto de nukebutton).</span>
+        <span lang="pt">As informações dos jogadores (ex: cor, time, nome) será corretamente sincornizado para todos no momento da transição de mapa que ocorra por avanó normal de mapa (ex: aperto de nukebutton).</span>
     </li>
     <li>
         <span lang="en">The new Pipebomb trails from FORCE OUTLINES was removed because it was resulting in out of syncs during demo playback.</span>
-        <span lang="en">Os novos traçados das pipebombs do FORCE OUTLINES foi removido pois estava resultando em perda de sincronia na reprodução de demos.</span>
+        <span lang="pt">Os novos traçados das pipebombs do FORCE OUTLINES foi removido pois estava resultando em perda de sincronia na reprodução de demos.</span>
     </li>
 </ul>
-
-<h2>
-    <span lang="en">xDuke Bug Fixes</span>
-    <span lang="pt">Correções de Bugs do xDuke</span>
-</h2>
-
-<ul>
-    
-</ul>
-
-
-
-
 
 <h2>
     <span lang="en">Original Bug Fixes</span>
@@ -268,3 +168,12 @@
         <span lang="pt">Agora o jogador mais proximo que matar um monstro corretamente receberá a kill, ao invés de ir para o jogador mais proximo (ou, sempre ser atribuida ao pjogador local, no caso do RECON).</span>
     </li>   
 </ul>
+
+ADICIONAR:
+    - fixed a bug where mortar trail sprites where being rendered wrong
+    - fixed a bug related to overhead info character aligment
+    - file listing screens now auto update when you open then
+    - 
+
+<img src="">
+R.I.P Levellord
