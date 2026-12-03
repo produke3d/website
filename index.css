@@ -1,5 +1,6 @@
 html {
     scrollbar-gutter: stable;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -21,87 +22,4 @@ body {
         margin-bottom: 0px !important;
     }
     
-}
-
-div#container {
-
-    display: flex;
-    justify-content: center;
-    flex-direction: row;    
-    gap: 32px;
-
-    div#content {
-        background-color: #0E0E0E;
-        border-radius: 10px;
-        padding: 32px;
-        width: 800px;
-        height: min-content;
-        gap: 32px;
-        display: flex;
-        flex-direction: column;
-        section {
-            /* navbar height + flex gap */
-            scroll-margin-top: calc(45px + 32px);
-        }
-    }
-
-    @media (pointer: coarse) and (hover: none) {
-        width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        flex-direction: row !important;
-        justify-content: flex-start;
-        gap: 0;
-        flex-grow: 1;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        div#menu, div#content {
-            border-radius: 0px !important;
-            flex: 0 0 100%;
-            width: 100% !important;
-            min-width: 100%;
-            box-sizing: border-box;
-            scroll-snap-align: start;
-        }
-
-        div#content {
-            border-left: 5px solid #BBA247;
-        }
-
-        div#menu {
-            border-right: 5px solid #BBA247;
-        }
-
-    }            
-
-}
-
-button#back-to-top {    
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    z-index: 9999;
-    background-color: #0E0E0E;
-    background-image: url("{$common}/res/icons/up.svg");
-    background-size: 32px 32px;
-    background-repeat: no-repeat;
-    background-position: 50%;
-    width: 64px;
-    height: 64px;
-    border: 1px solid #3E3E3E;
-    filter: drop-shadow(5px 5px 5px black);
-    &:hover {
-        background-color: lightgray;
-    }
-    @media (pointer: coarse) and (hover: none) {
-        display: none;
-    }
 }

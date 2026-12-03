@@ -1,6 +1,6 @@
 select:not(#lang), input:not([type="checkbox"]) {
     background-color: black;
-    border-radius: 5px;
+    border-radius: 8px;
     border: 1px solid darkgray;
     padding: 8px;
     font-weight: bold;    
@@ -114,6 +114,12 @@ table {
 h1, h2, h3, h4, h5 {
     margin: 0px;
     position: relative;
+}
+
+iframe {
+    border: 1px solid #2C2C2C;
+    box-shadow: 5px 5px 15px black;
+    border-radius: 10px;
 }
 
 :not(div#menu) ul li:not(:where(div#menu ul li)) {

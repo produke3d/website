@@ -27,14 +27,13 @@ div#menu {
                 width: calc(100% - 16px);
                 line-height: 32px;
                 padding-left: 16px;
-                border-radius: 5px;
             }
         }
         
         & li.active {        
-            font-weight: bold;
-            border-radius: 5px;
+            font-weight: bold;            
             & > a {
+                border-radius: 5px;
                 background-color: var(--progold);   
                 color: black;
             }

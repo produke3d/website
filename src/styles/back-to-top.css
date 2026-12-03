@@ -1,0 +1,21 @@
+button#back-to-top {    
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 9999;
+    background-color: #0E0E0E;
+    background-image: url("{$common}/res/icons/up.svg");
+    background-size: 32px 32px;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #3E3E3E;
+    filter: drop-shadow(5px 5px 5px black);
+    &:hover {
+        background-color: lightgray;
+    }
+    @media (pointer: coarse) and (hover: none) {
+        display: none;
+    }
+}

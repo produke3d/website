@@ -1,0 +1,41 @@
+div.alert {
+    
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 18px;
+    padding: 16px;    
+
+    border-radius: 10px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-size: 48px;
+    background-position: left 16px top 16px;
+
+    &.attention {
+        color: black;
+        background-color: var(--progold);
+        background-image: url("{$common}/res/icons/nuclear.svg");
+        padding-left: 80px;
+        span.title {
+            font-weight: 800;
+        }
+        span.message {
+            font-weight: bold;
+        }
+    }
+
+    &.tip {
+        background-color: #1E1E1E;
+        border-left: 10px solid var(--progold);
+        span.title {
+            font-weight: bold;
+            color: var(--progold);
+        }
+        span.message {
+            color: white;
+        }
+    }
+
+}
