@@ -48,11 +48,11 @@ div#container {
         }
 
         div#content {
-            border-left: 5px solid #BBA247;
+            /* border-left: 5px solid #BBA247; */
         }
 
         div#menu {
-            border-right: 5px solid #BBA247;
+            /* border-right: 5px solid #BBA247; */
         }
 
     }            
