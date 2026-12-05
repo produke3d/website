@@ -4,7 +4,7 @@
   "description": "produke website",
   "main": "transpile",
   "scripts": {
-    "transpile": "node transpile.js http://127.0.0.1:3000/produke/website/bin"
+    "transpile": "node transpile.js http://127.0.0.1:3001/produke/website/bin"
   },
   "author": "phcs93",
   "license": "ISC"

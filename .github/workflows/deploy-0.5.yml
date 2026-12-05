@@ -1,0 +1,38 @@
+name: Deploy 0.5
+
+on:
+  push:
+    branches:
+      - "0.5"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node transpile.js https://produke3d.github.io/temporary-website-0.5
+
+      - uses: actions/checkout@v4
+        with:
+          repository: produke3d/temporary-website-0.5
+          token: ${{ secrets.TEMPORARY_WEBSITE_TOKEN }}
+          path: temporary-website
+
+      - name: Publish site
+        run: |
+          rsync --archive --delete --exclude=.git/ bin/ temporary-website/
+          git -C temporary-website config user.name "github-actions[bot]"
+          git -C temporary-website config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C temporary-website add --all
+          if git -C temporary-website diff --cached --quiet; then
+            echo "No site changes to publish."
+          else
+            git -C temporary-website commit -m "Deploy website from $GITHUB_SHA"
+            git -C temporary-website push
+          fi
