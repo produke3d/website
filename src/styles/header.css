@@ -5,6 +5,8 @@ div#header {
     gap: 16px;
     padding: 32px;    
     align-items: center;
+    position: relative;
+    overflow: clip;
     background-image: url("{$common}/res/bighole.png");
 
     img#symbol {
@@ -28,6 +30,7 @@ div#header {
         font-size: 24px;
         line-height: 1;    
         letter-spacing: 1px;
+        white-space: nowrap;
         filter: url(#stamp-text-texture);
         animation: pulse 2s ease-in-out infinite;
 
