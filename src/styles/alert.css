@@ -5,13 +5,14 @@ div.alert {
     gap: 4px;
     font-size: 18px;
     padding: 16px;    
-
     border-radius: 10px;
+    box-shadow: 5px 5px 15px black;
+
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
     background-size: 48px;
-    background-position: left 16px top 16px;
+    background-position: left 16px top 16px;    
 
     &.attention {
         color: black;
