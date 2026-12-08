@@ -72,13 +72,24 @@ p {
 
 pre {
     display: inline;
-    border: 1px solid gray;
     border-radius: 5px;
     padding: 4px 8px;
-    background-color: #1E1E1E;
+    background-color: #2E2E2E;
+    &.no-break {
+        white-space: nowrap;
+    }
     @media (pointer:none), (pointer:coarse) {
-        text-wrap: auto;
-        line-break: anywhere;
+        white-space: pre-wrap;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
+        line-break: normal;
+    }
+    &.gold {
+        background-color: var(--progold);
+        color: #1E1E1E;
+        border: none;
+        font-weight: bold;
     }
 }
 
