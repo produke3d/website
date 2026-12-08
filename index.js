@@ -1,27 +1,5 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // mobile container height
-    // if (window.matchMedia("(pointer: coarse) and (hover: none)").matches) {
-    //     const container = document.getElementById("container");
-    //     const menu = document.getElementById("menu");
-    //     const content = document.getElementById("content");
-    //     if (container && menu && content) {
-    //         const updateContainerHeight = () => {
-    //             const activePanel = container.scrollLeft < container.clientWidth / 2 ? menu : content;
-    //             container.style.height = `${activePanel.scrollHeight}px`;
-    //         };
-    //         container.scrollLeft = container.scrollWidth;
-    //         updateContainerHeight();
-    //         container.addEventListener("scroll", updateContainerHeight, { passive: true });
-    //         window.addEventListener("load", updateContainerHeight);
-    //         window.addEventListener("resize", updateContainerHeight);
-
-    //         const panelResizeObserver = new ResizeObserver(updateContainerHeight);
-    //         panelResizeObserver.observe(menu);
-    //         panelResizeObserver.observe(content);
-    //     }
-    // }
-
     // supported languages
     const supportedLangs = ["en", "pt"];
 
