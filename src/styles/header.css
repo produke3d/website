@@ -47,6 +47,12 @@ div#header {
 
 }
 
+@media (pointer: coarse) and (hover: none) {
+    div#header {
+        display: none;
+    }
+}
+
 @keyframes pulse {
     0%, 100% {
         transform: rotate(20deg) scale(1);
