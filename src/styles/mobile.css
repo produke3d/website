@@ -7,4 +7,16 @@
         box-sizing: border-box !important;
     }
 
+    video {
+        width: 100% !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    iframe {
+        width: 100% !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+    }
+
 }

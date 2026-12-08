@@ -1,26 +1,26 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
     // mobile container height
-    if (window.matchMedia("(pointer: coarse) and (hover: none)").matches) {
-        const container = document.getElementById("container");
-        const menu = document.getElementById("menu");
-        const content = document.getElementById("content");
-        if (container && menu && content) {
-            const updateContainerHeight = () => {
-                const activePanel = container.scrollLeft < container.clientWidth / 2 ? menu : content;
-                container.style.height = `${activePanel.scrollHeight}px`;
-            };
-            container.scrollLeft = container.scrollWidth;
-            updateContainerHeight();
-            container.addEventListener("scroll", updateContainerHeight, { passive: true });
-            window.addEventListener("load", updateContainerHeight);
-            window.addEventListener("resize", updateContainerHeight);
+    // if (window.matchMedia("(pointer: coarse) and (hover: none)").matches) {
+    //     const container = document.getElementById("container");
+    //     const menu = document.getElementById("menu");
+    //     const content = document.getElementById("content");
+    //     if (container && menu && content) {
+    //         const updateContainerHeight = () => {
+    //             const activePanel = container.scrollLeft < container.clientWidth / 2 ? menu : content;
+    //             container.style.height = `${activePanel.scrollHeight}px`;
+    //         };
+    //         container.scrollLeft = container.scrollWidth;
+    //         updateContainerHeight();
+    //         container.addEventListener("scroll", updateContainerHeight, { passive: true });
+    //         window.addEventListener("load", updateContainerHeight);
+    //         window.addEventListener("resize", updateContainerHeight);
 
-            const panelResizeObserver = new ResizeObserver(updateContainerHeight);
-            panelResizeObserver.observe(menu);
-            panelResizeObserver.observe(content);
-        }
-    }
+    //         const panelResizeObserver = new ResizeObserver(updateContainerHeight);
+    //         panelResizeObserver.observe(menu);
+    //         panelResizeObserver.observe(content);
+    //     }
+    // }
 
     // supported languages
     const supportedLangs = ["en", "pt"];
@@ -36,8 +36,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "en": "SWITCH TO ENGLISH",
         "pt": "MUDAR PARA PORTUGUÊS"
     };
-
-    const langBox = document.getElementById("lang");
 
     // shows a tooltip suggesting the user to change the language
     function suggestLanguage(lang) {
@@ -65,16 +63,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+    // get lang selector
+    const langElement = document.getElementById("lang");
+
     // set combobox language to current url language
-    langBox.value = urlLang;
+    langElement.value = urlLang;
 
     // change language combobox event
-    langBox.onchange = (e) => {
+    langElement.onchange = (e) => {
         const selector = `link[hreflang="${e.target.value}"]`;
         const href = document.querySelector(selector).href
         window.location.href = href;
     };
 
+    // get current url
     const currentUrl = window.location.href;
 
     // set current navbar link

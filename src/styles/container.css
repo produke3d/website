@@ -21,7 +21,8 @@ div#container {
     }
 
     @media (pointer: coarse) and (hover: none) {
-        width: 100%;
+
+        /* width: 100%;
         min-width: 0;
         box-sizing: border-box;
         overflow-x: auto;
@@ -45,7 +46,7 @@ div#container {
             min-width: 100%;
             box-sizing: border-box;
             scroll-snap-align: start;
-        }
+        } */
 
         div#content {
             /* border-left: 5px solid #BBA247; */
