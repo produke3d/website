@@ -13,6 +13,11 @@ div#navbar {
     top: 0;
     z-index: 999;
     margin-bottom: 32px;
+
+    /* hide mobile controls */
+    label[for="hamburger"] {
+        display: none;
+    }
     
     div#links {
         position: absolute;
@@ -28,6 +33,10 @@ div#navbar {
         span.separator {
             border-left: 1px solid var(--progold);
         }
+    }
+
+    img#icon {
+        display: none;
     }
 
     div#suggestion {
@@ -58,11 +67,6 @@ div#navbar {
         height: 17px;
     }
 
-    /* hide mobile controls */
-    label[for="hamburger"] {
-        display: none;
-    }
-
 }
 
 @media (pointer: coarse) and (hover: none) {
@@ -75,7 +79,7 @@ div#navbar {
         label[for="hamburger"] {
 
             display: block;
-            flex-grow: 1;
+            flex-grow: 0;
 
             input {
                 display: none;
@@ -104,6 +108,24 @@ div#navbar {
 
         &:has(label>input:not(:checked)) {
             div#links {
+                display: none;
+            }
+        }
+
+        img#icon {
+            display: block;
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            /* width: 17px;*/
+            height: 17px; 
+            transform: translateX(-50%);
+            pointer-events: none;
+            image-rendering: pixelated;
+        }
+
+        div#suggestion {
+            span {
                 display: none;
             }
         }
