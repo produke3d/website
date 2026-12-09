@@ -84,6 +84,30 @@ div#container {
             }
         }
 
+        div#menu::after, div#content::before {
+
+            position: absolute;
+            /* top: 32px; */
+
+            height: calc(100vh - 64px - 45px); /* fallback */
+            height: calc(100dvh - 64px - 45px);
+            border: 1px solid red;
+
+            display: flex;
+            align-items: center;
+            color: lightgray;
+        }
+
+        div#menu::after {
+            content: "\25C0\FE0E"; /* ◀ */
+            left: -16px;
+        }
+
+        div#content::before {
+            left: 0px;
+            content: "\25B6\FE0E"; /* ▶ */
+        }
+
     }
 
 }
