@@ -103,7 +103,7 @@ div#navbar {
             left: auto;
             width: 100%;
             margin-top: 16px;
-            a:not(.mobile) {
+            a:not(.mobile):not(.home) {
                 display: none;
             }
             a.mobile {
