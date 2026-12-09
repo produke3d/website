@@ -30,6 +30,9 @@ div#navbar {
         a.active {
             text-decoration: underline;
         }
+        a.mobile {
+            display: none;
+        }
         span.separator {
             border-left: 1px solid var(--progold);
         }
@@ -100,6 +103,12 @@ div#navbar {
             left: auto;
             width: 100%;
             margin-top: 16px;
+            a:not(.mobile) {
+                display: none;
+            }
+            a.mobile {
+                display: block;
+            }
             span.separator {
                 border-left: none;
                 border-bottom: 1px solid var(--progold);

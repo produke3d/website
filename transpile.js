@@ -335,6 +335,10 @@ function BuildNavbar() {
             links.push(`
                 <a href="${link}" lang="${lang}">${titleTagMatch}</a>
             `);
+            // mobile link has a #menu anchor for better navigation
+            links.push(`
+                <a href="${link}#menu" lang="${lang}" class="mobile">${titleTagMatch}</a>
+            `);
         }
         html.push(links.join(""));
     }
