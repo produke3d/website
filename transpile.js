@@ -412,7 +412,7 @@ function AddCommonHtmlToPages() {
                 .replace("{menu}", menuHtml)
                 .replace("{content}", `
                     <div id="content">
-                        <section id="${translatedPageId}">
+                        <section ${translatedPageId ? `id="${translatedPageId}"` : ""}>
                             <div class="flex-rows flex-gap-32">
                                 ${currentHtml}
                             </div>

@@ -8,10 +8,10 @@
     <label lang="pt" for="filter-only-finished">APENAS FINALIZADAS</label>
 </label>
 
-<div id="demos"></div>
+<div id="demo-list"></div>
 
 <style>
-    div#demos {
+    div#demo-list {
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -202,7 +202,7 @@
 
             /*<td style="white-space: nowrap;">${getPlayers(demo)}</td>*/
 
-            document.getElementById("demos").insertAdjacentHTML("afterbegin", demoHtmls.join(""));
+            document.getElementById("demo-list").insertAdjacentHTML("afterbegin", demoHtmls.join(""));
 
         }
 

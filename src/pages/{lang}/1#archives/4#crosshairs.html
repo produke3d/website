@@ -1,7 +1,7 @@
 <title lang="en">Crosshairs</title>
 <title lang="pt">Miras</title>
 
-<div id="crosshairs" class="grid grid-2-columns grid-gap-32"></div>
+<div id="crosshair-list" class="grid grid-2-columns grid-gap-32"></div>
 
 <script src="./../../../../lib/build.js/build.js"></script>
 
@@ -29,7 +29,7 @@
         const gzipBytes = await (await fetch(crosshairDatabaseUrl)).arrayBuffer();
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const crosshairDatabase = JSON.parse(await new Response(stream).text());
-        const crosshairs = document.getElementById("crosshairs");
+        const crosshairs = document.getElementById("crosshair-list");
         const crosshairElements = [];
 
         for (const crosshair of crosshairDatabase) {
