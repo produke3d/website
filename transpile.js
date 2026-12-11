@@ -375,6 +375,7 @@ function AddCommonHtmlToPages() {
             let alternatesHtml = [];
             
             const pageId = entry.parentPath.split("/").pop();
+            
             // if home index.html
             if (pageId === lang) {
                 for (const l of langs) {
@@ -403,10 +404,21 @@ function AddCommonHtmlToPages() {
 
             }
 
+            const path = `${entry.parentPath}/${entry.name}`;
+            const translatedPageId = pageId !== lang ? GetTranslatedPageId(path, lang) : null;
+
             // replace placeholder on common html
             const replacedHtml = commonIndexHtml
                 .replace("{menu}", menuHtml)
-                .replace("{content}", `<div id="content">${currentHtml}</div>`)
+                .replace("{content}", `
+                    <div id="content">
+                        <section id="${translatedPageId}">
+                            <div class="flex-rows flex-gap-32">
+                                ${currentHtml}
+                            </div>
+                        </section>
+                    </div>
+                `)
                 .replace("{alternates}", alternatesHtml.join("\n"))
             ;
 
