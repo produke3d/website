@@ -8,9 +8,20 @@ div#anchors {
     width: 256px;
     padding: 32px;
     height: min-content;
-
+    max-height: calc(100vh - 45px - 32px - 64px - 32px);
+    overflow-y: auto;
     position: sticky;
     top: calc(45px + 32px);
+
+    /* dude, there are so many new things in css */
+    /* this changes the color scheme of the browser's default scroll bars! */
+    /* what else does it do? who knows? not me right now... */
+    @media (prefers-color-scheme: dark) {
+        color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+        color-scheme: light;
+    }
 
     span {
         font-weight: bold;
@@ -32,17 +43,28 @@ div#anchors {
         }
     }
     
-    li.active {        
-        font-weight: bold;            
-        & > a {
-            border-radius: 5px;
-            background-color: var(--progold);   
-            color: black;
-        }
+    li.active a {
+        position: relative;
     }
 
-    @media screen and (max-width: 1599px) {
+    li.active a::before {
+        content: "#";
+        position: absolute;
+        left: -0px;
+    }
+
+    li:has(a#back-to-top) {
+        border-top: 1px solid #2C2C2C;
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    @media screen and (max-width: 1527px) {
         display: none;
     }
 
 }
+
+/* ugh */
+html[lang="en"] li a#back-to-top:before { content: "Back to Top"; }
+html[lang="pt"] li a#back-to-top:before { content: "Voltar ao Topo"; }

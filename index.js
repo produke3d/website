@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
+    // =================================================================================
+    // lang
+    // =================================================================================
+
     // supported languages
     const supportedLangs = ["en", "pt"];
 
@@ -54,6 +58,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         window.location.href = href;
     };
 
+    // =================================================================================
+    // navbar highlight
+    // =================================================================================
+
     // get current url
     const currentUrl = window.location.href;
 
@@ -72,14 +80,71 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
+    // =================================================================================
+    // menu highlight
+    // =================================================================================
+
     // set current menu link
-    const activeMenuLink = document.querySelector(`div#menu a[href="${window.location.href.replace(/#.*/g, "")}"]`)
+    const activeMenuLink = document.querySelector(`div#menu a[href="${window.location.href.replace(/#.*/g, "")}"]`);
+
     if (activeMenuLink) {
         activeMenuLink.parentNode.classList.add("active");
     }
 
-    // back to top button
+    // =================================================================================
+    // anchor highlight
+    // =================================================================================
+
+    const content = document.querySelector("div#content");
+    const sections = Array.from(document.querySelectorAll("div#content > section section"));
+    const anchorItems = Array.from(document.querySelectorAll("div#anchors li"));
+    let topMostSection = null;
+
+    if (sections.length > 0) {
+
+        const updateAnchorHighlight = () => {
+
+            const isMobileLayout = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
+
+            if (isMobileLayout) {
+                anchorItems.forEach(item => item.classList.remove("active"));
+                return;
+            }
+
+            const topThreshold = 45+32+8;
+
+            topMostSection = sections[0];
+
+            for (const section of sections) {
+                if (section.getBoundingClientRect().top > topThreshold) break;
+                topMostSection = section;
+            }
+
+            const sectionRect = topMostSection.getBoundingClientRect();
+            const isSectionVisible = sectionRect.bottom > 0 && sectionRect.top < window.innerHeight;
+            const activeAnchor = isSectionVisible
+                ? Array.from(document.querySelectorAll("div#anchors a")).find(anchor => anchor.getAttribute("href") === `#${topMostSection.id}`)
+                : null;
+            const activeItem = activeAnchor ? activeAnchor.parentElement : null;
+
+            anchorItems.forEach(item => item.classList.toggle("active", item === activeItem));
+
+        };
+
+        window.addEventListener("scroll", updateAnchorHighlight, { passive: true });
+        window.addEventListener("resize", updateAnchorHighlight);
+        content.addEventListener("scroll", updateAnchorHighlight, { passive: true });
+
+        updateAnchorHighlight();
+
+    }
+    
+    // =================================================================================
+    // back to top
+    // =================================================================================
+
     const backToTop = document.getElementById("back-to-top");
+
     if (backToTop) {
         backToTop.onclick = e => {
             e.preventDefault(); 

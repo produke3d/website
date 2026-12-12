@@ -90,12 +90,9 @@ div#container {
         div#menu::after, div#menu+div#content::before {
 
             position: absolute;
-            /* top: 32px; */
 
             height: calc(100vh - 64px - 45px); /* fallback */
             height: calc(100dvh - 64px - 45px);
-            /* border: 1px solid red; */
-            /* background-color: #2E2E2E; */
 
             display: flex;
             align-items: center;
@@ -104,12 +101,12 @@ div#container {
 
         div#menu::after {
             content: "\25C0\FE0E"; /* ◀ */
-            left: -20px;
+            left: -16px;
             border-right: 4px solid #2E2E2E;
         }
 
         div#menu+div#content::before {
-            left: 4px;
+            left: 0px;
             content: "\25B6\FE0E"; /* ▶ */
             border-left: 4px solid #2E2E2E;
         }

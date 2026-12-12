@@ -434,8 +434,9 @@ function AddCommonHtmlToPages() {
                     }
                 }
 
+                // back to top
                 sections.push({
-                    id: "back-to-top",
+                    id: null,
                     title: null
                 });
 
@@ -443,7 +444,7 @@ function AddCommonHtmlToPages() {
                     <div id="anchors">
                         <span>${translatedTitle.toUpperCase()}</span>
                         <ul>
-                            ${sections.map(s => `<li><a href="#${s.id}"># ${s.title}</a></li>`).join("\n")}
+                            ${sections.map(s => `<li><a ${s.id ? "" : 'id="back-to-top"'} href="${s.id ? "#" + s.id : "javascript:;"}">${s.title ? s.title : ""}</a></li>`).join("\n")}
                         </ul>
                     </div>
                 `;
