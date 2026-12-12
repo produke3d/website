@@ -9,6 +9,9 @@ div#menu {
     padding: 32px;
     height: min-content;
 
+    position: sticky;
+    top: calc(45px + 32px);
+
     div {
     
         height: min-content;

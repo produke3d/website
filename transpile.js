@@ -6,6 +6,8 @@ const langs = ["en", "pt"];
 const domain = process.argv[2];
 const commonFolder = `${domain}/$common`;
 
+const anchorsDictionary = {};
+
 function GetTranslatedPageId(path, lang) {
     return fs.readFileSync(path, "utf-8")
         .match(new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i'))[1]                    
@@ -263,10 +265,10 @@ function RenameHtmlFilesToIndex() {
                         const translatedTitle = fs.readFileSync(path, "utf-8").match(new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i'))[1];
 
                         contents.push(`
-                            <section id="${translatedPageId}">
+                            <hr>
+                            <section id="${translatedPageId}" title="${translatedTitle}">
                                 <div class="flex-rows flex-gap-32">
                                     <h2>${translatedTitle} <a href="#${translatedPageId}">#</a></h2>
-                                    <hr style="margin: 0px;">
                                     ${content
                                         // remove titles
                                         .replace(
@@ -280,6 +282,18 @@ function RenameHtmlFilesToIndex() {
                                 </div>
                             </section>    
                         `);
+
+                        // we also add an entry to the page anchor dictionary
+                        if (!anchorsDictionary[pageId]) {
+                            anchorsDictionary[pageId] = {};
+                        }
+                        if (!anchorsDictionary[pageId][lang]) {
+                            anchorsDictionary[pageId][lang] = [];
+                        }
+                        anchorsDictionary[pageId][lang].push({
+                            id: translatedPageId,
+                            title: translatedTitle
+                        });
 
                         fs.rmSync(`${currentSrc}/${entry.name}/${file}`);
 
@@ -388,7 +402,12 @@ function AddCommonHtmlToPages() {
                 ;
             }
 
+            const path = `${entry.parentPath}/${entry.name}`;
+            const translatedPageId = pageId !== lang ? GetTranslatedPageId(path, lang) : null;
+            const translatedTitle = fs.readFileSync(path, "utf-8").match(new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i'))[1];
+
             let menuHtml = "";
+            let anchorsHtml = "";
 
             // if not home index.html
             if (pageId !== lang) {
@@ -402,23 +421,48 @@ function AddCommonHtmlToPages() {
                     </div>
                 `;
 
-            }
+                const sections = [];
 
-            const path = `${entry.parentPath}/${entry.name}`;
-            const translatedPageId = pageId !== lang ? GetTranslatedPageId(path, lang) : null;
+                const pid = pageId.split("#")[1];
+
+                if (anchorsDictionary[pid] && anchorsDictionary[pid][lang]) {
+                    for (const entry of anchorsDictionary[pid][lang]) {
+                        sections.push({
+                            id: entry.id,
+                            title: entry.title
+                        });
+                    }
+                }
+
+                sections.push({
+                    id: "back-to-top",
+                    title: null
+                });
+
+                anchorsHtml = `
+                    <div id="anchors">
+                        <span>${translatedTitle.toUpperCase()}</span>
+                        <ul>
+                            ${sections.map(s => `<li><a href="#${s.id}"># ${s.title}</a></li>`).join("\n")}
+                        </ul>
+                    </div>
+                `;
+
+            }
 
             // replace placeholder on common html
             const replacedHtml = commonIndexHtml
                 .replace("{menu}", menuHtml)
                 .replace("{content}", `
                     <div id="content">
-                        <section ${translatedPageId ? `id="${translatedPageId}"` : ""}>
+                        <section ${translatedPageId ? `id="${translatedPageId}"` : ""} title="${translatedTitle}">
                             <div class="flex-rows flex-gap-32">
                                 ${currentHtml}
                             </div>
                         </section>
                     </div>
                 `)
+                .replace("{anchors}", anchorsHtml)
                 .replace("{alternates}", alternatesHtml.join("\n"))
             ;
 
@@ -472,7 +516,7 @@ function FilterLangTags() {
                             `<title\\b[^>]*\\blang="${lang}"[^>]*>([\\s\\S]*?)<\\/title>`,
                             "gi"
                         ),
-                        `<h1 lang="${lang}">$1</h1><hr>`
+                        `<h1 lang="${lang}">$1</h1>`
                     )
                     .replace(new RegExp(`<([a-z0-9]+)\\b[^>]*\\blang="(?!${lang}")[^"]+"[^>]*>[\\s\\S]*?<\\/\\1>`, 'gi'), '')
                     .replace(new RegExp(`<([a-z0-9]+)\\b[^>]*\\blang="(?!${lang}")[^"]+"[^>]*\\/?>`, 'gi'), '')

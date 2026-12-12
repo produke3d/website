@@ -135,7 +135,7 @@ iframe, video {
     height: 600px;
 }
 
-:not(div#menu) ul li:not(:where(div#menu ul li)) {
+:not(div#menu):not(div#anchors) ul li:not(:where(div#menu ul li)):not(:where(div#anchors ul li)) {
 
     &:not(:last-child) {
         padding-bottom: 16px;
@@ -146,7 +146,7 @@ iframe, video {
         font-size: 1.2em;
     }
 
-    & ul > li:first-of-type:not(:where(div#menu ul li)) {
+    & ul > li:first-of-type:not(:where(div#menu ul li)):not(:where(div#anchors ul li)) {
         padding-top: 16px;
     }
 
