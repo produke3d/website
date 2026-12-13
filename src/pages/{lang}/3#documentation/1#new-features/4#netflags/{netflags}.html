@@ -6,8 +6,8 @@
 
 <span lang="en">Now, under <pre>Netplay Options</pre>, there is a new menu called <pre>NetFlags</pre>. You can toggle on/off most of the new features through here. Also, some of the original game options (shown in blue) have been moved to here, like setting wheter the match will be "spawn" or "no spawn", coop friendly fire, starting with keycards or not, etc.</span>
 <span lang="pt">Agora, dentro do menu <pre>Netplay Options</pre>, existe um novo menu chamado <pre>NetFlags</pre>. Você pode ligar/desligar a maioria das novas funcionalidades por aqui. E também algumas das opções originais do jogo (exibidas em azul) foram movidas para cá, como configurar se a partida vai ser "spawn" ou "no spawn", fogo amigo no coop, começar a partida com os keycards ou não, etc.</span>
-<span lang="en">The number shown above the menu is a <strong style="color: var(--progold);">bitfield</strong> representing all enabled flags, go to <a href="#command-line-arguments">command line arguments</a> to learn more. You can use the <a href="#args-builder">args builder</a> to generate the argument.</span>
-<span lang="pt">O número exibido acima do menu é um <strong style="color: var(--progold);">bitfield</strong> que representa todas as flags habilitadas, vá para <a href="#command-line-arguments">argumentos de linha de comando</a> para entender mais. Você pode utilizar o <a href="#args-builder">construtor de argumentos</a> para gerar o argumento.</span>
+<span lang="en">The number shown above the menu is a <strong style="color: var(--progold);">bitfield</strong> representing all enabled flags, go to <a href="{domain}/en/documentation/for-developers/command-line-arguments/">command line arguments</a> to learn more. You can use the <a href="{domain}/en/documentation/for-developers/args-builder/">args builder</a> to generate the argument.</span>
+<span lang="pt">O número exibido acima do menu é um <strong style="color: var(--progold);">bitfield</strong> que representa todas as flags habilitadas, vá para <a href="{domain}/pt/documentacao/para-desenvolvedores/argumentos-de-linha-de-comando/">argumentos de linha de comando</a> para entender mais. Você pode utilizar o <a href="{domain}/pt/documentacao/para-desenvolvedores/construtor-de-argumentos/">construtor de argumentos</a> para gerar o argumento.</span>
 <img src="{$common}/res/screenshots/netflags.gif" alt="netflags" class="screenshot">
 
 <table>
@@ -99,10 +99,10 @@
             <td>
                 <span lang="en">Originally a built-in behavior of DM(SPAWN) and DM(NO SPAWN).<br/>
                     No keycard will be spawned on the map.<br/>
-                    Not to be confused with players spawning already having the keycards on PVP modes, that is now part of the <a href="#starting-inventory"><b>Starting Inventory</b></a> options.</span>
+                    Not to be confused with players spawning already having the keycards on PVP modes, that is now part of the <a href="{domain}/en/documentation/new-features/netflags/starting-inventory/"><b>Starting Inventory</b></a> options.</span>
                 <span lang="pt">Originalmente uma característica embutida nos modos DM(SPAWN) e DM(NO SPAWN).<br/>
                     Nenhum cartão de acesso aparecerá no mapa.<br/>
-                    Não confundir com o jogador já nascer tendo os cartões em modos PVP, isso é agora parte das opções de <a href="#starting-inventory"><b>Inventário Inicial</b></a>.</span>
+                    Não confundir com o jogador já nascer tendo os cartões em modos PVP, isso é agora parte das opções de <a href="{domain}/pt/documentacao/novas-funcionalidades/netflags/inventario-inicial/"><b>Inventário Inicial</b></a>.</span>
             </td>
         </tr>        
         <tr>
@@ -370,7 +370,7 @@
                 <span lang="en">Makes it so the <strong style="color: var(--progold);">Extra Lives</strong>, the elapsed time as well as the player's current scores/damage inflicted will pass to the next map of an episode.<br/>
                     Note that this also makes the <strong style="color: var(--progold);">time limit</strong> be for the whole episode instead of being per map.<br/>
                     Only for the game modes against monsters (COOP/Survival).</span>
-                <span lang="pt">Faz com que a quantidade de <strong style="color: var(--progold);">Vidas Extras</strong>, o tempo decorrido, assim como a pontuação e a contagem de dano dos jogadores, passem para o próximo mapa de um episódio.<br/>
+                <span lang="pt">Faz com que a quantidade de <strong style="color: var(--progold);">Vidas Extras</strong>, o tempo decorrido como também as pontuações/contagem de dano dos jogadores passem para o próximo mapa de um episódio.<br/>
                     Note que isso também fará com que o <strong style="color: var(--progold);">limite de tempo</strong> seja para todo o episódio, ao inves de ser por mapa.<br/>
                     Somente para os modos de jogo contra monstros (Cooperativo/Sobrevivência).</span>
             </td>
@@ -452,14 +452,14 @@
                 <span lang="pt">Arsenal Rebalance<br/><em><small>Rebalanceamento Do Arsenal</small></em></span>
             </td>
             <td>
-                <span lang="en">Rebalance of certain weapons/items so they are more useful. For the complete list of changes, see <a href="#nightvision-full-visibility">this</a>.</span>
-                <span lang="pt">Rebalanceamento de certas armas/items para que eles sejam mais úteis. Para a lista completa de mudanças, veja <a href="#nightvision-full-visibility">isto.</span>
+                <span lang="en">Rebalance of certain weapons/items so they are more useful. For the complete list of changes, see <a href="{domain}/en/documentation/game-modifiers/arsenal-rebalance/nightvision-full-visibility/">this</a>.</span>
+                <span lang="pt">Rebalanceamento de certas armas/items para que eles sejam mais úteis. Para a lista completa de mudanças, veja <a href="{domain}/pt/documentacao/modificadores-do-jogo/rebalanceamento-do-arsenal/visibilidade-maxima-com-nightvision/">isto</a>.</span>
             </td>
         </tr>
         <tr>
             <td>
                 <span lang="en">Laser Invisible W/O Nightvision</span>
-                <span lang="pt">Laser Invisible W/O Nightvision<br/><em><small>Laser invisível sem Nightvision</small></em></span>
+                <span lang="pt">Laser Invisible W/O Nightvision<br/><em><small>Laser Invisível Sem Nightvision</small></em></span>
             </td>
             <td>
                 <span lang="en">Tripbomb lasers will only be visible if Nightvision is on.<br/>
@@ -483,12 +483,12 @@
         <tr>
             <td>
                 <span lang="en">Destructible Cameras</span>
-                <span lang="pt">Câmeras destrutíveis<br/><em><small>Câmeras destrutíveis</small></em></span>
+                <span lang="pt">Destructible Cameras<br/><em><small>Câmeras Destrutíveis</small></em></span>
             </td>
             <td>
                 <span lang="en">Cameras are now destructible.<br/>
                     Same effect as line 54 from USER.CON.</span>
-                <span lang="pt">As câmeras agora podem ser destruídas.<br/>
+                <span lang="pt">Câmeras serão destrutíveis.<br/>
                     Mesmo efeito da linha 54 do USER.CON.</span>
             </td>
         </tr>
@@ -540,7 +540,7 @@
 	                (b) Os filtros de paleta para itens/armas/botões/rachaduras serem exclusivas de certos modos de jogo (similar para como a paleta 1 faz com que itens sejam exclusivos em jogos multiplayer) se comportarão como o fdiltro padrao de apenas-multiplayer (e.g. pal 1);<br/>
                     (c) Se a posição X/Y de um ponto de nascimento é compartilhado por 2 setores (i.e. SOS), então o player talvez nascerá no setor errado (só para o primeiro nascimento), ao invés de nascer no setor em que a sprite APLAYER foi colocada (ex: E2L11 - Lunatic Fringe(P3, P4, P5, P6), E4L9 - Derelitic(P5, P6), h-32.map(P3));<br/>
                     (d) No COOP, todo mundo iniciará o próximo mapa com os pontos de vida do P1;<br/>
-                    (e) No COOP, ao passar para o próximo mapa segurando uma arma sem munição, o jogador continuará com essa arma, e o jogo NÃO trocará automaticamente para outra arma que tenha munição;
+                    (e) No COOP, ao passar para o próximo mapa segurando uma arma sem munição, o player começará segurando essa mesma arma e o jogo NÃO trocará sozinho para outra arma que tenha munição;
                 </span>
             </td>
         </tr>
@@ -570,7 +570,7 @@
                 <span lang="pt">[DOS] Invalid Shrink States<br/><em><small>Estados Inválidos de Encolhimento</small></em></span>
             </td>
             <td>
-                <span lang="en">Recreates certain bugs related to when players can be shrunk:<br/>
+                <span lang="en">Recreates certain bugs related to when the players can be shrinked:<br/>
                     (a) If a player is stomped before the shrinking animation is completed AND if he respawn immediately after, he will respawn on a shrinking state (and may be stomped again), like it was on the original game;<br/>
                     (b) When a player gets hit by a shrinker shot while shrinking (got hit twice, one hit right after the other), when growing back to normal he would immediately shrink again, due to the 2nd hit being stored/queued;
                 </span>
@@ -587,7 +587,7 @@
             </td>
             <td>
                 <span lang="en">Enables a DOS Duke bug in which actors that are hit directly with a shrinker projectile may not actually be shrunk. On the original game, when the Shrinker projectile hits something it spawns a small radius/area of effect and actors inside that area will be shrunk (the hit by itself had no effect). Most of the time the radius is big enough to reach the actor that was hit, but that wasn't always the case. The most famous example was auto aimed Shrinker shots against mini blatlelords, but the bug could happen against most actors, including other players in a Dukematch.</span>
-                <span lang="pt">Restaura um bug do Duke para DOS que podia impedir que atores atingidos diretamente por um projétil da Shrinker fossem encolhidos. No jogo original, o projétil criava um pequeno efeito em área ao atingir algo, encolhendo os atores dentro dela; o impacto direto não tinha efeito. Na maioria das vezes, a área alcançava o ator atingido, mas isso nem sempre acontecia. O caso mais conhecido ocorria ao usar a mira automática para atirar com a Shrinker em mini Battlelords, mas o bug podia afetar a maioria dos atores, inclusive outros jogadores em uma partida Dukematch.</span>
+                <span lang="pt">Libera um bug do Duke de DOS no qual actors acertados diretamente por um projétil encolhedor podiam não ser encolhidos. No jogo original, quando o projétil encolhedor acerta algo, ele cria um pequeno efeito em área que faz com que actors em seu alcance sejam encolhidos (o hit em si não tinha efeito algum). Na maior parte do tempo essa área é grande o suficiente para alcançar o actor atingido, mas esse nem sempre era o caso. O exemplo mais comum seria, utilizando a mira automática, atirar com a Shrinker contra mini battlelords, mas o bug pode ocorrer contra a maioria dos actors, incluindo também outros jogadores numa partida Dukematch.</span>
             </td>
         </tr>        
         <tr>
@@ -611,20 +611,20 @@
                     (b) No automatic switch into an alternate weapon when the the ammo of the current weapon is depleted, like it was in DOS (e.g. the game doesn't even look if the Expander has ammo or not; when looking for the slot7 it only checks for the Shrinker);<br/>
                     (c) Next/Previous Weapon will NOT work when the current weapon is the Pipebomb's Hand Detonator;<br/>
                     (d) Next Weapon will switch to empty Pistol when you don't have ammo for anything, instead of doing nothing;<br/>
-                    (e) Attempting to fast-switch with Next/Previous Weapon will always select Expander/NOTHING, respectively, instead of behaving as expected;<br/>
-                    (f) Involuntary weapon switches caused by pressing another weapon key near the end of the firing animation, as in DOS (e.g., fire the Shotgun, wait until midway through the firing animation—doing this sooner will cancel the animation and trigger a fast weapon switch instead—then press and hold the RPG key until the firing animation ends. Fire the Shotgun again: after firing, the game will quickly switch to the RPG. This happens because a bug leaves the RPG key stored and uses it to cancel the animation);<br/>
-                    (g) A buggy empty auto-switch can occur when performing the previous bug (c) if the stored weapon is also the current weapon and has only 1 ammo left, as in DOS (e.g., get an RPG and use its ammo until only 1 shot remains. Fire the Shotgun and store the RPG switch as described in (c), but do not fire the Shotgun again. Instead, press the RPG key to switch weapons, then fire. The game will fire the last RPG rocket and attempt the same involuntary switch as in the previous bug. Because the weapon it tries to switch to has no ammo, the switch fails, leaving the player stuck with the RPG and unable to fire);<br/>
+                    (e) Attempting to do a fast weapon switch into Next/Previous Weapon will always result into Expander/NOTHING, respectively, instead of the expected behavior;<br/>
+                    (f) Involuntary weapon switches due to having another weapon key being pressed during the end of the firing animation, like it was in DOS (e.g fire with the Shotgun, wait for the middle of the firing animation (doing it sooner will result in a fire animation cancel for a fast weapon switch, and that won't trigger the bug), then press the RPG key and keep it held until the firing animation ends. Now, fire again with the Shotgun: after firing, the game will perform an involuntary fast switch into the RPG - what happens is that, due to a bug, the game kept the RPG key stored, and will use it for the animation cancel, since that's not cleared);<br/>
+                    (g) Buggy empty auto switch when performing the previous bug (c) if the stored weapon is also the current weapon and that weapon has only 1 ammo left, like it was in DOS (e.g. first, get an RPG and spend its ammo until it has only 1 shot left. Now, fire with a Shotgun and "store" the RPG weapon switch "stored" (like explained on the case (c)), but do not fire with the Shotgun again, instead, press the RPG key yourself to switch weapons and only press the fire key - the game will fire the last RPG rocket and will try to do the same involuntary switch as the previous bug, but that will fail since the weapon it's trying to switch to has no ammo - leaving the game without knowing what to do, resulting in the player getting stuck with the RPG and unable to fire);<br/>
                     (h) Buggy empty auto switch after stomping a shrunk player (e.g. if shooting twice from point-blank (without releasing fire) with a Shrinker with exactly 2 ammo, after the stomp the player will be stuck with a non-flashing Shrinker and will be unable to fire);
                 </span>
                 <span lang="pt">Recria certos bugs relacionados à troca de armas que ocorriam no duke de DOS:<br/>
                     (a) Sem troca rápida de armas (i.e. cancelamento da animação de recuo) para uma arma secundária, como era no DOS (e.g. cancelar a animação pós-tiro da shotgun para uma arma do slot7 sempre lhe dará a Shrinker se você tiver munição para ambas Shrinker e Expander, ao invés de trocar para a ultima arma usada deste slot);<br/>
-                    (b) Sem troca automática para uma arma alternativa quando a munição da arma atual acaba, como ocorria no DOS (por exemplo, o jogo nem considera a Expander; ao verificar o slot 7, só procura pela Shrinker);<br/>
+                    (b) Sem troca automática para uma arma secundária quando a munição da arma atual acaba, como era no DOS (e.g. o jogo nem considera a Expander; ao olhar para o slot7 ele só busca pela Shrinker);<br/>
                     (c) Next/Previous Weapon NÃO funcionará quando a arma atual for o detonador de pipebombs;<br/>
                     (d) Next Weapon irá trocar para a Pistol quando você não tiver munição para nada, ao invés de não fazer nada;<br/>
-                    (e) Tentar uma troca rápida usando Next/Previous Weapon sempre selecionará Expander/NADA, respectivamente, em vez do comportamento esperado;<br/>
+                    (e) Ao tentar uma troca rápida de armas em Next/Previous Weapon sempre resultará em Expander/NADA, respectivamente, ao invés do comportamento esperado;<br/>
                     (f) Trocas de arma involuntárias devido a ter a tecla de outra arma estar apertada durante o fim de animação de tiro, como era no DOS (e.g. atire com a Shotgun, espere pelo meio da animação de tiro (se feito antes resultará no cancelamento de animação de tiro para uma troca rápida de armas, e isso não resultará no bug), então aperte a tecla da RPG e mantenha pressionada até o fim da animação de tiro. Agora, atire novamente com a Shotgun: após atirar, o jogo irá realizar uma troca de arma rápida de forma involuntária para a RPG - o que ocorre é que, devido a um bug, o jogo manteve "guardada" a troca para a RPG, e o jogo usa ela para o cancelamento de animação de tiro, já que essa troca não foi apagada);<br/>
-                    (g) Uma troca automática incorreta para uma arma sem munição podia ocorrer ao fazer o bug anterior (c), caso a arma armazenada também fosse a arma atual e tivesse exatamente 1 tiro restante, como ocorria no DOS. Por exemplo: pegue uma RPG e use sua munição até restar apenas 1 tiro. Atire com a Shotgun e armazene a troca para a RPG conforme explicado em (c), mas não atire novamente com a Shotgun. Em vez disso, pressione a tecla da RPG para trocar de arma e, então, atire. O jogo disparará o último foguete e tentará fazer a mesma troca involuntária. Como a arma de destino está sem munição, a troca falha e o jogador fica preso com a RPG, sem conseguir atirar);<br/>
-                    (h) Uma troca automática incorreta para uma arma sem munição podia ocorrer após pisar em um jogador encolhido. Por exemplo, ao disparar dois tiros à queima-roupa com a Shrinker tendo exatamente dois tiros restantes, o jogador pisoteado podia ficar com uma Shrinker sem animação e incapaz de atirar);
+                    (g) Troca automática por arma vazia bugada ao fazer o bug anterior (c) caso a arma "guardada" também for a arma atual e essa arma tenha exatamente 1 de munição, como era no DOS (e.g. primeiro, pegue uma RPG e gaste sua munição até restar exatamente só 1 tiro. Agora, atire com a Shotgun e faça com que a troca para a RPG seja "guardada" (como explicado no bug (c)), mas não atire com a Shotgun novamente, ao invés disso, aperta a tecla da RPG para você mesmo trocar de arma e só agora aperte para atirar - o jogo irá atirar o último tiro restante da RPG e tentará realizar a mesma troca involuntária do bug anterior, mas isso falhará pois a arma que ele está tentando trocar para não tem munição - o jogo não saberá o que fazer, o que resultará no jogador ficando preso com a RPG e incapaz de atirar);<br/>
+                    (h) Troca automática por arma vazia bugada após pisar num jogador encolhido (e.g. com a Shrinker com exatamente 2 tiros restantes, ao atirar 2 tiros em seguida a queima-roupa: após o pisão o jogador ficará preso segurando uma Shrinker bugada sem animação e ficará incapaz de atirar);
                 </span>
             </td>
         </tr>
@@ -638,9 +638,9 @@
                     (a) Player is killed while being carried by a crane, then the nearest player would warp to the crane to be carried on his place;<br/>
                     (b) Player is eaten up by a Greenslime, then the slime will instantly warp to the nearest player and will immediately start eating him up;
                 </span>
-                <span lang="pt">Restaura alguns bugs do Duke para DOS que faziam o jogo confundir o jogador morto com o jogador mais próximo em certos casos:<br/>
-                    (a) Quando um jogador morria enquanto era carregado por um guindaste, o jogador mais próximo era teleportado até o guindaste para ocupar seu lugar;<br/>
-                    (b) Quando uma Greenslime devorava um jogador, ela se teleportava para o jogador mais próximo e começava a devorá-lo;
+                <span lang="pt">Habilita certos bugs originais do DOS duke no qual o jogo, em certos contextos, se confunde entre jogador morto e o player mais próximo quando:<br/>
+                    (a) Jogador é morto enquanto estiver sendo carregado por um guindaste, então o player mais próximo é teleportado ao guindaste em seu lugar;<br/>
+                    (b) Jogador é comido por uma Greenslime, então a slime irá teleportar instantaneamente para o jogador mais próximo e irá começar a comê-lo;
                 </span>
             </td>
         </tr>
@@ -667,7 +667,7 @@
             </td>
             <td>
                 <span lang="en">Restores the bug of auto-aimed RPGs having infinite vertical reach on its auto-aim target, due to the projectile detonating prematurely when inside a 256 unit wide X/Y radius (Z coordinates were ignored, that's why the bug exists).</span>
-                <span lang="pt">Restaura o bug que dava alcance vertical infinito às RPGs com mira automática. O bug ocorria porque os projéteis detonavam dentro de um raio de 256 unidades nas coordenadas X/Y, enquanto as coordenadas Z eram ignoradas.</span>
+                <span lang="pt">Restaura o bug no qual RPGs com auto-aim possuem alcance vertical infinito em relação ao alvo da auto-aim, devido ao projétil detonar prematuramente quando dentro de uma distância de 256 units nas coordenadas X/Y (coordenadas Z eram ignoradas, daí a origem do bug).</span>
             </td>
         </tr>
     </tbody>

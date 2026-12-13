@@ -1,8 +1,8 @@
 <title lang="en">Autoaimed RPG Fix</title>
 <title lang="pt">Correção da RPG Automirada</title>
 
-<span lang="en">Auto-aimed RPGs will no longer detonate within a 256-unit radius of their target's X/Y coordinates (the Z axis was ignored). This could cause RPGs to detonate without hitting anything. Worse, the projectiles' splash damage still originated at the targeted actors' coordinates!</span>
-<span lang="pt">RPGs com mira automática não detonam mais ao se aproximarem das coordenadas X/Y do alvo (o eixo Z era ignorado). Isso fazia com que explodissem sem atingir nada; pior ainda, o dano em área continuava se originando nas coordenadas dos atores atingidos!</span>
+<span lang="en">Auto aimed RPGs will not detonate when inside the 256 units radius of the X/Y coordinates (Z axis was ignored) of its auto aim target. This behavior would result on the RPGs detonating without touching anything, and to make things worse, the RPG projectiles splash damage would still originate at the targeted actors coordinates!</span>
+<span lang="pt">RPGs atiradas com auto aim não irão mais se auto detonar quando dentro de uma distância radial de 256 unidades em relação às coordenadas X/Y (eixo Z era ignorado) de seu alvo de auto aim. Esse comportamento resultava em RPGs que se detonavam sem encostar em nada, e para fazer as coisas piores, o dano em área originava nas coordenadas do actor alvo!</span>
 
 <span lang="en">As seen in the following video:</span>
 <span lang="pt">Como visto no seguinte vídeo:</span>
@@ -10,7 +10,7 @@
 <iframe src="https://www.youtube.com/embed/EckqF0g9xXo"></iframe>
 
 <span lang="en">Now, this early detonation check was totally removed.</span>
-<span lang="pt">Essa verificação de detonação antecipada foi totalmente removida.</span>
+<span lang="pt">Agora, essa checagem de detonação antecipada foi totalmente removida.</span>
 
 <span lang="en">This fix can be disabled via the netflag <pre>Netplay Options > NetFlags > [DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>.</span>
 <span lang="pt">Essa correção pode ser desabilitada pela netflag <pre>Netplay Options > NetFlags > [DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>.</span>
