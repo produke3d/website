@@ -81,7 +81,7 @@ function BuildMenuDictionary() {
 
         const title = root.match(new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i'))[1];
 
-        const files = fs.readdirSync(folder, {withFileTypes: true}).filter(e => !isThirdLevel ? !e.isDirectory() : true);
+        const files = fs.readdirSync(folder, {withFileTypes: true}).filter(e => isThirdLevel || !e.isDirectory() || e.name.startsWith("$"));
 
         for (const file of files) {
             if (file.name.match(/\{.*?\}\.html$/)) continue;
@@ -89,7 +89,7 @@ function BuildMenuDictionary() {
             // if we are in the third level and current file is a folder
             // we threat it as a single menu entry
             // because all .html files will be merged into one
-            if (isThirdLevel && file.isDirectory()) {
+            if ((isThirdLevel || file.name.startsWith("$")) && file.isDirectory()) {
                 const id = file.name.split("#")[1];
                 const link = alternateLinkDictionary[id][lang];
                 const content = fs.readFileSync(`${folder}/${file.name}/{${id}}.html`, "utf-8");
@@ -132,14 +132,17 @@ function BuildMenuDictionary() {
 
             const entries = fs.readdirSync(`src/pages/{lang}/${folder}`, { withFileTypes: true });
 
-            // if second level has any html files that are not root => we need to build a menu for it
-            if (entries.some(e => !e.isDirectory() && !e.name.match(/\{.*?\}\.html$/))) {
+            // if second level has menu pages or $ folders => we need to build a menu for it
+            if (entries.some(e =>
+                (!e.isDirectory() && !e.name.match(/\{.*?\}\.html$/)) ||
+                (e.isDirectory() && e.name.startsWith("$"))
+            )) {
                 menusHtmls.push(buildMenuHtml(`src/pages/{lang}/${folder}`, lang, false));
             }
 
-            // if second level has any folder => generate 3rd level menus
-            if (entries.some(e => e.isDirectory())) {
-                for (const entry of entries.filter(e => e.isDirectory())) {
+            // if second level has any regular folder => generate 3rd level menus
+            if (entries.some(e => e.isDirectory() && !e.name.startsWith("$"))) {
+                for (const entry of entries.filter(e => e.isDirectory() && !e.name.startsWith("$"))) {
                     menusHtmls.push(buildMenuHtml(`src/pages/{lang}/${folder}/${entry.name}`, lang, true));
                 }
             }
@@ -231,9 +234,10 @@ function RenameHtmlFilesToIndex() {
 
             if (entry.isDirectory()) {
 
-                if (level < 3) {
+                // force folder to be a single page if name starts with a $
+                if (level < 3 && !entry.name.startsWith("$")) {
 
-                    rename(srcFile, lang, level + 1);      
+                    rename(srcFile, lang, level + 1);
 
                 } else {
 

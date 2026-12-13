@@ -1,0 +1,61 @@
+<title lang="en">Original Bug Fixes (from DOS)</title>
+<title lang="pt">Correções de Bugs Originais (do DOS)</title>
+
+<ul>
+    <li>
+        <span lang="en">Fixed a bug that happenned on the first spawning if the spawn point's X/Y position is shared between 2 sectors (i.e. SOS), then the player may spawn on the wrong sector instead of spawning on the sector the APLAYER sprite is placed (e.g. E2L11 - Lunatic Fringe(P3, P4, P5, P6), E4L9 - Derelitic(P5, P6), h-32.map(P3)).</span>
+        <span lang="pt">Correção de um bug que acontecia no primeiro nascimento caso a posição X/Y de um ponto de nascimento fosse compartilhado por 2 setores (i.e. SOS), então o player talvez nasceria no setor errado ao invés de nascer no setor em que a sprite APLAYER foi colocada (ex: E2L11 - Lunatic Fringe(P3, P4, P5, P6), E4L9 - Derelitic(P5, P6), h-32.map(P3)).</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug that happenned on COOP in which every other player would always start with P1's health points.</span>
+        <span lang="pt">Correção de um bug que acontecia no COOP no qual todos os jogadores começavam com os pontos de vida do P1.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug that happenned on COOP in which if a player were carrying a weapon with no ammo at the moment the level ended, he would then start the next map carrying that empty weapon and the game wouldn't try to perform a weapon switch.</span>
+        <span lang="pt">Correção de um bug que acontecia no COOP no qual se um jogador estivesse carregando uma arma sem munição no exato momento em que a fase acabasse, ele começaria o próximo mapa com essa arma vazia e o jogo não tentaria realizar uma troca de arma.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug where the player would respawn shrunk in some situations.</span>
+        <span lang="pt">Correção de um bug onde o jogador renascia encolhido em algumas situações.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug in which actors that are hit directly with a shrinker projectile may not actually be shrunk. On the original game, when the Shrinker projectile hits something it spawns a small radius/area of effect and actors inside that area will be shrunk (the hit by itself had no effect). Most of the time the radius is big enough to reach the actor that was hit, but that wasn't always the case . The most famous example was auto aimed Shrinker shots against mini blatlelords, but the bug could happen against most actors, including other players in a Dukematch.</span>
+        <span lang="pt">Correção de um bug onde actors acertados diretamente por um projétil encolhedor podiam não ser encolhidos. No jogo original, quando o projetil encolhedor acerta algo, ele cria um pequeno efeito em área que faz com que actors em seu alcance sejam encolhidos (o hit em si não tinha efeito algum). Na maior parte do tempo essa área é grande o suficiente para alcançar o actor atingido, mas esse nem sempre era o caso. O exemplo mais comum seria, utilizando a mira automatica, atirar com a Shrinker contra mini battlelords, mas o bug pode ocorrer contra a maioria dos actors, incluindo também outros jogadores numa partida Dukematch.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug where the crane would pick the closest player when the grabbed player dies.</span>
+        <span lang="pt">Correção de um bug onde o guindaste pegava o jogador mais próximo quando o jogador agarrado morria.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug that happened after a Player is eaten up by a Greenslime, the slime would instantly warp to the nearest player and would immediately start eating him up.</span>
+        <span lang="pt">Correção de um bug que ocorria após um Jogador ser comido por uma Greenslime, a slime teleportava instantaneamente para o jogador mais proximo já o atacando.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug related to weapon switching, in which the game wouldn't even consider the Expander when doing an automatic switch when out of ammo OR when cancelling the recoil animation for a fast-switch.</span>
+        <span lang="pt">Correção de um bug relacionado à troca de armas no qual o jogo nem considerava a Expander ao fazer uma troca automatica por falta de munição OU quando cancelando a animação de recuo para uma troca rápida.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug related to weapon switching, in which the game would perform an invonluntary weapon switches due to having another weapon key being pressed during the end of the firing animation.(e.g fire with the Shotgun, wait for the middle of the firing animation (doing it sooner will result in a fire animation cancel for a fast weapon switch, and that won't trigger the bug), then press the RPG key and keep it held until the firing animation ends. Now, fire again with the Shotgun: after firing, the game will perform an involuntary fast switch into the RPG - what happens is that, due to a bug, thee game kept the RPG key stored, and will use it for the animation cancel, since that's not cleared).</span>
+        <span lang="pt">Correção de um bug relacionado à troca de armas no qual o jogo realizava trocas de arma involuntárias devido a ter a tecla de outra arma estar apertada durante o fim de animação de tiro, como era no DOS (e.g. atire com a Shotgun, espere pelo meio da animação de tiro (se feito antes resultará no cancelamento de animação de tiro para uma troca rápida de armas, e isso não resultará no bug), então aperte a tecla da RPG e mantenha pressionada até o fim da animação de tiro. Agora, atire novamente com a Shotgun: após atirar, o jogo irá realizar uma troca de arma rápida de forma involuntária para a RPG - o que ocorre é que, devido a um bug, o jogo manteve "guardada" a troca para a RPG, e o jogo usa ela para o cancelamento de animação de tiro, já que essa troca não foi apagada).</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug related to weapon switching, in which the game would perform a buggy empty auto switch when performing the previous bug (c) if the stored weapon is also the current weapon and that weapon has only 1 ammo left, like it was in DOS (e.g. first, get an RPG and spend its ammo until it has only 1 shot left. Now, fire with a Shotgun and "store" the RPG wepaon switch "stored" (like explained on the case (c)), but do not fire with the Shotgun again, instead, press the RPG key yourself to switch weapons and only press the fire key - the game will fire the last RPG rocket and will try to do the same invonluntary switch as the previous bug, but that will fail since the weapon it's trying to switch to has no ammo - leaving the game without knowing what to do, resulting in the player getting stuck with the RPG and unable to fire).</span>
+        <span lang="pt">Correção de um bug relacionado à troca de armas no qual ocorria uma troca automatica por arma vazia bugada ao fazer o bug anterior (c) caso a arma "guardada" também for a arma atual e essa arma tenha exatamente 1 de munição, como era no DOS (e.g. primeiro, pegue uma RPG e gaste sua munição até restar exatamente só 1 tiro. Agora, atire com a Shotgun e faça com que a troca para a RPG seja "guardada" (como explicado no bug (c)), mas não atire com a Shotgun novamente, ao invés disso, aperta a tecla da RPG para você mesmo trocar de arma e só agora aperte para atirar - o jogo irá atirar o ultimo tiro restante da RPG e tentará realizar a mesma troca invonlutária do bug anterior, mas isso falhará pois a arma que ele está tentando trocar para não tem munição - o jogo não saberá o que fazer, o que resultará no jogador ficando preso com a RPG e incapaz de atirar).</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug related to weapon switching, in which the game would perform a buggy empty auto switch after stomping a shrunk player (e.g. if shooting twice from point-blank (without releasing fire) with a Shrinker with exactly 2 ammo, after the stomp the player would be stuck with a non-flashing Shrinker and would be unable to shoot).</span>
+        <span lang="pt">Correção de um bug relacionado à troca de armas no qual ocorria uma troca automatica por arma vazia bugada após pisar num jogador encolhido (e.g. com a Shrinker com exatamente 2 tiros restantes, ao atirar 2 tiros em seguida a queima-roupa: após o pisão o jogador ficava segurando uma Shrinker bugada sem animaçao e incapaz de atirar.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed a bug where the game would default to P1's global palette (e.g. underwater palette) when performing screen flashes (e.g. when picking up an item) while displaying other player's screen from watching demos OR from peeking and ally's screen.</span>
+        <span lang="pt">Correção de um bug onde o jogo usava por padrão a paleta global (e.g. paleta de embaixo d'agua) do P1 ao fazer as piscadas de tela (e.g. quando se pega um item) enquanto mostrava a tela de outros players durante a reprodução de demos OU ao ver a tela de um aliado.</span>
+    </li>
+    <li>
+        <span lang="en">Fixed various bugs with the display of steroids trail.</span>
+        <span lang="pt">Correção de vários bugs na exibição do rastro do steroids.</span>
+    </li>
+    <li>
+        <span lang="en">The <pre>DNSKILL0</pre> cheat now properly sets the game to the NO MONSTERS (by enabling the netflag) instead of getting rid of all actors (monsters, itens, weapons, etc).</span>
+        <span lang="pt">O código de trapaça <pre>DNSKILL0</pre> agora colocará corretamente no modo SEM MONSTROS ao invés de remover todos os actors (monstros, itens, armas, etc).</span>
+    </li>
+</ul>

@@ -1,0 +1,81 @@
+<title lang="en">Improvements</title>
+<title lang="pt">Melhorias</title>
+
+<ul>
+    <li>
+        <span lang="en">The usermap listing screen can be filtered as well, like the new DMO and RTS screens.</span>
+        <span lang="pt">A tela com a listagem de usermaps agora pode ser filtrada, assim como as novas telas de DMO e RTS.</span>
+    </li>
+    <li>
+        <span lang="en">Mini HUD weapons now have better centered text. If playing versions of the game that have less weapons (1.3D/FULL or 1.3/Shareware) now only the correct weapons are displayed.</span>
+        <span lang="pt">As armas no Mini HUD agora tem seu texto melhor centralizado. Se estiver jogando em versões do jogo que possuem menos armas (1.3D/FULL ou 1.3/Shareware) agora apenas as armas corretas serão exibidas.</span>
+    </li>
+    <li>
+        <span lang="en">The game will now refuse to load maps the same name as reg maps that are on the game folder UNLESS if playing with /allowmods.</span>
+        <span lang="pt">O jogo agora irá recusar a leitura de mapas que possuem o mesmo nome dos mapas regs que estejam na pasta do jogo, A NÃO SER que estejam jogando com /allowmods.</span>
+    </li>
+    <li>
+        <span lang="en">Newer demos will now have additional metadata: final player/team scores, obituaries, announcer events and the moment of out of sync, if that happens.</span>
+        <span lang="pt">As novas demos agroa terão informações adicionais nos metadados: pontuaçao final dos jogadores/times, obituarios, eventos de announcer e o momento em que ocorreu o out of sync, se for o caso.</span>
+    </li>
+    <li>
+        <span lang="en">New Obituary message for bugged RPG/Devistator missiles (see the new NetFlagC [DOS] BAD HIT DETECTION ON AUTO AIMED RPGS) to understand.</span>
+        <span lang="pt">Novas mensagens de obituario para misseis de RPG/Devistator bugados (veja a nova NetFlagC [DOS] BAD HIT DETECTION ON AUTO AIMED RPGS) para entender.</span>
+    </li>
+    <li>
+        <span lang="en">New NetFlagC <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>, which restores the bug of auto-aimed RPGs having infinite vertical reach on its auto-aim target, due to the projectile detonating prematurely when inside a 256 unit wide X/Y radius (Z coordinates were ignored, that's why the bug exists).</span>
+        <span lang="pt">Nova NetFlagC <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>, que restaura o bug no qual RPGs com auto-aim possuem alcance vertical infinito em relação ao alvo da auto-aim, devido ao projetil detonar prematuramente quando dentro de uma distancia de 256 units nas coordanas X/Y (coordenadas Z eram ignoradas, daí a origem do bug).</span>
+    </li>
+    <li>
+        <span lang="en">
+            The NetFlagC <pre>[DOS] MAP START BUGS</pre> was renamed to <pre>[DOS] CLASSIC MAP START BEHAVIORS</pre>, and now has 2 additional effects:
+            <ul>
+                <li>(a) The palette filters for itens/weapons/buttons/cracks to be exclusive to certain game modes (similar to how pal 1 makes them exclusive for multiplayer) can be disabled through this netflag.</li>
+                <li>(b) The proDuke TEAM Spawn points (i.e. APLAYER sprites with a non-zero hitag) are now treated as normal DM Spawn points (to keep compatibility with bad designed older maps, e.g. warhouse.map).</li>
+            </ul>
+        </span>
+        <span lang="pt">
+            A NetFlagC <pre>[DOS] MAP START BUGS</pre> foi renomeada para <pre>[DOS] CLASSIC MAP START BEHAVIORS</pre>, e agora possui 2 efeitos adicionais:
+            <ul>
+                <li>(a) Os filtros de paleta para itens/armas/botões/rachaduras serem exclusivas de certos modos de jogo (similar para como a paleta 1 faz com que itens sejam exclusivos em jogos multiplayer) podem ser desabiltiados por meio dessa netflag.</li>
+                <li>(b) Os pontos de renascimento de TIME do proDuke (i.e. sprites APLAYER sprites de hitag não zerado) agora são tratadas como pontos de renascimento de DM normais (para manter a compatibilidade com mapas antigos mal feitos, e.g. warhouse.map).</li>
+            </ul>  
+	    </span>
+    </li>
+    <li>
+        <span lang="en">
+            The NetFlagC <pre>[DOS] CAN RESPAWN SHRUNK</pre> was renamed to <pre>[DOS] INVALID SHRINK STATES</pre>, and now has 1 additional effect:
+            <ul>
+                <li>(a) Restores a bug that when a player gets hit by a shrinker shot while shrinking (got hit twice, one hit right after the other), when growing back to normal he would immediately shrink again, due to the 2nd hit being stored/queued.</li>
+            </ul>
+	    </span>
+        <span lang="pt">
+            A NetFlagC <pre>[DOS] CAN RESPAWN SHRUNK</pre> foi renomeada para <pre>[DOS] INVALID SHRINK STATES</pre>, e agora possui um efeito adicional:
+            <ul>
+                <li>(a) Restaura o bug em que ao levar um tiro de shrinker durante a animação de diminuição (levou dois tiros, um logo após o outro), ao crescer de volta ao normal ele imediatamente diminui novamente, devido ao segundo hit ter ficado "guardado"/"enfileirado".</li>
+            </ul>
+	    </span>
+    </li>
+    <li>
+        <span lang="en">
+            The NetFlagC <pre>[DOS] WEAPON SWITCHING BUGS</pre> now has 3 additional effects:
+            <ul>
+                <li>(a) Restores a bug in which, when with HANDREMOTE_WEAPON, using the Next/Prev Weapon functions will simply do nothing</li>
+                <li>(b) Restores a bug in which canceling fire into Next/Prev Weapon doesn't work as expected, instead it will Always do nothing (Prev) or always switch into Expander (Next)</li>
+                <li>(c) Restores a bug in which, when out of ammo for any weapon, when attempting to switch to Next Weapon the game will briefly switch into your empty Pistol, instead of doing nothing</li>
+            </ul>
+	    </span>
+        <span lang="pt">
+            A NetFlagC <pre>[DOS] WEAPON SWITCHING BUGS</pre> agora possui 3 efeitos adicionais:
+            <ul>
+                <li>(a) Restaura o bug no qual, quando carregando o HANDREMOTE_WEAPON (detonador da pipe bomb), o uso das funções Next/Prev Weapon simplesmente não farão nada</li>
+                <li>(b) Restaura o bug no qual o cancelamento de animação de tiro em Next/Prev Weapon não funciona como esperado, ao invés disso ele sempre não fará nada (Prev) ou sempre trocará para a Expander (Next)</li>
+                <li>(c) Restaura o bug no qual, quando sem munição para qualquer arma, ao tentar trocar de arma com a função Next Weapon, o jogo irá brevemente trocar para a sua Pistola vazia, ao invés de não fazer nada</li>
+            </ul>
+        </span>
+    </li>
+    <li>
+        <span lang="en">Various small UI/UX improvements.</span>
+        <span lang="pt">Várias melhorias de UI/UX.</span>
+    </li>
+</ul>

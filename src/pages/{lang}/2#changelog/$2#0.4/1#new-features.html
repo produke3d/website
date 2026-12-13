@@ -1,0 +1,71 @@
+<title lang="en">New Features</title>
+<title lang="pt">Novas Funcionalidades</title>
+
+<ul>
+    <li>
+        <span lang="en"><strong>We added a demo player in proDuke</strong>. On the main menu, go to the PLAY DEMO option. There, all .dmo files from your /dmos folder will be listed. There's the possibility to filter the results, so you can find the desired demo faster. Upon selecting a demo, a little summary of it will be displayed, showing various informations about the selected demo like the game mode, map, match duration, player names, etc. Pressing ENTER will then finally load the demo for playback.</span>
+        <span lang="pt"><strong>Nós adicionamos um player de dmos no proDuke</strong>. No menu principal, entre na opção PLAY DEMO. Ela irá listar todos os arquivos .dmo da sua pasta /dmos. Há também a opção de filtrar as demos para que você consiga achá-las mais rapidamente. Ao selecionar uma delas, um pequeno resumo da demo será exibido, mostrando varias informações sobre a demo selecionada, como o modo de jogo, o mapa, a duração da partida, os nomes dos jogadores, etc. Ao apertar ENTER, a demo será então finalmente carregada para reprodução.</span>
+        <span lang="en">
+            <ul>
+                <li><strong>The playback starts paused by default</strong>. Make sure to go to <pre>OPTIONS > RECORDING SETUP > PLAYBACK OPTIONS > DEMO PLAYER KEYS...</pre> to check the default controls. The demo player has the same controls you can find on standard video players: you can pause/start, advance forward/backwards, rewind back to the start or jump to the very end! One of the best features of it is that the advance forward/backwards controls will increment tic by tic when paused. Also, you can freely switch the view to other players using the SpyCam (i.e. Coop View) hotkey, even when paused. With all of that as well as other proDuke features like Player Outlines and Damage Numbers, the level of understanding of whats going on gets on a whole another level.</li>
+            </ul>
+        </span>                
+        <span lang="pt">
+            <ul>
+                <li><strong>A reprodução começa pausada por padrão</strong>. Certifique-se de ir em <pre>OPTIONS > RECORDING SETUP > PLAYBACK OPTIONS > DEMO PLAYER KEYS...</pre> para conferir as teclas padrões. O player de demos tem os mesmos controles que você encontra nos players de vídeo: é possível pausar/resumir, avançar para frente/trás, rebobinar ao início ou pular diretamente para o final! Uma das melhores características dele é que, se você usar os controles de avançar para frente/trás enquanto a reprodução está pausada, ele avançará a demo tic por tic! Você também pode mudar de tela normalmente usando a função SpyCam (i.e. Coop View), mesmo quando pausado. Isso tudo em conjunto com outras funcionalidades do proDuke, como os Contornos nos Jogadores e os Números de Dano, faz com que o nível de entendimento de uma partida chegue a outro nível.</li>
+            </ul>
+        </span>
+    </li>
+    <li>
+        <span lang="en">Implemented various checks so the demo may still be written correctly in case of a crash or unexpected closing.</span>
+        <span lang="pt">Implementadas várias checagens para que a demo seja escrita corretamente mesmo em caso de travamento ou fechamento inesperado.</span>
+    </li>
+    <li>
+        <span lang="en">New "currently recording a dmo" status icon on the upper-right corner of the screen, to match the new demo player controls art.</span>
+        <span lang="pt">Novo ícone para o status "gravação de demo ativada" no canto direito-superior da tela, para seguir os mesmos padrões dos controles do novo player de demos.</span>
+    </li>
+    <li>
+        <span lang="en">The demo auto recorder now has the new NETPLAY ONLY mode. Also, the <pre>OPTIONS > RECORDING SETUP > PLAYBACK OPTIONS > RECORD</pre> had its options reworked. Now the options are OFF/ONCE/ALWAYS/NETPLAY ONLY. Note that the /r command line now sets the record mode to ONCE, and that will only happen if RECORD is set to OFF on your cfg file. Also, the F8 hotkey for quick record mode switch that was added on the previous proDuke release is now removed, since it was useless.</span>
+        <span lang="pt">O gravador de demos automático agora tem um modo novo: NETPLAY ONLY (apenas partidas online). Além disso, as opções em <pre>OPTIONS > RECORDING SETUP > PLAYBACK OPTIONS > RECORD</pre> agora são OFF/ONCE/ALWAYS/NETPLAY ONLY. Note que a linha de comando /r seta o modo de gravação para ONCE, e isso só ocorrerá caso a opção salva no cfg esteja em OFF. Além disso, o atalho para a rápida troca no modo de gravação que foi adicionado à tecla F8 na versão anterior do proDuke foi removido, pois era inútil.</span>
+    </li>
+    <li>
+        <span lang="en">It's now possible to disable the chat messages, chat macros and RTS sounds from the demo playback via new options present on the <pre>RECORDING SETUP > PLAYBACK OPTIONS</pre> menu.</span>
+        <span lang="pt">Agora é possível desabilitar as mensagens do chat, mensagens macro e os sons RTS ao estar vendo uma demo através de novas opções presentes no menu <pre>RECORDING SETUP > PLAYBACK OPTIONS</pre>.</span>
+    </li>
+    <li>
+        <span lang="en">There's now a <strong>Headless AVI Capture mode</strong> in proDuke, which is perfect if you want to batch generate videos of your matches to upload to youtube or somewhere else. Given a .dmo file, it will generate a corresponding .avi file. The match is recorded at non-live time and without having to display the match on your screen. The recording time is usually faster than the watch time, but that depends on your PC specs as well as the current video resolution. Make sure to go to go <a href="{domain}/en/features/improvements/demo-improvements/#video-recorder">Video Recorder</a> for more details.</span>
+        <span lang="pt">Agora o proDuke possui um <strong>modo de captura de vídeos AVI headless</strong>, que é perfeito caso você queira gerar arquivos de video em lote para subir para o youtube ou algum outro lugar. Dado um arquivo .dmo, ele irá gerar o arquivo .avi correspondente. A partida será reproduzida e processada fora do tempo real, sem ter que exibir nada na tela. O tempo de gravação costuma ser mais rápido que o tempo de assistir a demo, mas isso depende da potência do seu PC como também da resolução de tela selecionada. Visite a seção <a href="{domain}/pt/recursos/melhorias/melhorias-em-demos/#gravador-de-video">Gravador de Vídeo</a> para saber mais detalhes.</span>
+    </li>
+    <li>
+        <span lang="en">Support for <strong>Multiple RTS files loaded</strong>. Each player can have it's own distinct RTS file selected, and for the sound playback the game will load the RTS file by demand. The end result is that everyone will be able to hear the corresponding sounds of the RTS files you choose, even if their curently selected RTS is diferent from yours! Yes, this means that it's possible to, for example, have a sound from DUKE.RTS and SW.RTS playing at the same time! But, of course, all players need to have matching .rts files on the /rts folder. You can select your RTS file through <pre>OPTIONS > PLAYER OPTIONS > REMOTE RIDICULE</pre>. The F8 key will also be a shortcut to that. Or, you can use the new "RTS" console command. Make sure to enable the RTS sound playback by setting <pre>OPTIONS > SOUND SETUP > VOICE QUOTES</pre> to FULL.</span>
+        <span lang="pt">Suporte para <strong>Multiplos RTS carregados</strong>. Cada jogador poderá ter selecionado um arquivo RTS distinto e na hora de tocar os sons de um RTS o jogo o carregará sob demanda. O resultado final é que todos serão capazes de escutar os sons do seu RTS, mesmo que os outros estejam com outra RTS selecionada! Sim, isso significa que será possível, por exemplo, ter um som do DUKE.RTS tocando ao mesmo tempo em que um som do SW.RTS também esteja! Porém, obviamente é necessário que todos compartilhem os mesmos arquivos RTS em suas pastas /rts. Você poderá selecionar sua RTS pelo menu <pre>OPTIONS > PLAYER OPTIONS > REMOTE RIDICULE</pre>. A tecla F8 servirá de atalho para isso. Ou, você também poderá utilizar o comando "RTS" no console. Certifique-se de habilitar os sons RTS trocando a opção em <pre>OPTIONS > SOUND SETUP > VOICE QUOTES</pre> para FULL.</span>
+    </li>
+    <li>
+        <span lang="en">Holding the ALT key now shows the sound names of the currently selected RTS file. This can be disabled on the menu <pre>OPTIONS > HUD/MENU SETUP > RTS SOUND NAMES</pre>.</span>
+        <span lang="pt">Ao segurar a tecla ALT os nomes dos sons do RTS selecionado serão exibidos. Isso pode ser desabilitado pelo menu <pre>OPTIONS > HUD/MENU SETUP > RTS SOUND NAMES</pre>.</span>
+    </li>
+    <li>
+        <span lang="en">Support for custom music for usermaps. The game will look for a <pre>.mid</pre> file of the same name of the map file to use as music (e.g. iod2.mid will be loaded automatically for iod2.map).</span>
+        <span lang="pt">Suporte para musicas custom nos usermaps. O jogo irá procurar por um arquivo <pre>.mid</pre> com mesmo nome do mapa para usar como musica (e.g. iod2.mid será carregada automaticamente para iod2.map).</span>
+    </li>
+    <li>
+        <span lang="en">Mouse sensibility now suports smaller increments.</span>
+        <span lang="pt">Sensibilidade do mouse agora permite um ajuste mais refinado.</span>
+    </li>
+    <li>
+        <span lang="en">The multiplayer scores screen on the end of a match now has a 5 sec countdown timer, so AFK players can't block a new match from starting.</span>
+        <span lang="pt">A tela de pontuaçao no fim de partida agora possui uma contagem regressiva de 5 segundos, para que jogadores AFK náo impeçam a próxima partida de iniciar.</span>
+    </li>
+    <li>
+        <span lang="en">The splash screen before a new game (the one saying "ENTERING <i>map name</i>") now shows the name of the player that started the new match, if in multiplayer.</span>
+        <span lang="pt">A tela de transição antes de um novo jogo (que tem escrito "ENTERING... <i>nome do mapa</i>") agora mostra o nome do player que iniciou a nova partida, se em multiplayer.</span>
+    </li>
+    <li>
+        <span lang="en">New CREDITS screen with proDuke credits.</span>
+        <span lang="pt">Nova tela de CREDITS com os creditos do proDuke.</span>
+    </li>
+    <li>
+        <span lang="en">Demo dumping code to aid the developers in debugging dmo playback out of syncs.</span>
+        <span lang="pt">Codigo de dumps das demos, utilizada para ajudar nós desenvolvedores a corrigir erros de perda de sincronia na reprodução das dmos.</span>
+    </li>
+</ul>
