@@ -1,4 +1,4 @@
-// this is one of the nastiest scripts i've ever writen in my life -lard
+// this is one of the nastiest scripts i've ever written in my life -lard
 
 const fs = require("fs");
 const path = require("path");
@@ -41,7 +41,7 @@ function BuildAlternateLinksDictionary() {
 
             if (entry.isDirectory()) {
                 // if we are at level three
-                // threat directory as a single page
+                // treat directory as a single page
                 // because all .html files will be merged into one
                 if (level === 3) {
                     const path = `${entry.parentPath}/${entry.name}/{${entry.name.split("#")[1]}.html}`;
@@ -56,7 +56,10 @@ function BuildAlternateLinksDictionary() {
             } else {
                 const path = `${entry.parentPath}/${entry.name}`;
                 const translatedPageId = GetTranslatedPageId(path, lang);
-                dictionary[id][lang] = `${domain}/${lang}/${currentDir}/${translatedPageId}/`;
+                const isMergedPage = level === 3 || dir.split("/").pop().startsWith("$");
+                dictionary[id][lang] = isMergedPage
+                    ? `${domain}/${lang}/${currentDir}/#${translatedPageId}`
+                    : `${domain}/${lang}/${currentDir}/${translatedPageId}/`;
             }
 
         }
@@ -87,7 +90,7 @@ function BuildMenuDictionary() {
             if (file.name.match(/\{.*?\}\.html$/)) continue;
 
             // if we are in the third level and current file is a folder
-            // we threat it as a single menu entry
+            // we treat it as a single menu entry
             // because all .html files will be merged into one
             if ((isThirdLevel || file.name.startsWith("$")) && file.isDirectory()) {
                 const id = file.name.split("#")[1];
@@ -180,7 +183,7 @@ function CopyCommonFiles() {
     fs.cpSync("res", "bin/$common/res", { recursive: true });
     fs.cpSync("src", "bin/$common/src", { recursive: true });
 
-    // we will copy the pages to each corresponding lang folder latter
+    // we will copy the pages to each corresponding lang folder later
     fs.rmSync("bin/$common/src/pages", { recursive: true, force: true });
 
     // copy landing page to bin folder
@@ -327,7 +330,7 @@ function RenameHtmlFilesToIndex() {
 
     }
 
-    // rename all {}.html files to index.html recusively
+    // rename all {}.html files to index.html recursively
     for (const lang of langs) {        
         rename(`bin/${lang}`, lang, 1);
     }
@@ -645,6 +648,9 @@ ${alternateLinks}
     for (const pageId of Object.keys(alternateLinkDictionary)) {
 
         const alternateLinks = alternateLinkDictionary[pageId];
+
+        // Section pages are merged into their parent page and should not be listed separately.
+        if (Object.values(alternateLinks).some(link => link.includes("#"))) continue;
 
         for (const lang of langs) {
 
