@@ -3,8 +3,8 @@
 
 <ul>
     <li>
-        <span lang="en">Auto aimed RPGs will not detonate when inside the 256 units radius of the X/Y coordinates (Z axis was ignored) of its auto aim target. This behavior would result on the RPGs detonating without touching anything, and to make things worse, the RPG projectiles splash damage would still originate at the targeted actors coordinates! Now, this early detonation check was totally removed (the original behavior can be reverted by enabling the <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre> NetFlagC).</span>
-        <span lang="pt">RPGs atiradas com auto aim não irão mais se auto detonar quando dentro de uma distância radial de 256 unidades em relação às coordenadas X/Y (eixo Z era ignorado) de seu alvo de auto aim. Esse comportamento resultava em RPGs que se detonavam sem encostar em nada, e para fazer as coisas piores, o dano em área originava nas coordenadas do actor alvo! Agora, essa checagem de detonaçao antecipada foi totalmente removida (o comportamento original pode ser revertido ao ligar a NetFlagC <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>).</span>
+        <span lang="en">Auto-aimed RPGs will no longer detonate within a 256-unit radius of their target's X/Y coordinates (the Z axis was ignored). This behavior caused RPGs to detonate without hitting anything. Worse, the projectiles' splash damage still originated at the targeted actors' coordinates. This early detonation check has now been removed (the original behavior can be restored by enabling the <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre> NetFlagC).</span>
+        <span lang="pt">RPGs com mira automática não detonam mais ao se aproximarem das coordenadas X/Y do alvo (o eixo Z era ignorado). Isso fazia com que explodissem sem atingir nada; pior ainda, o dano em área continuava se originando nas coordenadas dos atores atingidos. Essa verificação de detonação antecipada foi removida (o comportamento original pode ser restaurado ao ativar a NetFlagC <pre>[DOS] BAD HIT DETECTION ON AUTO AIMED RPGS</pre>).</span>
     </li>
     <li>
         <span lang="en">When with HANDREMOTE_WEAPON, Next/Prev now work properly (the original behavior can be reverted through the can be reverted by enabling the <pre>[DOS] WEAPON SWITCHING BUGS</pre> NetFlagC).</span>
@@ -16,7 +16,7 @@
     </li>
     <li>
         <span lang="en">If you don't have ammo for anything, Next Weapon will do nothing, as it should. On the original game it would briefly switch into your empty pistol to only end up switching back into kick again (the original behavior can be reverted by enabling the <pre>[DOS] WEAPON SWITCHING BUGS</pre> NetFlagC).</span>
-        <span lang="pt">Caso você nao tenha munição para nada, a função Next Weapon agora corretamente não fará nada. No jogo original, ela trocaria para sua pistola vazia, para então trocar de volta para o chute (o comportamento original pode ser revertido ao ligar a NetFlagC <pre>[DOS] WEAPON SWITCHING BUGS</pre>).</span>
+        <span lang="pt">Caso você não tenha munição para nenhuma arma, a função Next Weapon agora não fará nada, como deveria. No jogo original, ela trocava para a pistola sem munição e, em seguida, voltava para o chute (o comportamento original pode ser restaurado ao ativar a NetFlagC <pre>[DOS] WEAPON SWITCHING BUGS</pre>).</span>
     </li>
     <li>
         <span lang="en">Now the check to not display the crosshair on screen due to watching a camera will check if the proper player is on the camera or not, instead of seeing for the local player (relevant when using the Spy Cam function).</span>
