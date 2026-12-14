@@ -1,13 +1,13 @@
 <title lang="en">Terminator</title>
 <title lang="pt">Terminator</title>
 
-<span lang="en">In this mode, the first player to score a kill becomes the Terminator.</span>
-<span lang="pt">Neste modo, o primeiro jogador a fazer um ponto se tornará o Terminator.</span>
+<span lang="en">In this mode, the first player to score a kill becomes the Terminator. If another player kills the Terminator, that player gets 5 points and becomes the new Terminator.</span>
+<span lang="pt">Neste modo, o primeiro jogador a fazer um ponto se tornará o Terminator. Se outro jogador matar o Terminator, este jogador vai ganhar 5 pontos e se tornará o novo Terminator.</span>
 
 <img class="screenshot" src="{$common}/res/screenshots/becoming-terminator.png" alt="becoming terminator">
 
-<span lang="en">When you become the Terminator, your health with be restored to 200 and you will also get full armor.</span>
-<span lang="pt">Quando você se torna o Terminator, sua vida será recuperada para 200 e você também ganhará 100 de armadura.</span>
+<span lang="en">When you become the Terminator, your health with be restored to 200 and you will also get full armor and medkit.</span>
+<span lang="pt">Quando você se torna o Terminator, sua vida será recuperada para 200 e você também ganhará 100 de armadura e medkit.</span>
 
 <span lang="en">The Terminator player will see the screen in a red palette and emmit a robotic hoaming sound that other players can hear to know when the Terminator is nearby.</span>
 <span lang="pt">O jogador que estiver como Terminator vai ver a tela com uma paleta vermelha e ficará emitindo um som robótico constante para que os outros jogadores saibam quando o Terminator estiver por perto.</span>
@@ -15,47 +15,159 @@
 <span lang="en">The Terminator has some super powers like:</span>
 <span lang="pt">O Terminator tem alguns super poderes como:</span>
 
-<ul>
-    <li>
-        <span lang="en">Increased movement speed</span>
-        <span lang="pt">Velocidade de movimento aumentada</span>
-    </li>
-    <li>
-        <span lang="en">Increased flying speed</span>
-        <span lang="pt">Velocidade de voo aumentada</span>
-    </li>
-    <li>
-        <span lang="en">Infinite jetpack</span>
-        <span lang="pt">JetPack infinito</span>
-    </li>
-    <li>
-        <span lang="en">Shrinker immunity</span>
-        <span lang="pt">Imunidade à encolhedora</span>
-    </li>
-    <li>
-        <span lang="en">Can breathe underwater</span>
-        <span lang="pt">Pode respirar em baixo d'água</span>
-    </li>
-    <li>
-        <span lang="en">Infinite nightvision</span>
-        <span lang="pt">Visão noturna infinita</span>
-    </li>
-    <li>
-        <span lang="en">X-Ray vision (if outlines netflag is enabled)</span>
-        <span lang="pt">Visão Raio-X (se a netflag de outlines estiver ativada)</span>
-    </li>
-</ul>
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">POWER</span>
+                <span lang="pt">PODER</span>
+            </th>
+            <th>
+                <span lang="en">CONFIGURABLE</span>
+                <span lang="pt">CONFIGURÁVEL</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <span lang="en">Increased movement speed</span>
+                <span lang="pt">Velocidade de movimento aumentada</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Increased flying speed</span>
+                <span lang="pt">Velocidade de voo aumentada</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Can breathe underwater</span>
+                <span lang="pt">Pode respirar em baixo d'água</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Infinite nightvision and max visibility</span>
+                <span lang="pt">Visão noturna infinita e visiblidade máxima</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Infinite jetpack</span>
+                <span lang="pt">JetPack infinito</span>
+            </td>
+            <td>
+                <span lang="en">Can be disabled with the netflag <pre>NetFlags > No Infinite Jetpack</pre></span>
+                <span lang="pt">Pode ser desabilitado com a netflag <pre>NetFlags > No Infinite Jetpack</pre></span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Shrinker immunity</span>
+                <span lang="pt">Imunidade à encolhedora</span>
+            </td>
+            <td>
+                <span lang="en">Can be disabled with the netflag <pre>NetFlags > No Shrinker Immunity</pre></span>
+                <span lang="pt">Pode ser desabilitado com a netflag <pre>NetFlags > No Shrinker Immunity</pre></span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">X-Ray vision</span>
+                <span lang="pt">Visão Raio-X</span>
+            </td>
+            <td>
+                <span lang="en">Only works if the netflag <pre>NetFlags > [COOP/TEAMS/TERM] Outlines</pre> is enabled</span>
+                <span lang="pt">Só funciona se a netflag <pre>NetFlags > [COOP/TEAMS/TERM] Outlines</pre> estiver ligada</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
-<span lang="en">If another player kills the Terminator, that player gets 5 points and becomes the new Terminator.</span>
-<span lang="pt">Se outro jogador matar o Terminator, este jogador vai ganhar 5 pontos e se tornará o novo Terminator.</span>
+<span lang="en">The Terminator also has some weaknesses like:</span>
+<span lang="pt">O Terminator também tem algumas fraquezas como:</span>
 
-<span lang="en">If the Terminator suicides, he looses 5 points and becomes a normal player again. And so, the next player to score a point becomes the new Terminator.</span>
-<span lang="pt">Se o Terminator se suicidar, ele perde 5 pontos e se torna um jogador normal novamente. E então, o próximo jogador a fazer um ponto se tornará o novo Terminator.</span>
-
-<span lang="en">The Terminator is weak to freezer shots. Each projectile will do 4x the normal damage.</span>
-<span lang="pt">O Terminator é fraco contra tiros da freezer. Cada projétil vai causar 4x o dano normal.</span>
-
-<span lang="en">When someone becomes the Terminator, that player will be highlighted for everyone else. And if the netflag <pre>NetFlags > [COOP/TEAM/TERM] Outlines</pre> is enabled, everyone will be able to see where the Terminator is through walls.</span>
-<span lang="pt">Quando alguém se torna o Terminator, este jogador fica em evidencia para todos os outros. E se a netflag <pre>NetFlags > [COOP/TEAM/TERM] Outlines</pre> estiver ativada, todos poderão ver onde o Terminator está através das paredes.</span>
-
-<img class="screenshot" src="{$common}/res/screenshots/hunting-terminator.png" alt="hunting terminator">
+<table>
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">WEAKNESS</span>
+                <span lang="pt">FRAQUEZA</span>
+            </th>
+            <th>
+                <span lang="en">CONFIGURABLE</span>
+                <span lang="pt">CONFIGURÁVEL</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <span lang="en">The game displays an arrow pointing to where the Terminator is</span>
+                <span lang="pt">O jogo exibe uma seta apontando para o Terminator está</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">The Terminator constantly emmits a robotic hoam sound so other players know when he is nearby</span>
+                <span lang="pt">O Terminator emite um som robótico constante para que os outros jogadores saibam quando ele está por perto</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">The game shows where the Terminator through walls</span>
+                <span lang="pt">O jogo exibe onde o Terminator está através das paredes</span>
+            </td>
+            <td>
+                <span lang="en">Only works if the netflag <pre>NetFlags > [COOP/TEAM/TERM] Outlines</pre> is enabled</span>
+                <span lang="pt">Só funciona se a netflag <pre>NetFlags > [COOP/TEAM/TERM] Outlines</pre> estiver ligada</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">Freezer shots deal <pre class="gold">4x</pre> the normal damage on the Terminator</span>
+                <span lang="pt">Tiros de freezer causam <pre class="gold">4x</pre> mais dano que o normal no Terminator</span>
+            </td>
+            <td>
+                <span lang="en">Can be disabled with the netflag <pre>NetFlags > No Freezer Weakness</pre></span>
+                <span lang="pt">Pode ser desabilitado com a netflag <pre>NetFlags > No Freezer Weakness</pre></span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <span lang="en">If the Terminator suicides, he looses 5 points and becomes a normal player again</span>
+                <span lang="pt">Se o Terminator se suicidar, ele perder 5 pontos e se torna um jogador normal novamente</span>
+            </td>
+            <td>
+                <span lang="en">---</span>
+                <span lang="pt">---</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
