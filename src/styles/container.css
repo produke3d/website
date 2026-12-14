@@ -81,9 +81,9 @@ div#container {
 
         div#content {
             order: 1;
-            scroll-margin-top: 0;
             section {
-                scroll-margin-top: 0;
+                /* navbar height */
+                scroll-margin-top: calc(45px);
             }
         }
 

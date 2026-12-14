@@ -18,27 +18,27 @@ div.alert {
         color: black;
         background-color: var(--progold);
         background-image: url("{$common}/res/icons/nuclear.svg");
-span.title {
-    position: relative;
-    margin-left: 64px;
-    padding-bottom: 24px;
-    font-weight: 800;
+        span.title {
+            position: relative;
+            margin-left: 64px;
+            padding-bottom: 24px;
+            font-weight: 800;
 
-    &::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 8px;
-        height: 16px;
-        width: calc(round(down, 100% - 28px, 24px) + 12px);
-        background: repeating-linear-gradient(
-            90deg,
-            black 0 12px,
-            var(--progold) 12px 24px
-        );
-        transform: skewX(-45deg);
-    }
-}
+            &::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 8px;
+                height: 16px;
+                width: calc(round(down, 100% - 28px, 24px) + 12px);
+                background: repeating-linear-gradient(
+                    90deg,
+                    black 0 12px,
+                    var(--progold) 12px 24px
+                );
+                transform: skewX(-45deg);
+            }
+        }
         span.message {
             padding-top: 16px;
             font-weight: bold;
