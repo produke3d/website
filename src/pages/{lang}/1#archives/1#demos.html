@@ -37,6 +37,17 @@
                     }
                 }
             }
+            div.players {
+                grid-column: 1 / span 4;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+                font-weight: bold;
+                @media (pointer: coarse) and (hover: none) {
+                    grid-template-columns: 1fr;
+                    grid-column: 1 / span 1;
+                }
+            }
             @media (pointer: coarse) and (hover: none) {
                 grid-template-columns: 1fr;
             }
@@ -69,7 +80,8 @@
 
             const getDate = demo => {
 
-                return new Date(demo.StartDateTime).toLocaleString(navigator.language);
+                const lang = document.getElementById("lang").value;
+                return new Date(demo.StartDateTime).toLocaleString(lang);
 
             };
 
@@ -105,18 +117,7 @@
                     } else {
                         attr = `data-color="${p.Id}"`;
                     }
-                    // return `
-                    //     <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
-                    //         <span>${p.Name}</span>
-                    //         <span>[${p.Score}]</span>
-                    //     </div>
-                    // `;    
-                    return `
-                        <div class="flex-row flex-no-wrap flex-justify-content-center flex-gap-4" ${attr}>
-                            <span>WWWWWWWWWWW</span>
-                            <span>[999]</span>
-                        </div>
-                    `;            
+                    return `<span ${attr}>${p.Name} [${p.Score}]</span>`;           
                 };
 
                 let players = [];
@@ -127,15 +128,11 @@
                     players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
                 }
 
-                return `
-                    <div class="grid grid-4-columns">${players.join("")}</div>
-                `;
+                return players.join("");
 
             };
 
             const getWinner = demo => {
-
-                //return `<span data-color="2">WWWWWWWWWWW [999]</span>`;
 
                 const winners = demo.Players.filter(p => p.Winner);
 
@@ -145,22 +142,22 @@
 
                     const winnerTeams = new Set(winners.map(p => p.Team));
                     if (winnerTeams.size > 1) {
-                        return "DRAW";
+                        return `<span class="winner">DRAW</span>`;
                     } else {
                         const score = winners.reduce((total, winner) => total += winner.Score, 0);
                         switch (winnerTeams.values().next().value) {
-                            case 1: return `<span data-team="1">BLUE [${score}]</span>`;
-                            case 2: return `<span data-team="2">RED [${score}]</span>`;
-                            case 3: return `<span data-team="3">GREEN [${score}]</span>`;
-                            case 4: return `<span data-team="4">BROWN [${score}]</span>`;
+                            case 1: return `<span class="winner" data-team="1">BLUE [${score}]</span>`;
+                            case 2: return `<span class="winner" data-team="2">RED [${score}]</span>`;
+                            case 3: return `<span class="winner" data-team="3">GREEN [${score}]</span>`;
+                            case 4: return `<span class="winner" data-team="4">BROWN [${score}]</span>`;
                         }
                     }
 
                 } else {
                     if (winners.length > 1) {
-                        return "DRAW";
+                        return `<span class="winner">DRAW</span>`;
                     } else if (winners.length === 1) {
-                        return `<span data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
+                        return `<span class="winner" data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
                     } else {
                         return "";
                     }
@@ -191,6 +188,9 @@
                             <span lang="pt">MAPA</span>
                             <span>${getMap(demo)}</span>
                         </div>
+                        <div class="players">
+                            ${getPlayers(demo)}
+                        </div>
                         <div class="field">                            
                             <span lang="en">WINNER</span>
                             <span lang="pt">VENCEDOR</span>
@@ -199,8 +199,6 @@
                     </div>
                 `);
             }
-
-            /*<td style="white-space: nowrap;">${getPlayers(demo)}</td>*/
 
             document.getElementById("demo-list").insertAdjacentHTML("afterbegin", demoHtmls.join(""));
 
