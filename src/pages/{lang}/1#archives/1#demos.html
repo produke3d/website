@@ -8,17 +8,73 @@
     <label lang="pt" for="filter-only-finished">APENAS FINALIZADAS</label>
 </label>
 
-<div id="demo-list"></div>
+<table id="demo-table">
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">DATE</span>
+                <span lang="pt">DATA</span>
+            </th>
+            <th>
+                <span lang="en">MODE</span>
+                <span lang="pt">MODO</span>
+            </th>
+            <th>
+                <span lang="en">MAP</span>
+                <span lang="pt">MAPA</span>
+            </th>
+            <th>
+                <span lang="en">PLAYERS</span>
+                <span lang="pt">JOGADORES</span>
+            </th>
+            <th>
+                <span lang="en">DURATION</span>
+                <span lang="pt">DURAÇÃO</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>
+
+<div id="demo-cards">
+
+</div>
 
 <style>
-    div#demo-list {
+
+    table#demo-table {
+        tbody {
+            tr {
+                td {
+                    div.players {
+                        text-align: left;
+                        display: flex;
+                        flex-direction: row;
+                        column-gap: 8px;
+                        flex-wrap: balance;
+                        span {
+                            line-height: 19px;
+                        }
+                    }
+                }
+                &:hover{
+                    background-color: #1C1C1C;
+                    cursor: pointer;
+                }
+            }            
+        }
+    }
+
+    div#demo-cards {
         display: flex;
         flex-direction: column;
         gap: 16px;
         div.demo {
             font-size: 12px;
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            /* grid-template-columns: repeat(4, minmax(0, 1fr)); */
             gap: 8px;
             background-color: #1E1E1E;
             border-radius: 10px;
@@ -38,21 +94,31 @@
                 }
             }
             div.players {
-                grid-column: 1 / span 4;
+                /* grid-column: 1 / span 4; */
                 display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                /* grid-template-columns: repeat(4, minmax(0, 1fr)); */
                 gap: 8px;
                 font-weight: bold;
-                @media (pointer: coarse) and (hover: none) {
+                /* @media (pointer: coarse) and (hover: none) { */
                     grid-template-columns: 1fr;
                     grid-column: 1 / span 1;
-                }
+                /* } */
             }
-            @media (pointer: coarse) and (hover: none) {
+            /* @media (pointer: coarse) and (hover: none) { */
                 grid-template-columns: 1fr;
-            }
+            /* } */
         }
     }
+
+    @media (pointer: fine) {
+        table#demo-table { display: table; }
+        div#demo-cards { display: none; }
+    }
+    @media (pointer: coarse) and (hover: none) {
+        table#demo-table { display: none; }
+        div#demo-cards { display: flex; }
+    }
+
 </style>
 
 <script>
@@ -74,18 +140,37 @@
                 .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
             ;
 
-            const demoHtmls = [];
-            
-            const isTeamMode = mode => [2,3,4,5,8].includes(mode);
+            const demoRows = [];            
+            const demoCards = [];            
 
-            const getDate = demo => {
+            for (const demo of demos) {
+                demoRows.push(renderDemoRow(demo));
+                demoCards.push(renderDemoCard(demo));
+            }
 
-                const lang = document.getElementById("lang").value;
-                return new Date(demo.StartDateTime).toLocaleString(lang);
+            document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
+            document.getElementById("demo-cards").innerHTML = demoCards.join("");
 
-            };
+        }
 
-            const getGameMode = demo => {
+        filterOnlyFinished.onchange = () => filter();
+
+        filter();
+
+    });
+
+    const isTeamMode = mode => [2,3,4,5,8].includes(mode);
+
+    const getDate = demo => {
+
+        const lang = document.getElementById("lang").value;
+        return new Date(demo.StartDateTime).toLocaleString(lang);
+
+    };
+
+    const getGameMode = (demo, style) => {
+        switch (style) {
+            case "full": {
                 switch (demo.Mode) {
                     case 0: return "Dukematch";
                     case 1: return "Cooperative";
@@ -99,115 +184,140 @@
                     case 9: return "Terminator";
                 }
             }
-
-            const getMap = demo => {
-                if (demo.Volume === 0 && demo.Level === 7) {
-                    return demo.Map.toUpperCase().replace(".MAP", "");
-                } else {
-                    return `E${demo.Volume+1}L${demo.Level+1}`;
+            case "compact": {
+                switch (demo.Mode) {
+                    case 0: return "DM";
+                    case 1: return "COOP";
+                    case 2: return "TDM";
+                    case 3: return "CTF";
+                    case 4: return "1FCTF";
+                    case 5: return "ADCTF";
+                    case 6: return "SURV";
+                    case 7: return "LMS";
+                    case 8: return "TLMS";
+                    case 9: return "TERM";
                 }
-            };
-
-            const getPlayers = demo => {
-
-                const getPlayer = p => {
-                    let attr = "";
-                    if (isTeamMode(demo.Mode)) {
-                        attr = `data-team="${p.Team}"`;
-                    } else {
-                        attr = `data-color="${p.Id}"`;
-                    }
-                    return `<span ${attr}>${p.Name} [${p.Score}]</span>`;           
-                };
-
-                let players = [];
-
-                if (isTeamMode(demo.Mode)) {
-                    players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
-                } else {
-                    players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
-                }
-
-                return players.join("");
-
-            };
-
-            const getWinner = demo => {
-
-                const winners = demo.Players.filter(p => p.Winner);
-
-                if (winners.length === 0) return "---";
-
-                if (isTeamMode(demo.Mode)) {
-
-                    const winnerTeams = new Set(winners.map(p => p.Team));
-                    if (winnerTeams.size > 1) {
-                        return `<span class="winner">DRAW</span>`;
-                    } else {
-                        const score = winners.reduce((total, winner) => total += winner.Score, 0);
-                        switch (winnerTeams.values().next().value) {
-                            case 1: return `<span class="winner" data-team="1">BLUE [${score}]</span>`;
-                            case 2: return `<span class="winner" data-team="2">RED [${score}]</span>`;
-                            case 3: return `<span class="winner" data-team="3">GREEN [${score}]</span>`;
-                            case 4: return `<span class="winner" data-team="4">BROWN [${score}]</span>`;
-                        }
-                    }
-
-                } else {
-                    if (winners.length > 1) {
-                        return `<span class="winner">DRAW</span>`;
-                    } else if (winners.length === 1) {
-                        return `<span class="winner" data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
-                    } else {
-                        return "";
-                    }
-                }
-
-            };
-
-            for (const demo of demos) {
-                demoHtmls.push(`
-                    <div class="demo">
-                        <div class="field">                            
-                            <span lang="en">DATE</span>
-                            <span lang="pt">DATA</span>
-                            <span>${getDate(demo)}</span>    
-                        </div>
-                        <div class="field">                            
-                            <span lang="en">MODE</span>
-                            <span lang="pt">MODO</span>
-                            <span>${getGameMode(demo)}</span>
-                        </div>
-                        <div class="field">                            
-                            <span lang="en">DURATION</span>
-                            <span lang="pt">DURAÇÃO</span>
-                            <span>${demo.Duration}</span>
-                        </div>
-                        <div class="field">                            
-                            <span lang="en">MAP</span>
-                            <span lang="pt">MAPA</span>
-                            <span>${getMap(demo)}</span>
-                        </div>
-                        <div class="players">
-                            ${getPlayers(demo)}
-                        </div>
-                        <div class="field">                            
-                            <span lang="en">WINNER</span>
-                            <span lang="pt">VENCEDOR</span>
-                            ${getWinner(demo)}
-                        </div>
-                    </div>
-                `);
             }
+        }
+    }
 
-            document.getElementById("demo-list").innerHTML = demoHtmls.join("");
+    const getMap = demo => {
+        if (demo.Volume === 0 && demo.Level === 7) {
+            return demo.Map.toUpperCase().replace(".MAP", "");
+        } else {
+            return `E${demo.Volume+1}L${demo.Level+1}`;
+        }
+    };
 
+    const getPlayers = (demo, style) => {
+
+        const getPlayer = p => {
+            const attrs = [];
+            if (isTeamMode(demo.Mode)) {
+                attrs.push(`data-team="${p.Team}"`);
+            } else {
+                attrs.push(`data-color="${p.Id}"`);
+            }
+            if (style === "desktop" && p.Winner) {
+                attrs.push(`class="winner"`);
+            }
+            return `<span ${attrs.join(" ")}>${p.Name} [${p.Score === null ? "-X-" : p.Score}]</span>`;           
+        };
+
+        let players = [];
+
+        if (isTeamMode(demo.Mode)) {
+            players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
+        } else {
+            players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
         }
 
-        filterOnlyFinished.onchange = () => filter();
+        return `<div class="players">${players.join("")}</div>`;
 
-        filter();
+    };
 
-    });
+    const getWinner = demo => {
+
+        const winners = demo.Players.filter(p => p.Winner);
+
+        if (winners.length === 0) return "---";
+
+        if (isTeamMode(demo.Mode)) {
+
+            const winnerTeams = new Set(winners.map(p => p.Team));
+            if (winnerTeams.size > 1) {
+                return `<span class="winner">DRAW</span>`;
+            } else {
+                const score = winners.reduce((total, winner) => total += winner.Score, 0);
+                switch (winnerTeams.values().next().value) {
+                    case 1: return `<span class="winner" data-team="1">BLUE [${score}]</span>`;
+                    case 2: return `<span class="winner" data-team="2">RED [${score}]</span>`;
+                    case 3: return `<span class="winner" data-team="3">GREEN [${score}]</span>`;
+                    case 4: return `<span class="winner" data-team="4">BROWN [${score}]</span>`;
+                }
+            }
+
+        } else {
+            if (winners.length > 1) {
+                return `<span class="winner">DRAW</span>`;
+            } else if (winners.length === 1) {
+                return `<span class="winner" data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
+            } else {
+                return "";
+            }
+        }
+
+    };
+
+    function renderDemoRow(demo) {
+
+        return `
+            <tr>
+                <td>${getDate(demo)}</td>
+                <td>${getGameMode(demo, "compact")}</td>
+                <td>${getMap(demo)}</td>
+                <td>${getPlayers(demo, "desktop")}</td>
+                <td>${demo.Duration}</td>
+            </tr>
+        `;
+
+    }
+
+    function renderDemoCard(demo) {
+
+        return `
+            <div class="demo">
+                <div class="field">                            
+                    <span lang="en">DATE</span>
+                    <span lang="pt">DATA</span>
+                    <span>${getDate(demo)}</span>
+                </div>
+                <div class="field">                            
+                    <span lang="en">MODE</span>
+                    <span lang="pt">MODO</span>
+                    <span>${getGameMode(demo, "full")}</span>
+                </div>
+                <div class="field">                            
+                    <span lang="en">DURATION</span>
+                    <span lang="pt">DURAÇÃO</span>
+                    <span>${demo.Duration}</span>
+                </div>
+                <div class="field">                            
+                    <span lang="en">MAP</span>
+                    <span lang="pt">MAPA</span>
+                    <span>${getMap(demo)}</span>
+                </div>
+                <div class="players">
+                    ${getPlayers(demo, "mobile")}
+                </div>
+                <div class="field">                            
+                    <span lang="en">WINNER</span>
+                    <span lang="pt">VENCEDOR</span>
+                    ${getWinner(demo)}
+                </div>
+            </div>
+        `;
+
+    }
 
 </script>

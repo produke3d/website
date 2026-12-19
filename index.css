@@ -23,3 +23,8 @@ body {
     }
     
 }
+
+/* setting line height for all div#content <span> so <pre> won't overlap */
+:not(a):not(label):not(h1):not(h2):not(h3):not(h4):not(h5):not(div#navbar) > span {
+    line-height: 22px;
+}
