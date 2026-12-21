@@ -1,0 +1,27 @@
+<title lang="en">Demo Details</title>
+<title lang="pt">Detalhes da Demo</title>
+
+<span id="filename"></span>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+        // don't do anything if we are not in demo details page
+        if (document.getElementById("demos").dataset.page !== "details") return;
+
+        const params = new URL(window.location.href).searchParams;
+        const demoName = params.get("name");
+        if (!demoName) return;
+
+        const demoMetadataUrl = `https://raw.githubusercontent.com/produke3d/archive/master/demos/metadata/${demoName}.json.gz`;
+
+        const gzipBytes = await (await fetch(demoMetadataUrl)).arrayBuffer();
+        const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const demoMetadata = JSON.parse(await new Response(stream).text());   
+
+        document.getElementById("filename").innerHTML = demoMetadata.Name;
+
+    });
+
+</script>

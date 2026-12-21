@@ -1,12 +1,14 @@
-<title lang="en">Demos</title>
-<title lang="pt">Demos</title>
+<title lang="en">Demo List</title>
+<title lang="pt">Lista de Demos</title>
 
 <label class="el-switch">
     <input type="checkbox" id="filter-only-finished" checked="checked" />
     <span class="el-switch-style"></span>
-    <label lang="en" for="filter-only-finished">ONLY FINISHED</label>
-    <label lang="pt" for="filter-only-finished">APENAS FINALIZADAS</label>
+    <label lang="en" for="filter-only-finished">ONLY FINISHED DEMOS</label>
+    <label lang="pt" for="filter-only-finished">APENAS DEMOS FINALIZADAS</label>
 </label>
+
+<span id="demo-count"></span>
 
 <table id="demo-table">
     <thead>
@@ -125,154 +127,31 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
 
+        // don't do anything if we are not in demo list page
+        if (document.getElementById("demos").dataset.page !== "list") return;
+
         const demosDatabaseUrl = "https://raw.githubusercontent.com/produke3d/website/master/res/databases/demos.json.gz";
 
         const gzipBytes = await (await fetch(demosDatabaseUrl)).arrayBuffer();
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-        const demoDatabase = JSON.parse(await new Response(stream).text());
+        const demos = JSON.parse(await new Response(stream).text());   
+        
+        document.getElementById("filter-only-finished").onchange = () => {
+            renderDemos(demos);
+        };
 
-        const filterOnlyFinished = document.getElementById("filter-only-finished");
-
-        const filter = () => {
-
-            const demos = demoDatabase
-                .filter(d => filterOnlyFinished.checked ? d.Players.filter(p => p.Winner).length > 0 : d)
-                .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
-            ;
-
-            const demoRows = [];            
-            const demoCards = [];            
-
-            for (const demo of demos) {
-                demoRows.push(renderDemoRow(demo));
-                demoCards.push(renderDemoCard(demo));
-            }
-
-            document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
-            document.getElementById("demo-cards").innerHTML = demoCards.join("");
-
-        }
-
-        filterOnlyFinished.onchange = () => filter();
-
-        filter();
+        renderDemos(demos);
 
     });
 
-    const isTeamMode = mode => [2,3,4,5,8].includes(mode);
-
-    const getDate = demo => {
-
-        const lang = document.getElementById("lang").value;
-        return new Date(demo.StartDateTime).toLocaleString(lang);
-
-    };
-
-    const getGameMode = (demo, style) => {
-        switch (style) {
-            case "full": {
-                switch (demo.Mode) {
-                    case 0: return "Dukematch";
-                    case 1: return "Cooperative";
-                    case 2: return "Team Dukematch";
-                    case 3: return "Catch The Flag";
-                    case 4: return "One Flag CTF";
-                    case 5: return "Atk/Def CTF";
-                    case 6: return "Survival";
-                    case 7: return "Last Man Standing";
-                    case 8: return "Team LMS";
-                    case 9: return "Terminator";
-                }
-            }
-            case "compact": {
-                switch (demo.Mode) {
-                    case 0: return "DM";
-                    case 1: return "COOP";
-                    case 2: return "TDM";
-                    case 3: return "CTF";
-                    case 4: return "1FCTF";
-                    case 5: return "ADCTF";
-                    case 6: return "SURV";
-                    case 7: return "LMS";
-                    case 8: return "TLMS";
-                    case 9: return "TERM";
-                }
-            }
-        }
+    function openDemoDetails(demoName) {
+        window.location.href = `?name=${demoName.replace(".dmo", "").replace(".DMO", "")}`;
     }
-
-    const getMap = demo => {
-        if (demo.Volume === 0 && demo.Level === 7) {
-            return demo.Map.toUpperCase().replace(".MAP", "");
-        } else {
-            return `E${demo.Volume+1}L${demo.Level+1}`;
-        }
-    };
-
-    const getPlayers = (demo, style) => {
-
-        const getPlayer = p => {
-            const attrs = [];
-            if (isTeamMode(demo.Mode)) {
-                attrs.push(`data-team="${p.Team}"`);
-            } else {
-                attrs.push(`data-color="${p.Id}"`);
-            }
-            if (style === "desktop" && p.Winner) {
-                attrs.push(`class="winner"`);
-            }
-            return `<span ${attrs.join(" ")}>${p.Name} [${p.Score === null ? "-X-" : p.Score}]</span>`;           
-        };
-
-        let players = [];
-
-        if (isTeamMode(demo.Mode)) {
-            players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
-        } else {
-            players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
-        }
-
-        return `<div class="players">${players.join("")}</div>`;
-
-    };
-
-    const getWinner = demo => {
-
-        const winners = demo.Players.filter(p => p.Winner);
-
-        if (winners.length === 0) return "---";
-
-        if (isTeamMode(demo.Mode)) {
-
-            const winnerTeams = new Set(winners.map(p => p.Team));
-            if (winnerTeams.size > 1) {
-                return `<span class="winner">DRAW</span>`;
-            } else {
-                const score = winners.reduce((total, winner) => total += winner.Score, 0);
-                switch (winnerTeams.values().next().value) {
-                    case 1: return `<span class="winner" data-team="1">BLUE [${score}]</span>`;
-                    case 2: return `<span class="winner" data-team="2">RED [${score}]</span>`;
-                    case 3: return `<span class="winner" data-team="3">GREEN [${score}]</span>`;
-                    case 4: return `<span class="winner" data-team="4">BROWN [${score}]</span>`;
-                }
-            }
-
-        } else {
-            if (winners.length > 1) {
-                return `<span class="winner">DRAW</span>`;
-            } else if (winners.length === 1) {
-                return `<span class="winner" data-color="${winners[0].Id}">${winners[0].Name} [${winners[0].Score}]</span>`;
-            } else {
-                return "";
-            }
-        }
-
-    };
 
     function renderDemoRow(demo) {
 
         return `
-            <tr>
+            <tr onclick="openDemoDetails('${demo.Name}')">
                 <td>${getDate(demo)}</td>
                 <td>${getGameMode(demo, "compact")}</td>
                 <td>${getMap(demo)}</td>
@@ -286,7 +165,7 @@
     function renderDemoCard(demo) {
 
         return `
-            <div class="demo">
+            <div class="demo" onclick="openDemoDetails('${demo.Name}')">
                 <div class="field">                            
                     <span lang="en">DATE</span>
                     <span lang="pt">DATA</span>
@@ -317,6 +196,30 @@
                 </div>
             </div>
         `;
+
+    }
+
+    function renderDemos(demos) {
+
+        const filterOnlyFinished = document.getElementById("filter-only-finished");
+
+        const filteredAndOrderedDemos = demos
+            .filter(d => filterOnlyFinished.checked ? d.Players.filter(p => p.Winner).length > 0 : d)
+            .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
+        ;
+
+        const demoRows = [];            
+        const demoCards = []; 
+
+        for (const demo of filteredAndOrderedDemos) {
+            demoRows.push(renderDemoRow(demo));
+            demoCards.push(renderDemoCard(demo));
+        }
+
+        document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
+        document.getElementById("demo-cards").innerHTML = demoCards.join("");
+
+        document.getElementById("demo-count").innerHTML = filteredAndOrderedDemos.length;
 
     }
 

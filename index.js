@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =================================================================================
 
     // set current menu link
-    const activeMenuLink = document.querySelector(`div#menu a[href="${window.location.href.replace(/#.*/g, "")}"]`);
+    const activeMenuLink = document.querySelector(`div#menu a[href="${window.location.href.split("?")[0].replace(/#.*/g, "")}"]`);
 
     if (activeMenuLink) {
         activeMenuLink.parentNode.classList.add("active");
