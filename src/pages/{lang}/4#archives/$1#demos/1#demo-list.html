@@ -8,7 +8,19 @@
     <label lang="pt" for="filter-only-finished">APENAS DEMOS FINALIZADAS</label>
 </label>
 
-<span id="demo-count"></span>
+<div class="flex-columns flex-gap-8">
+
+    <span lang="en">Showing</span>
+    <span lang="pt">Exibindo</span>
+    <span id="demo-count-showing"></span>
+
+    <span lang="en">of</span>
+    <span lang="pt">de</span>
+    <span id="demo-count-total"></span>
+
+</div>
+
+<select id="paginator"></select>
 
 <table id="demo-table">
     <thead>
@@ -136,7 +148,10 @@
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const demos = JSON.parse(await new Response(stream).text());   
         
-        document.getElementById("filter-only-finished").onchange = () => {
+        document.getElementById("filter-only-finished").onchange = e => {
+            const params = new URL(window.location.href).searchParams;
+            params.set("finished", e.target.checked);
+            window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
             renderDemos(demos);
         };
 
@@ -201,17 +216,35 @@
 
     function renderDemos(demos) {
 
-        const filterOnlyFinished = document.getElementById("filter-only-finished");
+        const params = new URL(window.location.href).searchParams;
+        let page = params.has("page") && !isNaN(params.get("page")) ? parseInt(params.get("page")) : 1;
+        let filterOnlyFinished = !params.has("finished") || params.get("finished") === "true";
+
+        const demosPerPage = 100;
 
         const filteredAndOrderedDemos = demos
-            .filter(d => filterOnlyFinished.checked ? d.Players.filter(p => p.Winner).length > 0 : d)
+            // apply filters
+            .filter(d => filterOnlyFinished ? d.Players.filter(p => p.Winner).length > 0 : d)
+            // apply sorting
             .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
         ;
+
+        const totalCount = filteredAndOrderedDemos.length;
+        const totalPages = Math.ceil(totalCount / demosPerPage);        
+
+        if (page < 1 || page > totalPages) {
+            page = 1;
+        }
+
+        const startIndex = (page - 1) * demosPerPage;
+        const endIndex = startIndex + demosPerPage;
+
+        const paginatedDemos = filteredAndOrderedDemos.slice(startIndex, endIndex);
 
         const demoRows = [];            
         const demoCards = []; 
 
-        for (const demo of filteredAndOrderedDemos) {
+        for (const demo of paginatedDemos) {
             demoRows.push(renderDemoRow(demo));
             demoCards.push(renderDemoCard(demo));
         }
@@ -219,7 +252,24 @@
         document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
         document.getElementById("demo-cards").innerHTML = demoCards.join("");
 
-        document.getElementById("demo-count").innerHTML = filteredAndOrderedDemos.length;
+        document.getElementById("demo-count-showing").innerHTML = paginatedDemos.length;
+        document.getElementById("demo-count-total").innerHTML = totalCount;
+
+        renderPaginator(page, totalPages);
+
+        // ensure url params
+        params.set("page", page);
+        params.set("finished", filterOnlyFinished);
+        window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+
+        // ensure input values
+        document.getElementById("filter-only-finished").checked = filterOnlyFinished;
+
+    }
+
+    function renderPaginator(currentPage, totalPages) {
+
+
 
     }
 

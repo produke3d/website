@@ -1,4 +1,4 @@
-// this is one of the nastiest scripts i've ever written in my life -lard
+// this is one of the nastiest scripts i've ever written in my life -phcs93
 
 const fs = require("fs");
 const path = require("path");
