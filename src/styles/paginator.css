@@ -1,3 +1,165 @@
-select#paginator {
-    
+div.paginator {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    div.pages {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: balance;
+    }
+
+    a {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+        text-align: center;
+        line-height: 32px;
+        font-weight: bold;
+        &.active {
+            background-color: var(--progold);
+            color: black;
+        }
+    }
+
+    /* hide paginator if we have only one page */
+    &:has(div.pages:has(> a[href="?page=1"]:only-child)) {
+        display: none;
+    }
+
+    /* ellipsis logic (ai code) */
+    &:has(div.pages > a:nth-child(23)) {
+
+        div.pages {
+
+            a {
+                display: none;
+            }
+
+            /* up to 10 neightbors to the left */
+            a:has(+ a.active),
+            a:has(+ a + a.active),
+            a:has(+ a + a + a.active),
+            a:has(+ a + a + a + a.active),
+            a:has(+ a + a + a + a + a.active),
+            a:has(+ a + a + a + a + a + a.active),
+            a:has(+ a + a + a + a + a + a + a.active),
+            a:has(+ a + a + a + a + a + a + a + a.active),
+            a:has(+ a + a + a + a + a + a + a + a + a.active),
+            a:has(+ a + a + a + a + a + a + a + a + a + a.active),
+
+            /* up to 10 neightbors to the right */
+            a.active + a,
+            a.active + a + a,
+            a.active + a + a + a,
+            a.active + a + a + a + a,
+            a.active + a + a + a + a + a,
+            a.active + a + a + a + a + a + a,
+            a.active + a + a + a + a + a + a + a,
+            a.active + a + a + a + a + a + a + a + a,
+            a.active + a + a + a + a + a + a + a + a + a,
+            a.active + a + a + a + a + a + a + a + a + a + a,
+            
+            a:first-child,
+            a:last-child,
+            a.active {
+                display: block;
+            }
+
+        }
+
+        /* when the active page is in the left side, fill to the right */
+        &:has(div.pages > a.active:nth-child(-n + 11)) {
+            div.pages > a:nth-child(-n + 21) {
+                display: block;
+            }
+        }
+
+        /* when the active page is in the right side, fill to the left */
+        &:has(div.pages > a.active:nth-last-child(-n + 11)) {
+            div.pages > a:nth-last-child(-n + 21) {
+                display: block;
+            }
+        }
+
+        /* placeholder to the left of central window */
+        &:has(div.pages > a.active:nth-child(n + 13)):not(:has(div.pages > a.active:nth-last-child(-n + 11))) {
+
+            div.pages > a:first-child {
+                position: relative;
+                margin-right: 32px;
+
+                &::after {
+                    content: "...";
+                    position: absolute;
+                    left: 100%;
+                    width: 32px;
+                    text-align: center;
+                }
+            }
+
+            /* remove leftmost link */
+            div.pages > a:has(+ a + a + a + a + a + a + a + a + a + a.active) {
+                display: none;
+            }
+
+        }
+
+        /* placeholder to the right of central window */
+        &:has(div.pages > a.active:nth-last-child(n + 13)):not(:has(div.pages > a.active:nth-child(-n + 11))) {
+            
+            div.pages > a:last-child {
+                position: relative;
+                margin-left: 32px;
+                &::before {
+                    content: "...";
+                    position: absolute;
+                    right: 100%;
+                    width: 32px;
+                    text-align: center;
+                }
+            }
+
+            /* remove rightmost link */
+            div.pages > a.active + a + a + a + a + a + a + a + a + a + a {
+                display: none;
+            }
+
+        }
+
+        /* right placeholder when the window was filled from the start */
+        &:has(div.pages > a.active:nth-child(-n + 11)):has(div.pages > a:nth-child(24)) {
+            div.pages > a:last-child {
+                position: relative;
+                margin-left: 32px;
+                &::before {
+                    content: "...";
+                    position: absolute;
+                    right: 100%;
+                    width: 32px;
+                    text-align: center;
+                }
+            }
+        }
+
+        /* left placeholder when the window was filled from the end */
+        &:has(div.pages > a.active:nth-last-child(-n + 11)):has(div.pages > a:nth-child(24)) {
+            div.pages > a:first-child {
+                position: relative;
+                margin-right: 32px;
+
+                &::after {
+                    content: "...";
+                    position: absolute;
+                    left: 100%;
+                    width: 32px;
+                    text-align: center;
+                }
+            }
+        }
+
+    }
+
 }

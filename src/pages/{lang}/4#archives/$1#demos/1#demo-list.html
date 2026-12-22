@@ -8,19 +8,11 @@
     <label lang="pt" for="filter-only-finished">APENAS DEMOS FINALIZADAS</label>
 </label>
 
-<div class="flex-columns flex-gap-8">
-
-    <span lang="en">Showing</span>
-    <span lang="pt">Exibindo</span>
-    <span id="demo-count-showing"></span>
-
-    <span lang="en">of</span>
-    <span lang="pt">de</span>
-    <span id="demo-count-total"></span>
-
+<div class="paginator">
+    <a href="javascript:void(0);" class="previous">&lt;</a>
+    <div class="pages"></div>
+    <a href="javascript:void(0);" class="next">&gt;</a>
 </div>
-
-<select id="paginator"></select>
 
 <table id="demo-table">
     <thead>
@@ -54,6 +46,12 @@
 
 <div id="demo-cards">
 
+</div>
+
+<div class="paginator">
+    <a href="javascript:void(0);" class="previous">&lt;</a>
+    <div class="pages"></div>
+    <a href="javascript:void(0);" class="next">&gt;</a>
 </div>
 
 <style>
@@ -252,10 +250,10 @@
         document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
         document.getElementById("demo-cards").innerHTML = demoCards.join("");
 
-        document.getElementById("demo-count-showing").innerHTML = paginatedDemos.length;
-        document.getElementById("demo-count-total").innerHTML = totalCount;
+        // document.getElementById("demo-count-showing").innerHTML = paginatedDemos.length;
+        // document.getElementById("demo-count-total").innerHTML = totalCount;
 
-        renderPaginator(page, totalPages);
+        renderPaginator(page, totalPages, demosPerPage, totalCount);
 
         // ensure url params
         params.set("page", page);
@@ -263,13 +261,38 @@
         window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
 
         // ensure input values
-        document.getElementById("filter-only-finished").checked = filterOnlyFinished;
+        document.getElementById("filter-only-finished").checked = filterOnlyFinished;        
 
     }
 
-    function renderPaginator(currentPage, totalPages) {
+    function renderPaginator(currentPage, totalPages, entriePerPage, totalEntries) {
 
+        const paginators = document.querySelectorAll("div.paginator");
 
+            for (const paginator of paginators) {
+
+            const pagesHtml = [];
+
+            for (let i = 1; i <= totalPages; i++) {
+                pagesHtml.push(`
+                    <a
+                        href="${(() => {
+                            const url = new URL(window.location.href);
+                            url.searchParams.set('page', i);
+                            return `${url.pathname}${url.search}${url.hash}`;
+                        })()}"
+                        ${i === currentPage ? "class='active'" : ""}
+                    >${i}</a>
+                `);
+            }
+
+            paginator.querySelector("div.pages").innerHTML = pagesHtml.join("");        
+
+            // paginator.dataset.pages = totalPages;        
+            // paginator.dataset.entriePerPage = entriePerPage;
+            // paginator.dataset.entries = totalEntries;
+
+        }
 
     }
 
