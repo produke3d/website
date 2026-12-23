@@ -185,6 +185,20 @@
             renderDemos(demos);
         };
 
+        document.querySelectorAll("a.previous").forEach(a => a.onclick = e => {
+            const params = new URL(window.location.href).searchParams;
+            params.set("page", parseInt(params.get("page") || 1)-1);
+            window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+            renderDemos(demos);
+        });
+
+        document.querySelectorAll("a.next").forEach(a => a.onclick = e => {
+            const params = new URL(window.location.href).searchParams;
+            params.set("page", parseInt(params.get("page") || 1)+1);
+            window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+            renderDemos(demos);
+        });
+
         renderDemos(demos);
 
     });
@@ -277,8 +291,10 @@
         
         let page = params.has("page") && !isNaN(params.get("page")) ? parseInt(params.get("page")) : 1;
 
-        if (page < 1 || page > totalPages) {
+        if (page < 1) {
             page = 1;
+        } else if (page > totalPages) {
+            page = totalPages;
         }
 
         const startIndex = (page - 1) * demosPerPage;
