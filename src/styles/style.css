@@ -1,9 +1,18 @@
 select:not(#lang), input:not([type="checkbox"]) {
     background-color: black;
-    border-radius: 8px;
+    border-radius: 5px;
     border: 1px solid darkgray;
     padding: 8px;
-    font-weight: bold;    
+    font-weight: bold;
+    color: white;
+    &:focus {
+        border-color: var(--progold);
+    }
+    &:focus-visible {
+        outline: none;
+        /* outline: 2px solid var(--progold);
+        outline-offset: 2px; */
+    }
 }
 
 input[type="checkbox"] {

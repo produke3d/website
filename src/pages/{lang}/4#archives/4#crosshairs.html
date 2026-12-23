@@ -25,7 +25,7 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
 
-        const crosshairDatabaseUrl = "https://raw.githubusercontent.com/produke3d/website/master/res/databases/crosshairs.json.gz";
+        const crosshairDatabaseUrl = "https://raw.githubusercontent.com/produke3d/archive/master/crosshairs.json.gz";
         const gzipBytes = await (await fetch(crosshairDatabaseUrl)).arrayBuffer();
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const crosshairDatabase = JSON.parse(await new Response(stream).text());

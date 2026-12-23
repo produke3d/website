@@ -5,6 +5,7 @@ label.el-switch {
     flex-direction: row;
     gap: 16px;
     align-items: center;
+    width: fit-content;
 }
 
 label.el-switch>label {

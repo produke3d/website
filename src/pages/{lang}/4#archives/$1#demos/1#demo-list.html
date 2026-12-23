@@ -1,6 +1,12 @@
 <title lang="en">Demo List</title>
 <title lang="pt">Lista de Demos</title>
 
+<div class="flex-rows flex-gap-16">
+    <label for="filter">FILTER</label>
+    <input type="text" id="filter" lang="en" placeholder="type anything to search for, separated by spaces...">
+    <input type="text" id="filter" lang="pt" placeholder="digite qualquer coisa para buscar, separado por espaços...">
+</div>
+
 <label class="el-switch">
     <input type="checkbox" id="filter-only-finished" checked="checked" />
     <span class="el-switch-style"></span>
@@ -140,12 +146,19 @@
         // don't do anything if we are not in demo list page
         if (document.getElementById("demos").dataset.page !== "list") return;
 
-        const demosDatabaseUrl = "https://raw.githubusercontent.com/produke3d/website/master/res/databases/demos.json.gz";
+        const demosDatabaseUrl = "https://raw.githubusercontent.com/produke3d/archive/master/demos.json.gz";
 
         const gzipBytes = await (await fetch(demosDatabaseUrl)).arrayBuffer();
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const demos = JSON.parse(await new Response(stream).text());   
         
+        document.getElementById("filter").oninput = e => {
+            const params = new URL(window.location.href).searchParams;
+            params.set("filter", e.target.value);
+            window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+            renderDemos(demos);
+        };
+
         document.getElementById("filter-only-finished").onchange = e => {
             const params = new URL(window.location.href).searchParams;
             params.set("finished", e.target.checked);
@@ -215,20 +228,35 @@
     function renderDemos(demos) {
 
         const params = new URL(window.location.href).searchParams;
-        let page = params.has("page") && !isNaN(params.get("page")) ? parseInt(params.get("page")) : 1;
-        let filterOnlyFinished = !params.has("finished") || params.get("finished") === "true";
+        const filter = !params.has("filter") ? null : params.get("filter");
+        const filterOnlyFinished = !params.has("finished") || params.get("finished") === "true";
 
         const demosPerPage = 100;
 
         const filteredAndOrderedDemos = demos
-            // apply filters
+            // apply finished demos filter
             .filter(d => filterOnlyFinished ? d.Players.filter(p => p.Winner).length > 0 : d)
+            // apply search filter
+            .filter(d => !filter ? true : filter.toLowerCase().split(" ").every(f => (
+                // date (kinda useful if you wanna search by a specific day, month or year)
+                getDate(d).toLowerCase().indexOf(f) >= 0 ||
+                // game mode
+                getGameMode(d, "compact").toLowerCase().indexOf(f) >= 0 ||
+                // map
+                getMap(d).toLowerCase().indexOf(f) >= 0 || 
+                // players
+                d.Players.some(p => p.Name.toLowerCase().indexOf(f) >= 0) ||
+                // duration (not useful at all but lets leave it here for now)
+                d.Duration.toLowerCase().indexOf(f) >= 0
+            )))
             // apply sorting
             .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
         ;
 
         const totalCount = filteredAndOrderedDemos.length;
-        const totalPages = Math.ceil(totalCount / demosPerPage);        
+        const totalPages = Math.ceil(totalCount / demosPerPage);   
+        
+        let page = params.has("page") && !isNaN(params.get("page")) ? parseInt(params.get("page")) : 1;
 
         if (page < 1 || page > totalPages) {
             page = 1;

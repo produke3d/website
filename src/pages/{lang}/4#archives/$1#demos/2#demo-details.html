@@ -2,6 +2,7 @@
 <title lang="pt">Detalhes da Demo</title>
 
 <span id="filename"></span>
+<a href="" id="download">DOWNLOAD</a>
 
 <script>
 
@@ -21,6 +22,9 @@
         const demoMetadata = JSON.parse(await new Response(stream).text());   
 
         document.getElementById("filename").innerHTML = demoMetadata.Name;
+
+        const downloadDemoLink = `https://raw.githubusercontent.com/produke3d/archive/master/demos/${demoName}.dmo`;
+        document.getElementById("download").setAttribute("href", downloadDemoLink);
 
     });
 
