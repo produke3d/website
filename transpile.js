@@ -265,7 +265,7 @@ function RenameHtmlFilesToIndex() {
 
                         const path = `${currentSrc}/${entry.name}/${file}`;
 
-                        const pageId = file.split("#")[1].replace(".html", "");
+                        const localPageId = file.split("#")[1].replace(".html", "");
 
                         const translatedPageId = GetTranslatedPageId(path, lang);
 
@@ -275,7 +275,7 @@ function RenameHtmlFilesToIndex() {
 
                         contents.push(`
                             <hr>
-                            <section id="${translatedPageId}" title="${translatedTitle}" data-id="${pageId}">
+                            <section id="${translatedPageId}" title="${translatedTitle}" data-id="${localPageId}">
                                 <div class="flex-rows flex-gap-32">
                                     <h2>${translatedTitle} <a href="#${translatedPageId}">#</a></h2>
                                     ${content
