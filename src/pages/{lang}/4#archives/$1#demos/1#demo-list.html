@@ -247,7 +247,7 @@
     function renderDemos(demos) {
 
         const params = new URL(window.location.href).searchParams;
-        const filter = !params.has("filter") ? null : params.get("filter");
+        const filter = !params.has("filter") ? "" : params.get("filter");
         const filterOnlyFinished = !params.has("finished") || params.get("finished") === "true";
 
         const demosPerPage = 100;
