@@ -54,8 +54,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     // change language combobox event
     langElement.onchange = (e) => {
         const selector = `link[hreflang="${e.target.value}"]`;
-        const href = document.querySelector(selector).href
-        window.location.href = href;
+        const params = new URL(window.location.href).searchParams;
+        const targetUrl = new URL(document.querySelector(selector).href);
+        params.forEach((value, key) => targetUrl.searchParams.append(key, value));
+        window.location.href = targetUrl.href;
     };
 
     // =================================================================================

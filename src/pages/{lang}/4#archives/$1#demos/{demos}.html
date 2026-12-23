@@ -3,8 +3,7 @@
 
 <style>
 
-    div#content > section#demos > div > hr,
-    div#content > section#demos section > div > h2 {
+    div#content > section#demos > div > hr {
         display: none;
     }
 
@@ -13,8 +12,21 @@
         display: none;
     }
 
+    section#demos[data-page="list"] section h2 {
+        display: none;
+    }
+
+    section#demos[data-page="details"] h1,
+    section#demos[data-page="details"] section[data-id="demo-list"] h2 {
+        display: none;
+    }
+
+    section#demos[data-page="details"] section[data-id="demo-details"] h2 a {
+        display: none;
+    }
+
     div#anchors {
-        a[href="#demo-list"], a[href="#demo-details"] {
+        li:has(a[href^="#"]) {
             display: none;
         }
     }
@@ -34,12 +46,12 @@
     
     const isTeamMode = mode => [2,3,4,5,8].includes(mode);
 
-    const getDate = demo => {
+    const getDate = (demo, wrap) => {
 
         const lang = document.getElementById("lang").value;
         
         return new Date(demo.StartDateTime).toLocaleString(lang)
-            .replace(", ", "<br>")
+            .replace(", ", wrap ? "<br>" : " ")
             .replace(" AM", "&nbsp;AM", )
             .replace(" PM", "&nbsp;PM", )
         ;
@@ -87,27 +99,37 @@
         }
     };
 
-    const getPlayers = (demo, style) => {
+    const getSkill = demo => {
+        switch (demo.Skill) {
+            case 0: return "---";
+            case 1: return "Piece Of Cake";
+            case 2: return "Let's Rock";
+            case 3: return "Come Get Some";
+            case 4: return "Damn I'm Good";
+        }
+    };
 
-        const getPlayer = p => {
-            const attrs = [];
-            if (isTeamMode(demo.Mode)) {
-                attrs.push(`data-team="${p.Team}"`);
-            } else {
-                attrs.push(`data-color="${p.Id}"`);
-            }
-            if (style === "desktop" && p.Winner) {
-                attrs.push(`class="winner"`);
-            }
-            return `<span ${attrs.join(" ")}>${p.Name} [${p.Score === null ? "-X-" : p.Score}]</span>`;           
-        };
+    const getPlayer = (p, d, style, score) => {
+        const attrs = [];
+        if (isTeamMode(d.Mode)) {
+            attrs.push(`data-team="${p.Team}"`);
+        } else {
+            attrs.push(`data-color="${p.Id}"`);
+        }
+        if (style === "desktop" && p.Winner) {
+            attrs.push(`class="winner"`);
+        }
+        return `<span ${attrs.join(" ")} data-spectator="${p.Spectator === 1}">${p.Name}${score ? `[${p.Score === null ? "-X-" : p.Score}]` : ""}</span>`;           
+    };
+
+    const getPlayers = (demo, style) => {
 
         let players = [];
 
         if (isTeamMode(demo.Mode)) {
-            players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p));
+            players = demo.Players.sort((a,b) => a.Team - b.Team).map(p => getPlayer(p, demo, style, true));
         } else {
-            players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p));
+            players = demo.Players.sort((a,b) => a.Id - b.Id).map(p => getPlayer(p, demo, style, true));
         }
 
         return `<div class="players">${players.join("")}</div>`;
@@ -147,5 +169,8 @@
 
     };
 
+    const getGRP = crc => {
+        return "Duke ###"
+    }
 
 </script>

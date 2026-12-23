@@ -84,18 +84,6 @@
     table#demo-table {
         tbody {
             tr {
-                td {
-                    div.players {
-                        text-align: left;
-                        display: flex;
-                        flex-direction: row;
-                        column-gap: 8px;
-                        flex-wrap: balance;
-                        span {
-                            line-height: 19px;
-                        }
-                    }
-                }
                 &:hover{
                     background-color: #1C1C1C;
                     cursor: pointer;
@@ -111,7 +99,6 @@
         div.demo {
             font-size: 12px;
             display: grid;
-            /* grid-template-columns: repeat(4, minmax(0, 1fr)); */
             gap: 8px;
             background-color: #1E1E1E;
             border-radius: 10px;
@@ -130,20 +117,31 @@
                     }
                 }
             }
-            div.players {
-                /* grid-column: 1 / span 4; */
-                display: grid;
-                /* grid-template-columns: repeat(4, minmax(0, 1fr)); */
-                gap: 8px;
-                font-weight: bold;
-                /* @media (pointer: coarse) and (hover: none) { */
-                    grid-template-columns: 1fr;
-                    grid-column: 1 / span 1;
-                /* } */
+            grid-template-columns: 1fr;
+        }
+    }
+
+    div.players {
+        text-align: left;
+        display: flex;
+        flex-direction: row;
+        column-gap: 8px;
+        flex-wrap: balance;
+        span {
+            line-height: 19px;
+            &[data-spectator="true"]:before {
+                content: "";
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                margin-right: 4px;
+                background-image: url("{$common}/res/sprites/camera.png");
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: contain;
+                image-rendering: pixelated;
+                vertical-align: middle;
             }
-            /* @media (pointer: coarse) and (hover: none) { */
-                grid-template-columns: 1fr;
-            /* } */
         }
     }
 
@@ -211,7 +209,7 @@
 
         return `
             <tr onclick="openDemoDetails('${demo.Name}')">
-                <td>${getDate(demo)}</td>
+                <td>${getDate(demo, true)}</td>
                 <td>${getGameMode(demo, "compact")}</td>
                 <td>${getMap(demo)}</td>
                 <td>${getPlayers(demo, "desktop")}</td>
@@ -228,7 +226,7 @@
                 <div class="field">                            
                     <span lang="en">DATE</span>
                     <span lang="pt">DATA</span>
-                    <span>${getDate(demo)}</span>
+                    <span>${getDate(demo, true)}</span>
                 </div>
                 <div class="field">                            
                     <span lang="en">MODE</span>
@@ -272,7 +270,7 @@
             // apply search filter
             .filter(d => !filter ? true : filter.toLowerCase().split(" ").every(f => (
                 // date (kinda useful if you wanna search by a specific day, month or year)
-                getDate(d).toLowerCase().indexOf(f) >= 0 ||
+                getDate(d, true).toLowerCase().indexOf(f) >= 0 ||
                 // game mode
                 getGameMode(d, "compact").toLowerCase().indexOf(f) >= 0 ||
                 // map
