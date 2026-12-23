@@ -1,6 +1,11 @@
 <title lang="en">Demo List</title>
 <title lang="pt">Lista de Demos</title>
 
+<div class="alert tip">    
+    <span lang="en">ProDuke demos from <a href="https://nukemnet.com/demos">NukemNet</a> get synced here everyday at around 9AM UTC.</span>
+    <span lang="pt">Demos de proDuke do <a href="https://nukemnet.com/demos">NukemNet</a> são sincronizadas aqui todos os dias por volta das 9AM UTC (meio dia).</span>
+</div>
+
 <div class="flex-rows flex-gap-16">
     <label for="filter" lang="en">FILTER</label>
     <label for="filter" lang="pt">FILTRO</label>
@@ -11,9 +16,14 @@
 <label class="el-switch">
     <input type="checkbox" id="filter-only-finished" checked="checked" />
     <span class="el-switch-style"></span>
-    <label lang="en" for="filter-only-finished">ONLY FINISHED DEMOS</label>
-    <label lang="pt" for="filter-only-finished">APENAS DEMOS FINALIZADAS</label>
+    <label lang="en" for="filter-only-finished">SHOW ONLY FINISHED DEMOS</label>
+    <label lang="pt" for="filter-only-finished">EXIBIR APENAS DEMOS FINALIZADAS</label>
 </label>
+
+<hr>
+
+<label lang="en" id="found-demos">DEMOS FOUND</label>
+<label lang="pt" id="found-demos">DEMOS ENCONTRADAS</label>
 
 <div class="paginator">
     <a href="javascript:void(0);" class="previous">&lt;</a>
@@ -62,6 +72,14 @@
 </div>
 
 <style>
+
+    label#found-demos {
+        text-align: center;
+        &::before {
+            content: attr(data-number);
+            margin-right: 8px;
+        }
+    }
 
     table#demo-table {
         tbody {
@@ -279,17 +297,18 @@
         document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
         document.getElementById("demo-cards").innerHTML = demoCards.join("");
 
-        // document.getElementById("demo-count-showing").innerHTML = paginatedDemos.length;
-        // document.getElementById("demo-count-total").innerHTML = totalCount;
+        document.getElementById("found-demos").dataset.number = totalCount;
 
         renderPaginator(page, totalPages, demosPerPage, totalCount);
 
         // ensure url params
         params.set("page", page);
+        params.set("filter", filter);
         params.set("finished", filterOnlyFinished);
         window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
 
         // ensure input values
+        document.getElementById("filter").value = filter;        
         document.getElementById("filter-only-finished").checked = filterOnlyFinished;        
 
     }
