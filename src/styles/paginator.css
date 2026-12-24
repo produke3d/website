@@ -29,8 +29,9 @@ div.paginator {
         display: none;
     }
 
-    /* ellipsis logic (ai code) */
-    &:has(div.pages > a:nth-child(23)) {
+    /* ellipsis logic for non-mobile (ai code) */
+    @media (hover: hover), (pointer: fine) {
+        &:has(div.pages > a:nth-child(23)) {
 
         div.pages {
 
@@ -160,14 +161,11 @@ div.paginator {
             }
         }
 
+        }
     }
 
-}
-
-
-@media (pointer: coarse) and (hover: none) {
-
-    div.paginator {
+    /* ellipsis logic for mobile (ai code) */
+    @media (pointer: coarse) and (hover: none) {
 
         &:has(div.pages > a:nth-child(8)) {
 
@@ -177,6 +175,8 @@ div.paginator {
                     display: none;
                 }
 
+                a:has(+ a.active),
+                a.active + a,
                 a:first-child,
                 a:last-child,
                 a.active {
@@ -185,92 +185,82 @@ div.paginator {
 
             }
 
-            /* active page near the start */
-            &:has(div.pages > a.active:nth-child(-n + 4)) {
-                div.pages > a:nth-child(-n + 5),
-                div.pages > a:nth-child(6),
-                div.pages > a:last-child {
+            /* when the active page is in the left side, fill to the right */
+            &:has(div.pages > a.active:nth-child(-n + 3)) {
+                div.pages > a:nth-child(-n + 5) {
                     display: block;
-                }
-
-                div.pages > a:nth-child(6) {
-                    position: relative;
-                    font-size: 0;
-
-                    &::before {
-                        content: "...";
-                        position: absolute;
-                        inset: 0;
-                        font-size: 16px;
-                        line-height: 32px;
-                        text-align: center;
-                    }
                 }
             }
 
-            /* active page near the end */
-            &:has(div.pages > a.active:nth-last-child(-n + 4)) {
-                div.pages > a:first-child,
-                div.pages > a:nth-child(2),
+            /* when the active page is in the right side, fill to the left */
+            &:has(div.pages > a.active:nth-last-child(-n + 3)) {
                 div.pages > a:nth-last-child(-n + 5) {
                     display: block;
                 }
+            }
 
-                div.pages > a:nth-child(2) {
+            /* placeholder to the left of central window */
+            &:has(div.pages > a.active:nth-child(n + 4)):not(:has(div.pages > a.active:nth-last-child(-n + 3))) {
+                div.pages > a:first-child {
                     position: relative;
-                    font-size: 0;
+                    margin-right: 32px;
 
                     &::after {
                         content: "...";
                         position: absolute;
-                        inset: 0;
-                        font-size: 16px;
-                        line-height: 32px;
+                        left: 100%;
+                        width: 32px;
                         text-align: center;
                     }
                 }
             }
 
-            /* active page in the middle */
-            &:has(div.pages > a.active:nth-child(n + 5)):has(div.pages > a.active:nth-last-child(n + 5)) {
-
-                div.pages > a:first-child,
-                div.pages > a:nth-child(2),
-                div.pages > a:has(+ a.active),
-                div.pages > a.active + a,
-                div.pages > a:nth-child(8),
+            /* placeholder to the right of central window */
+            &:has(div.pages > a.active:nth-last-child(n + 4)):not(:has(div.pages > a.active:nth-child(-n + 3))) {
                 div.pages > a:last-child {
-                    display: block;
-                }
-
-                div.pages > a:nth-child(2) {
                     position: relative;
-                    font-size: 0;
-
-                    &::after {
-                        content: "...";
-                        position: absolute;
-                        inset: 0;
-                        font-size: 16px;
-                        line-height: 32px;
-                        text-align: center;
-                    }
-                }
-
-                div.pages > a:nth-child(8) {
-                    position: relative;
-                    font-size: 0;
+                    margin-left: 32px;
 
                     &::before {
                         content: "...";
                         position: absolute;
-                        inset: 0;
-                        font-size: 16px;
-                        line-height: 32px;
+                        right: 100%;
+                        width: 32px;
                         text-align: center;
                     }
                 }
+            }
 
+            /* right placeholder when the window was filled from the start */
+            &:has(div.pages > a.active:nth-child(-n + 3)) {
+                div.pages > a:last-child {
+                    position: relative;
+                    margin-left: 32px;
+
+                    &::before {
+                        content: "...";
+                        position: absolute;
+                        right: 100%;
+                        width: 32px;
+                        text-align: center;
+                    }
+                }
+            }
+
+            /* left placeholder when the window was filled from the end */
+            &:has(div.pages > a.active:nth-last-child(-n + 3)) {
+                div.pages > a:first-child {
+                    position: relative;
+                    margin-right: 32px;
+
+                    &::after {
+                        content: "...";
+                        position: absolute;
+                        left: 100%;
+                        width: 32px;
+                        text-align: center;
+                    }
+                }
             }
 
         }
