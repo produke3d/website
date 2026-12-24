@@ -134,6 +134,23 @@
     </tr>
 </table>
 
+<div class="flex-columns flex-gap-32 flex-wrap">
+    <!-- 
+    <div class="flex-grow">
+        <a id="watch" href="" class="link-button" style="width: 100%;">
+            <img src="{$common}/res/icons/watch.svg" alt="watch" style="width: 16px; vertical-align: middle; margin-top: -4px;">
+            WATCH
+        </a>
+    </div> 
+    -->
+    <div class="flex-grow">
+        <a id="download" href="" download="" class="link-button" style="width: 100%;">
+            <img src="{$common}/res/icons/download.svg" alt="download" style="width: 16px; vertical-align: middle; margin-top: -4px;">
+            DOWNLOAD
+        </a>
+    </div>
+</div>
+
 <h2 lang="en">Obituaries</h2>
 <h2 lang="pt">Obituários</h2>
 
@@ -196,23 +213,6 @@
     </tbody>
 </table>
 
-<div class="flex-columns flex-gap-32 flex-wrap">
-    <!-- 
-    <div class="flex-grow">
-        <a id="watch" href="" class="link-button" style="width: 100%;">
-            <img src="{$common}/res/icons/watch.svg" alt="watch" style="width: 16px; vertical-align: middle; margin-top: -4px;">
-            WATCH
-        </a>
-    </div> 
-    -->
-    <div class="flex-grow">
-        <a id="download" href="" download="" class="link-button" style="width: 100%;">
-            <img src="{$common}/res/icons/download.svg" alt="download" style="width: 16px; vertical-align: middle; margin-top: -4px;">
-            DOWNLOAD
-        </a>
-    </div>
-</div>
-
 <style>
 
     section[data-id="demo-details"] {
@@ -255,17 +255,18 @@
             background-size: contain;
             image-rendering: pixelated;
             vertical-align: middle;
-            &[data-type="1"]  { background-image: url("{$common}/res/sprites/weapons/kick.png"); }
-            &[data-type="2"]  { background-image: url("{$common}/res/sprites/weapons/pistol.png"); }
-            &[data-type="3"]  { background-image: url("{$common}/res/sprites/weapons/shotgun.png"); }
-            &[data-type="4"]  { background-image: url("{$common}/res/sprites/weapons/chaingun.png"); }
-            &[data-type="5"]  { background-image: url("{$common}/res/sprites/weapons/rpg.png"); }
-            &[data-type="6"]  { background-image: url("{$common}/res/sprites/weapons/pipebomb.png"); }
-            &[data-type="7"]  { background-image: url("{$common}/res/sprites/weapons/shrinker.png"); }
-            &[data-type="8"]  { background-image: url("{$common}/res/sprites/weapons/devastator.png"); }
-            &[data-type="9"]  { background-image: url("{$common}/res/sprites/weapons/tripbomb.png"); }
-            &[data-type="10"] { background-image: url("{$common}/res/sprites/weapons/freezer.png"); }
-            &[data-type="11"] { background-image: url("{$common}/res/sprites/weapons/expander.png"); }
+            &::before { content: attr(data-type); /* fallback */ }
+            &[data-type="1"]  { background-image: url("{$common}/res/sprites/weapons/kick.png"); &::before {content: "" !important;} }
+            &[data-type="2"]  { background-image: url("{$common}/res/sprites/weapons/pistol.png"); &::before {content: "" !important;} }
+            &[data-type="3"]  { background-image: url("{$common}/res/sprites/weapons/shotgun.png"); &::before {content: "" !important;} }
+            &[data-type="4"]  { background-image: url("{$common}/res/sprites/weapons/chaingun.png"); &::before {content: "" !important;} }
+            &[data-type="5"]  { background-image: url("{$common}/res/sprites/weapons/rpg.png"); &::before {content: "" !important;} }
+            &[data-type="6"]  { background-image: url("{$common}/res/sprites/weapons/pipebomb.png"); &::before {content: "" !important;} }
+            &[data-type="7"]  { background-image: url("{$common}/res/sprites/weapons/shrinker.png"); &::before {content: "" !important;} }
+            &[data-type="8"]  { background-image: url("{$common}/res/sprites/weapons/devastator.png"); &::before {content: "" !important;} }
+            &[data-type="9"]  { background-image: url("{$common}/res/sprites/weapons/tripbomb.png"); &::before {content: "" !important;} }
+            &[data-type="10"] { background-image: url("{$common}/res/sprites/weapons/freezer.png"); &::before {content: "" !important;} }
+            &[data-type="11"] { background-image: url("{$common}/res/sprites/weapons/expander.png"); &::before {content: "" !important;} }
         }
 
         @media (pointer: coarse) and (hover: none) {
@@ -298,12 +299,12 @@
 
         document.getElementById("id").innerHTML = demo.Id;
         document.getElementById("filename").innerHTML = demo.Name;
-        document.getElementById("version").innerHTML = `produke v#.#.# (${demo.Version})`;
+        document.getElementById("version").innerHTML = `produke ${getVersion(demo.Version)} (${demo.Version})`;
         document.getElementById("duration").innerHTML = demo.Duration;
         document.getElementById("date").innerHTML = getDate(demo);
-        document.getElementById("grps").innerHTML = demo.GRPCRC.filter(crc => crc).map(crc => `${getGRP(crc)} (${crc.toString(16).toUpperCase()})`).join(" | ");
+        document.getElementById("grps").innerHTML = demo.GRPCRC.filter(crc => crc).map(crc => `${getGRP(crc)} (${formatCRC(crc)})`).join(", ");
         document.getElementById("mode").innerHTML = getGameMode(demo, "full");
-        document.getElementById("map").innerHTML = getMap(demo);
+        document.getElementById("map").innerHTML = `${getMap(demo)} (${formatCRC(demo.MapCRC)})`;
         document.getElementById("skill").innerHTML = getSkill(demo);
         document.getElementById("score-limit").innerHTML = demo.ScoreLimit || "OFF";
         document.getElementById("time-limit").innerHTML = demo.TimeLimit || "OFF";

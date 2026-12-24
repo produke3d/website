@@ -313,7 +313,7 @@
 
         document.getElementById("found-demos").dataset.number = totalCount;
 
-        renderPaginator(page, totalPages, demosPerPage, totalCount);
+        renderPaginator(page, totalPages);
 
         // ensure url params
         params.set("page", page);
@@ -327,7 +327,7 @@
 
     }
 
-    function renderPaginator(currentPage, totalPages, entriePerPage, totalEntries) {
+    function renderPaginator(currentPage, totalPages) {
 
         const paginators = document.querySelectorAll("div.paginator");
 
@@ -348,11 +348,7 @@
                 `);
             }
 
-            paginator.querySelector("div.pages").innerHTML = pagesHtml.join("");        
-
-            // paginator.dataset.pages = totalPages;        
-            // paginator.dataset.entriePerPage = entriePerPage;
-            // paginator.dataset.entries = totalEntries;
+            paginator.querySelector("div.pages").innerHTML = pagesHtml.join("");
 
         }
 

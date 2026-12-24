@@ -169,8 +169,29 @@
 
     };
 
+    const getVersion = version => {
+        switch (version) {
+            case 150: return "v0.3";
+            case 151: return "v0.4";
+            case 152: return "v0.5+";
+        }
+    }
+
     const getGRP = crc => {
-        return "Duke ###"
+        switch (crc) {
+            case 0x983AD923: return "ShareWare 1.3";
+            case 0xBBC9CE44: return "Full 1.3";
+            case 0xF514A6AC: return "Plutonium 1.4";
+            case 0xFD3DCFF1: return "Atomic 1.5";
+            case 0x982AFE4A: return "World Tour";
+            case 0x4F127AA9: return "produke 0.3"; // ?
+            case 0xF1CAE8E4: return "produke 0.3"; // ?
+            case 0x05F44643: return "produke 0.4+";
+        }
+    }
+
+    const formatCRC = crc => {
+        return ("00000000" + crc.toString(16)).slice(-8).toUpperCase();
     }
 
 </script>
