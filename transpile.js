@@ -355,12 +355,13 @@ function BuildNavbar() {
             const titleTagRegex = new RegExp(`<title\\s+lang="${lang}">(.*?)<\\/title>`, 'i');
             const titleTagMatch = indexHtmlContent.match(titleTagRegex)[1];
             const link = menuDictionary[folderName][lang].match(/href=["']([^"']+)["']/i)[1];
+            const sectionLink = alternateLinkDictionary[folderName][lang];
             links.push(`
                 <a href="${link}" lang="${lang}">${titleTagMatch}</a>
             `);
             // mobile link has a #menu anchor for better navigation
             links.push(`
-                <a href="${link}#menu" lang="${lang}" class="mobile">${titleTagMatch}</a>
+                <a href="${sectionLink}#menu" lang="${lang}" class="mobile">${titleTagMatch}</a>
             `);
         }
         html.push(links.join(""));

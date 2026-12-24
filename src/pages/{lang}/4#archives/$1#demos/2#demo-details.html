@@ -118,35 +118,6 @@
 
 </div>
 
-<h2 lang="en">Chat</h2>
-<h2 lang="pt">Chat</h2>
-
-<table id="chat">
-    <thead>
-        <tr>
-            <th>
-                <span lang="en">TIC</span>
-                <span lang="pt">TIC</span>
-            </th>
-            <th>
-                <span lang="en">PLAYER</span>
-                <span lang="pt">JOGADOR</span>
-            </th>
-            <th>
-                <span lang="en">TYPE</span>
-                <span lang="pt">TIPO</span>
-            </th>
-            <th>
-                <span lang="en">MESSAGE</span>
-                <span lang="pt">MENSAGEM</span>
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-
-    </tbody>
-</table>
-
 <h2 lang="en">Obituaries</h2>
 <h2 lang="pt">Obituários</h2>
 
@@ -172,6 +143,35 @@
             <th>
                 <span lang="en">COORDINATES</span>
                 <span lang="pt">COORDENADAS</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>
+
+<h2 lang="en">Chat</h2>
+<h2 lang="pt">Chat</h2>
+
+<table id="chat">
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">TIC</span>
+                <span lang="pt">TIC</span>
+            </th>
+            <th>
+                <span lang="en">PLAYER</span>
+                <span lang="pt">JOGADOR</span>
+            </th>
+            <th>
+                <span lang="en">TYPE</span>
+                <span lang="pt">TIPO</span>
+            </th>
+            <th>
+                <span lang="en">MESSAGE</span>
+                <span lang="pt">MENSAGEM</span>
             </th>
         </tr>
     </thead>
@@ -215,7 +215,7 @@
             display: flex;
             flex-direction: row;
             column-gap: 8px;
-            flex-wrap: balance;
+            flex-wrap: wrap;
             span {
                 line-height: 19px;
             }
@@ -223,6 +223,36 @@
 
         table#chat td.message {
             text-align: left;
+            line-break: anywhere;
+        }
+
+        td:has(div.obituary-type) {
+            justify-items: center;
+        }
+
+        div.obituary-type {
+            width: 64px;
+            height: 16px;
+            background-size: 64px;
+            background-repeat: no-repeat;
+            &[data-type="1"]  { background-image: url("{$common}/res/sprites/weapons/kick.png"); }
+            &[data-type="2"]  { background-image: url("{$common}/res/sprites/weapons/pistol.png"); }
+            &[data-type="3"]  { background-image: url("{$common}/res/sprites/weapons/shotgun.png"); }
+            &[data-type="4"]  { background-image: url("{$common}/res/sprites/weapons/chaingun.png"); }
+            &[data-type="5"]  { background-image: url("{$common}/res/sprites/weapons/rpg.png"); }
+            &[data-type="6"]  { background-image: url("{$common}/res/sprites/weapons/pipebomb.png"); }
+            &[data-type="7"]  { background-image: url("{$common}/res/sprites/weapons/shrinker.png"); }
+            &[data-type="8"]  { background-image: url("{$common}/res/sprites/weapons/devastator.png"); }
+            &[data-type="9"]  { background-image: url("{$common}/res/sprites/weapons/tripbomb.png"); }
+            &[data-type="10"] { background-image: url("{$common}/res/sprites/weapons/freezer.png"); }
+            &[data-type="11"] { background-image: url("{$common}/res/sprites/weapons/expander.png"); }
+        }
+
+        @media (pointer: coarse) and (hover: none) {
+            table#obituaries thead th:nth-child(5),
+            table#obituaries tbody td:nth-child(5) {
+                display: none;
+            }
         }
 
     }
@@ -292,7 +322,7 @@
                 <tr>
                     <td>${obituary.tic}</td>
                     <td>${getPlayer(pidDic[obituary.kid], demo, null, false)}</td>
-                    <td>${obituary.type}</td>
+                    <td><div class="obituary-type" data-type="${obituary.type}"></div></td>
                     <td>${getPlayer(pidDic[obituary.pid], demo, null, false)}</td>
                     <td>@:${obituary.sect} X:${obituary.x} Y:${obituary.y} Z:${obituary.z}</td>
                 </tr>
