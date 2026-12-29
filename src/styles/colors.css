@@ -1,6 +1,6 @@
 :root {
-    --progold: #bba247;
-    --oldgold: #f1c534;
+    /*--progold: #bba247;*/
+    --progold: #f1c534;
 }
 
 [data-color="0"] { color: #425db5; }
