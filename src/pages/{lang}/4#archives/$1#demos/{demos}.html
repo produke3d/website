@@ -190,6 +190,11 @@
         }
     }
 
+    const getDurationAsSeconds = duration => {
+        const [hours, minutes, seconds] = duration.split(":").map(Number);
+        return hours * 3600 + minutes * 60 + seconds;
+    }
+
     const formatCRC = crc => {
         return ("00000000" + crc.toString(16)).slice(-8).toUpperCase();
     }

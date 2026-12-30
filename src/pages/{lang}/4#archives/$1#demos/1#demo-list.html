@@ -34,23 +34,23 @@
 <table id="demo-table">
     <thead>
         <tr>
-            <th>
+            <th data-field="date">
                 <span lang="en">DATE</span>
                 <span lang="pt">DATA</span>
             </th>
-            <th>
+            <th data-field="mode">
                 <span lang="en">MODE</span>
                 <span lang="pt">MODO</span>
             </th>
-            <th>
+            <th data-field="map">
                 <span lang="en">MAP</span>
                 <span lang="pt">MAPA</span>
             </th>
-            <th>
+            <th data-field="players">
                 <span lang="en">PLAYERS</span>
                 <span lang="pt">JOGADORES</span>
             </th>
-            <th>
+            <th data-field="duration">
                 <span lang="en">DURATION</span>
                 <span lang="pt">DURAÇÃO</span>
             </th>
@@ -82,6 +82,13 @@
     }
 
     table#demo-table {
+        thead {
+            tr {
+                th {
+                    cursor: pointer;
+                }
+            }
+        }
         tbody {
             tr {
                 &:hover{
@@ -90,6 +97,16 @@
                 }
             }            
         }
+        &[data-orderby="date"][data-direction="desc"] > thead > tr > th[data-field="date"] > span:after { margin-left: 8px; content: "\25BC\FE0E"; /* ▼ */; }
+        &[data-orderby="date"][data-direction="asc"] > thead > tr > th[data-field="date"] > span:after { margin-left: 8px; content: "\25B2\FE0E"; /* ▲ */; }
+        &[data-orderby="mode"][data-direction="desc"] > thead > tr > th[data-field="mode"] > span:after { margin-left: 8px; content: "\25BC\FE0E"; /* ▼ */; }
+        &[data-orderby="mode"][data-direction="asc"] > thead > tr > th[data-field="mode"] > span:after { margin-left: 8px; content: "\25B2\FE0E"; /* ▲ */; }
+        &[data-orderby="map"][data-direction="desc"] > thead > tr > th[data-field="map"] > span:after { margin-left: 8px; content: "\25BC\FE0E"; /* ▼ */; }
+        &[data-orderby="map"][data-direction="asc"] > thead > tr > th[data-field="map"] > span:after { margin-left: 8px; content: "\25B2\FE0E"; /* ▲ */; }
+        &[data-orderby="players"][data-direction="desc"] > thead > tr > th[data-field="players"] > span:after { margin-left: 8px; content: "\25BC\FE0E"; /* ▼ */; }
+        &[data-orderby="players"][data-direction="asc"] > thead > tr > th[data-field="players"] > span:after { margin-left: 8px; content: "\25B2\FE0E"; /* ▲ */; }
+        &[data-orderby="duration"][data-direction="desc"] > thead > tr > th[data-field="duration"] > span:after { margin-left: 8px; content: "\25BC\FE0E"; /* ▼ */; }
+        &[data-orderby="duration"][data-direction="asc"] > thead > tr > th[data-field="duration"] > span:after { margin-left: 8px; content: "\25B2\FE0E"; /* ▲ */; }
     }
 
     div#demo-cards {
@@ -167,7 +184,31 @@
 
         const gzipBytes = await (await fetch(demosDatabaseUrl)).arrayBuffer();
         const stream = new Blob([gzipBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-        const demos = JSON.parse(await new Response(stream).text());   
+        const demos = JSON.parse(await new Response(stream).text());
+
+        document.querySelectorAll("table#demo-table th").forEach(th => th.onclick = e => {
+            const params = new URL(window.location.href).searchParams;
+
+            const clicked = th.dataset.field;
+            const orderby = (!params.has("orderby") ? "date;desc" : params.get("orderby")).split(";");
+            let field = orderby[0];
+            let direction = orderby[1];
+
+            if (field === clicked) {
+                if (direction === "desc") {
+                    direction = "asc";
+                } else {
+                    direction = "desc";
+                }
+            } else {
+                field = clicked;
+                direction = "desc";
+            }
+
+            params.set("orderby", `${field};${direction}`);
+            window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+            renderDemos(demos);
+        });
         
         document.getElementById("filter").oninput = e => {
             const params = new URL(window.location.href).searchParams;
@@ -259,6 +300,7 @@
     function renderDemos(demos) {
 
         const params = new URL(window.location.href).searchParams;
+        const orderby = (!params.has("orderby") ? "date;desc" : params.get("orderby")).split(";");
         const filter = !params.has("filter") ? "" : params.get("filter");
         const filterOnlyFinished = !params.has("finished") || params.get("finished") === "true";
 
@@ -281,7 +323,28 @@
                 d.Duration.toLowerCase().indexOf(f) >= 0
             )))
             // apply sorting
-            .sort((a,b) => new Date(b.StartDateTime) - new Date(a.StartDateTime))
+            .sort((a,b) => {
+                switch (orderby[1]) {
+                    case "asc": {                
+                        switch (orderby[0]) {
+                            case "date": return new Date(a.StartDateTime) - new Date(b.StartDateTime);
+                            case "mode": return getGameMode(a, "compact").localeCompare(getGameMode(b, "compact"))
+                            case "map": return getMap(a).localeCompare(getMap(b))
+                            case "players": return a.Players.length - b.Players.length;
+                            case "duration": return getDurationAsSeconds(a.Duration) - getDurationAsSeconds(b.Duration);
+                        }
+                    }
+                    case "desc": {                
+                        switch (orderby[0]) {
+                            case "date": return new Date(b.StartDateTime) - new Date(a.StartDateTime);
+                            case "mode": return getGameMode(b, "compact").localeCompare(getGameMode(a, "compact"))
+                            case "map": return getMap(b).localeCompare(getMap(a))
+                            case "players": return b.Players.length - a.Players.length;
+                            case "duration": return getDurationAsSeconds(b.Duration) - getDurationAsSeconds(a.Duration);
+                        }
+                    }
+                }
+            })
         ;
 
         const totalCount = filteredAndOrderedDemos.length;
@@ -307,6 +370,9 @@
             demoRows.push(renderDemoRow(demo));
             demoCards.push(renderDemoCard(demo));
         }
+
+        document.getElementById("demo-table").dataset.orderby = orderby[0];
+        document.getElementById("demo-table").dataset.direction = orderby[1];
 
         document.querySelector("table#demo-table > tbody").innerHTML = demoRows.join("");
         document.getElementById("demo-cards").innerHTML = demoCards.join("");
