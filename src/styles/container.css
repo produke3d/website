@@ -21,6 +21,8 @@ div#container {
         border-radius: 10px;
         padding: 32px;
         width: 800px;
+        min-width: 800px;
+        max-width: 800px;
         height: min-content;
         gap: 32px;
         display: flex;
