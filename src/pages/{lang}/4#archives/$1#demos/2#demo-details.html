@@ -247,26 +247,12 @@
             justify-items: center;
         }
 
-        div.obituary-type {
-            width: 64px;
+        img.obituary-type {
             height: 16px;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: contain;
+            width: auto;
+            object-fit: contain;
             image-rendering: pixelated;
             vertical-align: middle;
-            &::before { content: attr(data-type); /* fallback */ }
-            &[data-type="1"]  { background-image: url("{$common}/res/sprites/weapons/kick.png"); &::before {content: "" !important;} }
-            &[data-type="2"]  { background-image: url("{$common}/res/sprites/weapons/pistol.png"); &::before {content: "" !important;} }
-            &[data-type="3"]  { background-image: url("{$common}/res/sprites/weapons/shotgun.png"); &::before {content: "" !important;} }
-            &[data-type="4"]  { background-image: url("{$common}/res/sprites/weapons/chaingun.png"); &::before {content: "" !important;} }
-            &[data-type="5"]  { background-image: url("{$common}/res/sprites/weapons/rpg.png"); &::before {content: "" !important;} }
-            &[data-type="6"]  { background-image: url("{$common}/res/sprites/weapons/pipebomb.png"); &::before {content: "" !important;} }
-            &[data-type="7"]  { background-image: url("{$common}/res/sprites/weapons/shrinker.png"); &::before {content: "" !important;} }
-            &[data-type="8"]  { background-image: url("{$common}/res/sprites/weapons/devastator.png"); &::before {content: "" !important;} }
-            &[data-type="9"]  { background-image: url("{$common}/res/sprites/weapons/tripbomb.png"); &::before {content: "" !important;} }
-            &[data-type="10"] { background-image: url("{$common}/res/sprites/weapons/freezer.png"); &::before {content: "" !important;} }
-            &[data-type="11"] { background-image: url("{$common}/res/sprites/weapons/expander.png"); &::before {content: "" !important;} }
         }
 
         @media (pointer: coarse) and (hover: none) {
@@ -335,19 +321,47 @@
         }
         document.querySelector("table#chat > tbody").innerHTML = chatTrs.join("");
 
-        // "frozen": 0,
-
         const obituatiresTrs = [];
         for (const obituary of demo.Obituaries) {
+
+            const icons = [];
+
+            if (obituary.frozen === 1) {
+                icons.push("{$common}/res/sprites/weapons/freezer.png");
+            }
+
+            switch (obituary.type) {
+                case 1 : icons.push("{$common}/res/sprites/weapons/kick.png"); break;
+                case 2 : icons.push("{$common}/res/sprites/weapons/pistol.png"); break;
+                case 3 : icons.push("{$common}/res/sprites/weapons/shotgun.png"); break;
+                case 4 : icons.push("{$common}/res/sprites/weapons/chaingun.png"); break;
+                case 5 : icons.push("{$common}/res/sprites/weapons/rpg.png"); break;
+                case 6 : icons.push("{$common}/res/sprites/weapons/pipebomb.png"); break;
+                case 7 : icons.push("{$common}/res/sprites/weapons/shrinker.png"); break;
+                case 8 : icons.push("{$common}/res/sprites/weapons/devastator.png"); break;
+                case 9 : icons.push("{$common}/res/sprites/weapons/tripbomb.png"); break;
+                case 10: icons.push("{$common}/res/sprites/weapons/freezer.png"); break;
+                case 11: icons.push("{$common}/res/sprites/weapons/expander.png"); break;
+                case 12: {
+                    icons.push("{$common}/res/sprites/steroids.png");
+                    icons.push("{$common}/res/sprites/weapons/kick.png");
+                }
+            }
+
             obituatiresTrs.push(`
                 <tr>
                     <td title="${obituary.tic}">${formatTicToTime(obituary.tic)}</td>
                     <td>${getPlayer(pidDic[obituary.kid], demo, null, false)}</td>
-                    <td><div class="obituary-type" data-type="${obituary.type}"></div></td>
+                    <td>
+                        <div class="flex-columns flex-gap-4 flex-justify-content-center">
+                            ${icons.map(i => `<img class="obituary-type" src="${i}" alt="${obituary.type}">`).join("")}
+                        </div>
+                    </td>
                     <td>${getPlayer(pidDic[obituary.pid], demo, null, false)}</td>
                     <td>@:${obituary.sect} X:${obituary.x} Y:${obituary.y} Z:${obituary.z}</td>
                 </tr>
             `);
+
         }
         document.querySelector("table#obituaries > tbody").innerHTML = obituatiresTrs.join("");
 
