@@ -326,7 +326,7 @@
         for (const message of demo.Chat) {
             chatTrs.push(`
                 <tr>
-                    <td>${message.tic}</td>
+                    <td title="${message.tic}">${formatTicToTime(message.tic)}</td>
                     <td>${getPlayer(pidDic[message.pid], demo, null, false)}</td>
                     <td>${message.type.toUpperCase()}</td>
                     <td class="message">${message.message}</td>
@@ -341,7 +341,7 @@
         for (const obituary of demo.Obituaries) {
             obituatiresTrs.push(`
                 <tr>
-                    <td>${obituary.tic}</td>
+                    <td title="${obituary.tic}">${formatTicToTime(obituary.tic)}</td>
                     <td>${getPlayer(pidDic[obituary.kid], demo, null, false)}</td>
                     <td><div class="obituary-type" data-type="${obituary.type}"></div></td>
                     <td>${getPlayer(pidDic[obituary.pid], demo, null, false)}</td>

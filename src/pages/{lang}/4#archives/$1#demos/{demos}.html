@@ -190,6 +190,18 @@
         }
     }
 
+    const formatTicToTime = tic => {
+
+        const totalSeconds = tic / 26;
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        return [hours, minutes, seconds].map(value => String(value).replace(/\.\d+/g, "").padStart(2, "0")).join(":");
+
+    }
+
+    // this is used for the order by
     const getDurationAsSeconds = duration => {
         const [hours, minutes, seconds] = duration.split(":").map(Number);
         return hours * 3600 + minutes * 60 + seconds;
