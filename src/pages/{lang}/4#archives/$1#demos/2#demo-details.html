@@ -213,6 +213,27 @@
     </tbody>
 </table>
 
+<h2 lang="en">Quits</h2>
+<h2 lang="pt">Quits</h2>
+
+<table id="quits">
+    <thead>
+        <tr>
+            <th>
+                <span lang="en">TIC</span>
+                <span lang="pt">TIC</span>
+            </th>
+            <th>
+                <span lang="en">PLAYER</span>
+                <span lang="pt">JOGADOR</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>
+
 <style>
 
     section[data-id="demo-details"] {
@@ -303,78 +324,150 @@
         document.getElementById("session-flags").innerHTML = demo.SessionFlags;
         document.getElementById("players").innerHTML = getPlayers(demo, "desktop");
 
+        // download
+        const downloadDemoLink = `https://raw.githubusercontent.com/produke3d/archive/master/demos/${demoName}.dmo`;
+        document.getElementById("download").setAttribute("href", downloadDemoLink);
+        document.getElementById("download").setAttribute("download", demo.Name);
+
+        // helper
         const pidDic = demo.Players.reduce((dic, p) => {
             dic[p.Id] = p;
             return dic;
         }, {});
 
-        const chatTrs = [];
-        for (const message of demo.Chat) {
-            chatTrs.push(`
-                <tr>
-                    <td title="${message.tic}">${formatTicToTime(message.tic)}</td>
-                    <td>${getPlayer(pidDic[message.pid], demo, null, false)}</td>
-                    <td>${message.type.toUpperCase()}</td>
-                    <td class="message">${message.message}</td>
-                </tr>
-            `);
-        }
-        document.querySelector("table#chat > tbody").innerHTML = chatTrs.join("");
-
+        // obituaries
         if (demo.Version >= 151) {
 
-            const obituatiresTrs = [];
-            for (const obituary of demo.Obituaries) {
+            if (demo.Obituaries.length > 0) {
 
-                const icons = [];
+                const obituatiresTrs = [];
+                for (const obituary of demo.Obituaries) {
 
-                if (obituary.frozen === 1) {
-                    icons.push("{$common}/res/sprites/weapons/freezer.png");
-                }
+                    const icons = [];
 
-                switch (obituary.type) {
-                    case 1 : icons.push("{$common}/res/sprites/weapons/kick.png"); break;
-                    case 2 : icons.push("{$common}/res/sprites/weapons/pistol.png"); break;
-                    case 3 : icons.push("{$common}/res/sprites/weapons/shotgun.png"); break;
-                    case 4 : icons.push("{$common}/res/sprites/weapons/chaingun.png"); break;
-                    case 5 : icons.push("{$common}/res/sprites/weapons/rpg.png"); break;
-                    case 6 : icons.push("{$common}/res/sprites/weapons/pipebomb.png"); break;
-                    case 7 : icons.push("{$common}/res/sprites/weapons/shrinker.png"); break;
-                    case 8 : icons.push("{$common}/res/sprites/weapons/devastator.png"); break;
-                    case 9 : icons.push("{$common}/res/sprites/weapons/tripbomb.png"); break;
-                    case 10: icons.push("{$common}/res/sprites/weapons/freezer.png"); break;
-                    case 11: icons.push("{$common}/res/sprites/weapons/expander.png"); break;
-                    case 12: {
-                        icons.push("{$common}/res/sprites/steroids.png");
-                        icons.push("{$common}/res/sprites/weapons/kick.png");
+                    if (obituary.frozen === 1) {
+                        icons.push("{$common}/res/sprites/weapons/freezer.png");
                     }
+
+                    switch (obituary.type) {
+                        case 1 : icons.push("{$common}/res/sprites/weapons/kick.png"); break;
+                        case 2 : icons.push("{$common}/res/sprites/weapons/pistol.png"); break;
+                        case 3 : icons.push("{$common}/res/sprites/weapons/shotgun.png"); break;
+                        case 4 : icons.push("{$common}/res/sprites/weapons/chaingun.png"); break;
+                        case 5 : icons.push("{$common}/res/sprites/weapons/rpg.png"); break;
+                        case 6 : icons.push("{$common}/res/sprites/weapons/pipebomb.png"); break;
+                        case 7 : icons.push("{$common}/res/sprites/weapons/shrinker.png"); break;
+                        case 8 : icons.push("{$common}/res/sprites/weapons/devastator.png"); break;
+                        case 9 : icons.push("{$common}/res/sprites/weapons/tripbomb.png"); break;
+                        case 10: icons.push("{$common}/res/sprites/weapons/freezer.png"); break;
+                        case 11: icons.push("{$common}/res/sprites/weapons/expander.png"); break;
+                        case 12: {
+                            icons.push("{$common}/res/sprites/steroids.png");
+                            icons.push("{$common}/res/sprites/weapons/kick.png");
+                            break;
+                        }
+                        case 13: icons.push("{$common}/res/sprites/autopipe.png"); break;
+                        case 14: {
+                            icons.push("{$common}/res/sprites/explosion.png");
+                            icons.push("{$common}/res/sprites/weapons/expander.png");
+                            break;
+                        }
+                        case 15: {
+                            icons.push("{$common}/res/sprites/bug.png");
+                            icons.push("{$common}/res/sprites/weapons/rpg.png");
+                            break;
+                        }
+                        case 16: {
+                            icons.push("{$common}/res/sprites/bug.png");
+                            icons.push("{$common}/res/sprites/weapons/devastator.png");
+                            break;
+                        }
+                        case 30: {
+                            icons.push("{$common}/res/sprites/flag-team-1.png");
+                            break;
+                        }
+                        case 31: {
+                            icons.push("{$common}/res/sprites/explosion.png");
+                            icons.push("{$common}/res/sprites/flag-team-1.png");
+                            break;
+                        }
+                        case 32: {
+                            icons.push("{$common}/res/sprites/skull.png");
+                            icons.push("{$common}/res/sprites/camera.png");
+                            break;
+                        }
+                        case 40: icons.push("{$common}/res/sprites/telefrag.png"); break;
+                        case 41: icons.push("{$common}/res/sprites/bubble.png"); break;
+                        case 42: icons.push("{$common}/res/sprites/squish.png"); break;
+                        case 43: icons.push("{$common}/res/sprites/fall.png"); break;
+
+                    }
+
+                    obituatiresTrs.push(`
+                        <tr>
+                            <td title="${obituary.tic}">${formatTicToTime(obituary.tic)}</td>
+                            <td>${getPlayer(pidDic[obituary.kid], demo, null, false)}</td>
+                            <td>
+                                <div class="flex-columns flex-gap-4 flex-justify-content-center">
+                                    ${icons.map(i => `<img class="obituary-type" src="${i}" alt="${obituary.type}">`).join("")}
+                                </div>
+                            </td>
+                            <td>${getPlayer(pidDic[obituary.pid], demo, null, false)}</td>
+                            <td>@:${obituary.sect} X:${obituary.x} Y:${obituary.y} Z:${obituary.z}</td>
+                        </tr>
+                    `);
+
                 }
-
-                obituatiresTrs.push(`
-                    <tr>
-                        <td title="${obituary.tic}">${formatTicToTime(obituary.tic)}</td>
-                        <td>${getPlayer(pidDic[obituary.kid], demo, null, false)}</td>
-                        <td>
-                            <div class="flex-columns flex-gap-4 flex-justify-content-center">
-                                ${icons.map(i => `<img class="obituary-type" src="${i}" alt="${obituary.type}">`).join("")}
-                            </div>
-                        </td>
-                        <td>${getPlayer(pidDic[obituary.pid], demo, null, false)}</td>
-                        <td>@:${obituary.sect} X:${obituary.x} Y:${obituary.y} Z:${obituary.z}</td>
-                    </tr>
-                `);
-
+                document.querySelector("table#obituaries > tbody").innerHTML = obituatiresTrs.join("");
+            
+            } else {
+                document.querySelector("table#obituaries > tbody").innerHTML = `
+                    <tr><td colspan="5" style="text-align: center;">---</td></tr>
+                `;
             }
-            document.querySelector("table#obituaries > tbody").innerHTML = obituatiresTrs.join("");
 
         } else {
             document.getElementById("obituaries").style.display = "none";
             document.getElementById("obituaries-header").style.display = "none";
         }
 
-        const downloadDemoLink = `https://raw.githubusercontent.com/produke3d/archive/master/demos/${demoName}.dmo`;
-        document.getElementById("download").setAttribute("href", downloadDemoLink);
-        document.getElementById("download").setAttribute("download", demo.Name);
+        // chat
+        if (demo.Chat.length > 0) {
+            const chatTrs = [];
+            for (const message of demo.Chat) {
+                chatTrs.push(`
+                    <tr>
+                        <td title="${message.tic}">${formatTicToTime(message.tic)}</td>
+                        <td>${getPlayer(pidDic[message.pid], demo, null, false)}</td>
+                        <td>${message.type.toUpperCase()}</td>
+                        <td class="message">${message.message}</td>
+                    </tr>
+                `);
+            }
+            document.querySelector("table#chat > tbody").innerHTML = chatTrs.join("");
+        } else {
+            document.querySelector("table#chat > tbody").innerHTML = `
+                <tr><td colspan="4" style="text-align: center;">---</td></tr>
+            `;
+        }
+
+        // quits
+        if (demo.Quits.length > 0) {
+            const quitTrs = [];
+            for (const quit of demo.Quits) {
+                quitTrs.push(`
+                    <tr>
+                        <td title="${quit.tic}">${formatTicToTime(quit.tic)}</td>
+                        <td>${getPlayer(pidDic[quit.pid], demo, null, false)}</td>
+                    </tr>
+                `);
+            }
+            document.querySelector("table#quits > tbody").innerHTML = quitTrs.join("");
+        } else {
+            document.querySelector("table#quits > tbody").innerHTML = `
+                <tr><td colspan="2" style="text-align: center;">---</td></tr>
+            `;
+        }
 
         // const watchDemoLink = "produke://";
         // document.getElementById("watch").setAttribute("href", watchDemoLink);
